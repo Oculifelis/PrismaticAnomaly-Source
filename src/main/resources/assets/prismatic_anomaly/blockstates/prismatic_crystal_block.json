@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "prismatic_anomaly:block/prismatic_crystal_block"
+    }
+  }
+}

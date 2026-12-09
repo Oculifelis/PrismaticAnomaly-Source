@@ -1,0 +1,31 @@
+{
+  "parent": "prismatic_anomaly:prismatic_rune",
+  "display": {
+    "icon": {
+      "id": "prismatic_anomaly:prismweaver_robes"
+    },
+    "title": {
+      "translate": "advancement.prismatic_anomaly.prismweaver_robes.title"
+    },
+    "description": {
+      "translate": "advancement.prismatic_anomaly.prismweaver_robes.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "prismatic_anomaly:prismweaver_robes"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

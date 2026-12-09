@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " PI",
+    "IPS",
+    "S  "
+  ],
+  "key": {
+    "P": {
+      "item": "prismatic_anomaly:folded_core"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "I": {
+      "item": "prismatic_anomaly:prismatic_ichor"
+    }
+  },
+  "result": {
+    "id": "prismatic_anomaly:choir_lash_whip",
+    "count": 1
+  }
+}

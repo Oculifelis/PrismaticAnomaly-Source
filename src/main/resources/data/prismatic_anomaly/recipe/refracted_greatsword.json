@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " R ",
+    "IRI",
+    " G "
+  ],
+  "key": {
+    "R": {
+      "item": "prismatic_anomaly:prismatic_rune"
+    },
+    "I": {
+      "item": "prismatic_anomaly:prismatic_ichor"
+    },
+    "G": {
+      "item": "minecraft:diamond_sword"
+    }
+  },
+  "result": {
+    "id": "prismatic_anomaly:refracted_greatsword",
+    "count": 1
+  }
+}

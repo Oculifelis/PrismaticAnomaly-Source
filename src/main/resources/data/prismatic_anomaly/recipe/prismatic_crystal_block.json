@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RR",
+    "RR"
+  ],
+  "key": {
+    "R": {
+      "item": "prismatic_anomaly:prismatic_rune"
+    }
+  },
+  "result": {
+    "id": "prismatic_anomaly:prismatic_crystal_block",
+    "count": 1
+  }
+}

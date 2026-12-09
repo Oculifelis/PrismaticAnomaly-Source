@@ -1,0 +1,82 @@
+{
+  "variants": {
+    "type=bottom": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_slab",
+        "weight": 16
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_slab_1",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_slab_2",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_slab_3",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_slab_4",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_slab_5",
+        "weight": 12
+      }
+    ],
+    "type=top": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_slab_top",
+        "weight": 16
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_slab_top_1",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_slab_top_2",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_slab_top_3",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_slab_top_4",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_slab_top_5",
+        "weight": 12
+      }
+    ],
+    "type=double": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian",
+        "weight": 16
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_1",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_2",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_3",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_4",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_5",
+        "weight": 12
+      }
+    ]
+  }
+}

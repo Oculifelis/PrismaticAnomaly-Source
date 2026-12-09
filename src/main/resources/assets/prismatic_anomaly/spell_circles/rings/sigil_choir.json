@@ -1,0 +1,76 @@
+{
+  "kind": "circle",
+  "elements": [
+    {
+      "type": "band",
+      "radius": 1.0,
+      "width": 0.01,
+      "glow": 4
+    },
+    {
+      "type": "ticks",
+      "radius": 0.95,
+      "length": 0.03,
+      "count": 120,
+      "width": 0.002,
+      "spin": 0.2
+    },
+    {
+      "type": "runes",
+      "radius": 0.89,
+      "size": 0.055,
+      "count": 28,
+      "width": 0.004,
+      "seed": 5,
+      "tint": "pale",
+      "spin": -0.3
+    },
+    {
+      "type": "band",
+      "radius": 0.84,
+      "width": 0.005
+    },
+    {
+      "type": "star",
+      "radius": 0.83,
+      "count": 7,
+      "step": 3,
+      "width": 0.0035,
+      "spin": 0.35
+    },
+    {
+      "type": "nodes",
+      "radius": 0.83,
+      "count": 7,
+      "size": 0.04,
+      "width": 0.003,
+      "spin": 0.35
+    },
+    {
+      "type": "band",
+      "radius": 0.45,
+      "width": 0.005,
+      "tint": "pale"
+    },
+    {
+      "type": "star",
+      "radius": 0.45,
+      "count": 7,
+      "step": 2,
+      "width": 0.003,
+      "spin": -0.6
+    },
+    {
+      "type": "disc",
+      "radius": 0.15,
+      "alpha": 0.4,
+      "tint": "pale"
+    },
+    {
+      "type": "disc",
+      "radius": 1.0,
+      "alpha": 0.07
+    }
+  ],
+  "pixel_style": "prismatic_anomaly:sigil_choir_px"
+}

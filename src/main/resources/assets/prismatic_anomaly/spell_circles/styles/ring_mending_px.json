@@ -1,0 +1,46 @@
+{
+  "layers": [
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/ring_mending_0.png",
+      "tint": "spell",
+      "part": "outer",
+      "spin": -0.5455,
+      "scale": 1.0768
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/ring_mending_1.png",
+      "tint": "pale",
+      "part": "outer",
+      "spin": -0.5455,
+      "scale": 1.0768
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/ring_mending_2.png",
+      "tint": "spell",
+      "part": "outer",
+      "spin": 0.0,
+      "scale": 1.0768
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/ring_mending_3.png",
+      "tint": "pale",
+      "part": "outer",
+      "spin": 0.0,
+      "scale": 1.0768
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/ring_mending_4.png",
+      "tint": "white",
+      "part": "outer",
+      "spin": 0.0,
+      "scale": 1.0768
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/ring_mending_5.png",
+      "tint": "pale",
+      "part": "outer",
+      "spin": 0.4545,
+      "scale": 1.0768
+    }
+  ]
+}

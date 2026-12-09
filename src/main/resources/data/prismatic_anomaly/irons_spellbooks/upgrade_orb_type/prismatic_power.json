@@ -1,0 +1,9 @@
+{
+  "amount": 0.05,
+  "attribute": "prismatic_anomaly:prismatic_spell_power",
+  "containerItem": {
+    "count": 1,
+    "id": "prismatic_anomaly:prismatic_upgrade_orb"
+  },
+  "operation": "add_multiplied_base"
+}

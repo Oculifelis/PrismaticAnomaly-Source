@@ -1,0 +1,11 @@
+{
+  "entity": "prismatic_anomaly:the_thousand_facets",
+  "item": "prismatic_anomaly:prismatic_boss_bag",
+  "xp": false,
+  "puff": [
+    11027711,
+    4516095,
+    16729288,
+    16766058
+  ]
+}

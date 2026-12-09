@@ -1,0 +1,20 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "textures": {
+    "particle": "prismatic_anomaly:item/choir_lash_whip"
+  },
+  "base": {
+    "parent": "prismatic_anomaly:item/choir_lash_whip_in_hand"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "prismatic_anomaly:item/choir_lash_whip_icon"
+    },
+    "ground": {
+      "parent": "prismatic_anomaly:item/choir_lash_whip_icon"
+    },
+    "fixed": {
+      "parent": "prismatic_anomaly:item/choir_lash_whip_icon"
+    }
+  }
+}

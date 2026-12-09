@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "prismatic_anomaly:prismatic_ichor"
+    },
+    "title": {
+      "translate": "advancement.prismatic_anomaly.root.title"
+    },
+    "description": {
+      "translate": "advancement.prismatic_anomaly.root.desc"
+    },
+    "background": "minecraft:textures/block/crying_obsidian.png",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "ichor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "prismatic_anomaly:prismatic_ichor"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

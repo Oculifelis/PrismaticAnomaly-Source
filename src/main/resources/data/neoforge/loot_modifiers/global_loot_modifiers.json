@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "entries": [
+    "prismatic_anomaly:ancient_city_inject",
+    "prismatic_anomaly:end_city_inject",
+    "prismatic_anomaly:catacombs_inject",
+    "prismatic_anomaly:evoker_fort_inject",
+    "prismatic_anomaly:end_city_field_of_eyes"
+  ]
+}

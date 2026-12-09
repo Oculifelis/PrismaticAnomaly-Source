@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " I ",
+    "GLG",
+    "AAA"
+  ],
+  "key": {
+    "I": {
+      "item": "prismatic_anomaly:prismatic_ichor"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "L": {
+      "item": "prismatic_anomaly:luminous_prism_lamp"
+    },
+    "A": {
+      "item": "prismatic_anomaly:astral_obsidian"
+    }
+  },
+  "result": {
+    "id": "prismatic_anomaly:aurora_brazier",
+    "count": 1
+  }
+}

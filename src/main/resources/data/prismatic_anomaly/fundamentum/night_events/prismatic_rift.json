@@ -1,0 +1,29 @@
+{
+  "chance": 0.04,
+  "min_day": 5,
+  "cooldown": 4,
+  "with_moon": false,
+  "fog": {"color": "#A844FF", "strength": 0.35, "shift": {"color": "#FF3CA6", "seconds": 12}},
+  "sky": {"color": "#2BE8FF", "strength": 0.22, "shift": {"color": "#FFD86B", "seconds": 12}},
+  "title": {"title": "event.prismatic_anomaly.prismatic_rift", "subtitle": "event.prismatic_anomaly.prismatic_rift.sub", "color": "fog"},
+  "start_sound": {"id": "prismatic_anomaly:entity.the_choir_of_the_rift.phase", "volume": 4.0, "pitch": 0.6},
+  "end_message": {"key": "message.prismatic_anomaly.rift_closed", "color": "#FFD86B"},
+  "rift": {
+    "first_wave_delay": 200,
+    "wave_ticks": 600,
+    "spawn_radius": 20,
+    "waves": [
+      {"spawns": [{"entity": "prismatic_anomaly:lumen_wisp", "count": 4, "height": 6}]},
+      {"spawns": [{"entity": "prismatic_anomaly:lumen_wisp", "count": 3, "height": 6}, {"entity": "prismatic_anomaly:prismweaver_acolyte", "count": 2}]},
+      {"spawns": [{"entity": "prismatic_anomaly:prismweaver_acolyte", "count": 3}, {"entity": "prismatic_anomaly:refracted_sentinel", "count": 1}]},
+      {"spawns": [{"entity": "prismatic_anomaly:lumen_wisp", "count": 4, "height": 6}, {"entity": "prismatic_anomaly:prismweaver_acolyte", "count": 2}, {"entity": "prismatic_anomaly:refracted_sentinel", "count": 2}]},
+      {"spawns": [{"entity": "prismatic_anomaly:prismweaver_acolyte", "count": 3}, {"entity": "prismatic_anomaly:refracted_sentinel", "count": 3}]}
+    ],
+    "boss": {"entity": "prismatic_anomaly:the_choir_of_the_rift", "chance": 0.35, "height": 6},
+    "bonus_drops": [
+      {"item": "prismatic_anomaly:prismatic_ichor", "chance": 0.6, "min": 1, "max": 3},
+      {"item": "prismatic_anomaly:prismatic_rune", "chance": 0.2, "min": 1, "max": 1},
+      {"item": "prismatic_anomaly:folded_core", "chance": 0.03, "min": 1, "max": 1}
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_wall_side",
+  "textures": {
+    "wall": "prismatic_anomaly:block/astral_obsidian_4"
+  }
+}

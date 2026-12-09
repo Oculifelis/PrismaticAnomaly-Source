@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GRG",
+    "G G",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "R": {
+      "item": "prismatic_anomaly:prismatic_rune"
+    }
+  },
+  "result": {
+    "id": "prismatic_anomaly:ring_of_endless_refraction",
+    "count": 1
+  }
+}

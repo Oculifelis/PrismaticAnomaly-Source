@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AA",
+    "GG"
+  ],
+  "key": {
+    "A": {
+      "item": "prismatic_anomaly:astral_obsidian"
+    },
+    "G": {
+      "item": "minecraft:gold_nugget"
+    }
+  },
+  "result": {
+    "id": "prismatic_anomaly:chiseled_astral_obsidian",
+    "count": 2
+  }
+}

@@ -1,0 +1,1554 @@
+{
+  "variants": {
+    "facing=east,half=bottom,shape=straight": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs",
+        "weight": 16
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_1",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_2",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_3",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_4",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_5",
+        "weight": 12
+      }
+    ],
+    "facing=east,half=bottom,shape=inner_left": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner",
+        "weight": 16,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      }
+    ],
+    "facing=east,half=bottom,shape=inner_right": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner",
+        "weight": 16
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_1",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_2",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_3",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_4",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_5",
+        "weight": 12
+      }
+    ],
+    "facing=east,half=bottom,shape=outer_left": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer",
+        "weight": 16,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      }
+    ],
+    "facing=east,half=bottom,shape=outer_right": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer",
+        "weight": 16
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_1",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_2",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_3",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_4",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_5",
+        "weight": 12
+      }
+    ],
+    "facing=east,half=top,shape=straight": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs",
+        "weight": 16,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_1",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_2",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_3",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_4",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_5",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      }
+    ],
+    "facing=east,half=top,shape=inner_left": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner",
+        "weight": 16,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_1",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_2",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_3",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_4",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_5",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      }
+    ],
+    "facing=east,half=top,shape=inner_right": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner",
+        "weight": 16,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      }
+    ],
+    "facing=east,half=top,shape=outer_left": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer",
+        "weight": 16,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_1",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_2",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_3",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_4",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_5",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      }
+    ],
+    "facing=east,half=top,shape=outer_right": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer",
+        "weight": 16,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      }
+    ],
+    "facing=south,half=bottom,shape=straight": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs",
+        "weight": 16,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      }
+    ],
+    "facing=south,half=bottom,shape=inner_left": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner",
+        "weight": 16
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_1",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_2",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_3",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_4",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_5",
+        "weight": 12
+      }
+    ],
+    "facing=south,half=bottom,shape=inner_right": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner",
+        "weight": 16,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      }
+    ],
+    "facing=south,half=bottom,shape=outer_left": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer",
+        "weight": 16
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_1",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_2",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_3",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_4",
+        "weight": 12
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_5",
+        "weight": 12
+      }
+    ],
+    "facing=south,half=bottom,shape=outer_right": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer",
+        "weight": 16,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      }
+    ],
+    "facing=south,half=top,shape=straight": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs",
+        "weight": 16,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      }
+    ],
+    "facing=south,half=top,shape=inner_left": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner",
+        "weight": 16,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      }
+    ],
+    "facing=south,half=top,shape=inner_right": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner",
+        "weight": 16,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      }
+    ],
+    "facing=south,half=top,shape=outer_left": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer",
+        "weight": 16,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90,
+        "x": 180
+      }
+    ],
+    "facing=south,half=top,shape=outer_right": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer",
+        "weight": 16,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      }
+    ],
+    "facing=west,half=bottom,shape=straight": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs",
+        "weight": 16,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      }
+    ],
+    "facing=west,half=bottom,shape=inner_left": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner",
+        "weight": 16,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      }
+    ],
+    "facing=west,half=bottom,shape=inner_right": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner",
+        "weight": 16,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      }
+    ],
+    "facing=west,half=bottom,shape=outer_left": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer",
+        "weight": 16,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 90
+      }
+    ],
+    "facing=west,half=bottom,shape=outer_right": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer",
+        "weight": 16,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      }
+    ],
+    "facing=west,half=top,shape=straight": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs",
+        "weight": 16,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      }
+    ],
+    "facing=west,half=top,shape=inner_left": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner",
+        "weight": 16,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      }
+    ],
+    "facing=west,half=top,shape=inner_right": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner",
+        "weight": 16,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      }
+    ],
+    "facing=west,half=top,shape=outer_left": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer",
+        "weight": 16,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180,
+        "x": 180
+      }
+    ],
+    "facing=west,half=top,shape=outer_right": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer",
+        "weight": 16,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      }
+    ],
+    "facing=north,half=bottom,shape=straight": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs",
+        "weight": 16,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      }
+    ],
+    "facing=north,half=bottom,shape=inner_left": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner",
+        "weight": 16,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      }
+    ],
+    "facing=north,half=bottom,shape=inner_right": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner",
+        "weight": 16,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      }
+    ],
+    "facing=north,half=bottom,shape=outer_left": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer",
+        "weight": 16,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 180
+      }
+    ],
+    "facing=north,half=bottom,shape=outer_right": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer",
+        "weight": 16,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270
+      }
+    ],
+    "facing=north,half=top,shape=straight": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs",
+        "weight": 16,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      }
+    ],
+    "facing=north,half=top,shape=inner_left": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner",
+        "weight": 16,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      }
+    ],
+    "facing=north,half=top,shape=inner_right": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner",
+        "weight": 16,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_1",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_2",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_3",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_4",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_inner_5",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      }
+    ],
+    "facing=north,half=top,shape=outer_left": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer",
+        "weight": 16,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_1",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_2",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_3",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_4",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_5",
+        "weight": 12,
+        "uvlock": true,
+        "y": 270,
+        "x": 180
+      }
+    ],
+    "facing=north,half=top,shape=outer_right": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer",
+        "weight": 16,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_1",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_2",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_3",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_4",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_stairs_outer_5",
+        "weight": 12,
+        "uvlock": true,
+        "x": 180
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PIP",
+    "GBG",
+    "PIP"
+  ],
+  "key": {
+    "P": {
+      "item": "prismatic_anomaly:prismatic_ichor"
+    },
+    "I": {
+      "item": "irons_spellbooks:arcane_ingot"
+    },
+    "G": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "B": {
+      "item": "irons_spellbooks:diamond_spell_book"
+    }
+  },
+  "result": {
+    "id": "prismatic_anomaly:grimoire_of_the_neon_rift",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "beam_damage": 0.45,
+  "duration_ticks": 200,
+  "eye_reach": 1.4,
+  "eye_cooldown_ticks": 12
+}

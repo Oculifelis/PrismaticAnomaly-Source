@@ -1,0 +1,13 @@
+{
+  "bar_names": [
+    "entity.prismatic_anomaly.the_choir_of_the_rift"
+  ],
+  "frame": "prismatic_anomaly:textures/gui/boss_bar/choir_of_the_rift_frame.png",
+  "width": 244,
+  "height": 56,
+  "fill": "prismatic_anomaly:textures/gui/boss_bar/choir_of_the_rift_fill.png",
+  "fill_x": 31,
+  "fill_y": 34,
+  "frames": 16,
+  "frame_ms": 100
+}

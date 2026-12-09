@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "prismatic_anomaly:item/choir_lash_whip_in_hand"
+  }
+}

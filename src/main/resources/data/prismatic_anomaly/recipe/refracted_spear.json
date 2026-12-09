@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  P",
+    " IP",
+    "S  "
+  ],
+  "key": {
+    "P": {
+      "item": "prismatic_anomaly:prismatic_ichor"
+    },
+    "S": {
+      "item": "minecraft:blaze_rod"
+    },
+    "I": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "result": {
+    "id": "prismatic_anomaly:refracted_spear",
+    "count": 1
+  }
+}

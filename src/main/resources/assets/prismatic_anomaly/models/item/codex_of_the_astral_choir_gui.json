@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {"layer0": "prismatic_anomaly:item/codex_of_the_astral_choir"}
+}

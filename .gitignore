@@ -1,0 +1,14 @@
+.gradle/
+build/
+run/
+runs/
+out/
+.idea/
+*.iml
+.vscode/
+src/generated/resources/.cache/
+/DECISIONS.md
+tools/fxshots/*.out
+tools/bossbars/preview/
+tools/bossbars/__pycache__/
+run-gametest/

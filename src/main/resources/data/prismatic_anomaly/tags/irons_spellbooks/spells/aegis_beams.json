@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "irons_spellbooks:ray_of_frost",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:ray_of_siphoning",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:eldritch_blast",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:soulfire_ray",
+      "required": false
+    },
+    "prismatic_anomaly:solaris_prism_beam"
+  ]
+}

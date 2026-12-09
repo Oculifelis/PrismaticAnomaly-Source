@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PNP",
+    "EBE",
+    "PNP"
+  ],
+  "key": {
+    "P": {
+      "item": "prismatic_anomaly:prismatic_ichor"
+    },
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "B": {
+      "item": "prismatic_anomaly:grimoire_of_the_neon_rift"
+    }
+  },
+  "result": {
+    "id": "prismatic_anomaly:codex_of_the_astral_choir",
+    "count": 1
+  }
+}

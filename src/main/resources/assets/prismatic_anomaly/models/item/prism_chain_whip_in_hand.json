@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "prismatic_anomaly:item/prism_chain_whip_in_hand"
+  }
+}

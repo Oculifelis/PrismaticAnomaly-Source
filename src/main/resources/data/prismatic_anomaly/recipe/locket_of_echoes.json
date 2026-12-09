@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "GAG",
+    " R "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:chain"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "R": {
+      "item": "prismatic_anomaly:prismatic_rune"
+    }
+  },
+  "result": {
+    "id": "prismatic_anomaly:locket_of_echoes",
+    "count": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "parent": "prismatic_anomaly:slay_hyperfold",
+  "display": {
+    "icon": {
+      "id": "prismatic_anomaly:the_thousand_facets_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.prismatic_anomaly.slay_thousand_facets.title"
+    },
+    "description": {
+      "translate": "advancement.prismatic_anomaly.slay_thousand_facets.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "prismatic_anomaly:the_thousand_facets"
+        }
+      }
+    }
+  }
+}

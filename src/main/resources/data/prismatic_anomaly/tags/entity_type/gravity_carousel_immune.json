@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:ender_dragon",
+    "minecraft:wither",
+    "minecraft:warden",
+    "prismatic_anomaly:the_choir_of_the_rift",
+    "prismatic_anomaly:the_thousand_facets"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "prismatic_anomaly:astral_obsidian"
+    }
+  },
+  "result": {
+    "id": "prismatic_anomaly:astral_obsidian_wall",
+    "count": 6
+  }
+}

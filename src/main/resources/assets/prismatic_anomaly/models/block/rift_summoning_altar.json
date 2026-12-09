@@ -1,0 +1,577 @@
+{
+ "textures": {
+  "stone": "prismatic_anomaly:block/astral_obsidian_2",
+  "veined": "prismatic_anomaly:block/astral_obsidian",
+  "side": "prismatic_anomaly:block/altar_side_v2",
+  "top": "prismatic_anomaly:block/altar_top_v2",
+  "gold": "prismatic_anomaly:block/prism_gold",
+  "crystal": "prismatic_anomaly:block/refraction_pylon",
+  "rift": "prismatic_anomaly:block/rift_disc",
+  "particle": "prismatic_anomaly:block/altar_top_v2"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    3,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      13,
+      16,
+      16
+     ],
+     "texture": "#veined"
+    },
+    "south": {
+     "uv": [
+      0,
+      13,
+      16,
+      16
+     ],
+     "texture": "#veined"
+    },
+    "east": {
+     "uv": [
+      0,
+      13,
+      16,
+      16
+     ],
+     "texture": "#veined"
+    },
+    "west": {
+     "uv": [
+      0,
+      13,
+      16,
+      16
+     ],
+     "texture": "#veined"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#stone"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#stone"
+    }
+   }
+  },
+  {
+   "from": [
+    1.5,
+    3,
+    1.5
+   ],
+   "to": [
+    14.5,
+    9,
+    14.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.5,
+      7,
+      14.5,
+      13
+     ],
+     "texture": "#side"
+    },
+    "south": {
+     "uv": [
+      1.5,
+      7,
+      14.5,
+      13
+     ],
+     "texture": "#side"
+    },
+    "east": {
+     "uv": [
+      1.5,
+      7,
+      14.5,
+      13
+     ],
+     "texture": "#side"
+    },
+    "west": {
+     "uv": [
+      1.5,
+      7,
+      14.5,
+      13
+     ],
+     "texture": "#side"
+    },
+    "up": {
+     "uv": [
+      1.5,
+      1.5,
+      14.5,
+      14.5
+     ],
+     "texture": "#stone"
+    },
+    "down": {
+     "uv": [
+      1.5,
+      1.5,
+      14.5,
+      14.5
+     ],
+     "texture": "#stone"
+    }
+   }
+  },
+  {
+   "from": [
+    0.5,
+    9,
+    0.5
+   ],
+   "to": [
+    15.5,
+    11,
+    15.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.5,
+      5,
+      15.5,
+      7
+     ],
+     "texture": "#gold"
+    },
+    "south": {
+     "uv": [
+      0.5,
+      5,
+      15.5,
+      7
+     ],
+     "texture": "#gold"
+    },
+    "east": {
+     "uv": [
+      0.5,
+      5,
+      15.5,
+      7
+     ],
+     "texture": "#gold"
+    },
+    "west": {
+     "uv": [
+      0.5,
+      5,
+      15.5,
+      7
+     ],
+     "texture": "#gold"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#top"
+    },
+    "down": {
+     "uv": [
+      0.5,
+      0.5,
+      15.5,
+      15.5
+     ],
+     "texture": "#stone"
+    }
+   }
+  },
+  {
+   "from": [
+    3.5,
+    11.02,
+    3.5
+   ],
+   "to": [
+    12.5,
+    11.02,
+    12.5
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#rift"
+    }
+   },
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "shade": false
+  },
+  {
+   "from": [
+    1.0,
+    11,
+    1.0
+   ],
+   "to": [
+    2.5,
+    13.5,
+    2.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      13.5,
+      2.5,
+      15.0,
+      5
+     ],
+     "texture": "#crystal"
+    },
+    "south": {
+     "uv": [
+      1.0,
+      2.5,
+      2.5,
+      5
+     ],
+     "texture": "#crystal"
+    },
+    "east": {
+     "uv": [
+      13.5,
+      2.5,
+      15.0,
+      5
+     ],
+     "texture": "#crystal"
+    },
+    "west": {
+     "uv": [
+      1.0,
+      2.5,
+      2.5,
+      5
+     ],
+     "texture": "#crystal"
+    },
+    "up": {
+     "uv": [
+      1.0,
+      1.0,
+      2.5,
+      2.5
+     ],
+     "texture": "#crystal"
+    },
+    "down": {
+     "uv": [
+      1.0,
+      13.5,
+      2.5,
+      15.0
+     ],
+     "texture": "#crystal"
+    }
+   },
+   "rotation": {
+    "axis": "y",
+    "angle": 45,
+    "origin": [
+     1.75,
+     12.25,
+     1.75
+    ]
+   },
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "shade": false
+  },
+  {
+   "from": [
+    13.5,
+    11,
+    1.0
+   ],
+   "to": [
+    15.0,
+    13.5,
+    2.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.0,
+      2.5,
+      2.5,
+      5
+     ],
+     "texture": "#crystal"
+    },
+    "south": {
+     "uv": [
+      13.5,
+      2.5,
+      15.0,
+      5
+     ],
+     "texture": "#crystal"
+    },
+    "east": {
+     "uv": [
+      13.5,
+      2.5,
+      15.0,
+      5
+     ],
+     "texture": "#crystal"
+    },
+    "west": {
+     "uv": [
+      1.0,
+      2.5,
+      2.5,
+      5
+     ],
+     "texture": "#crystal"
+    },
+    "up": {
+     "uv": [
+      13.5,
+      1.0,
+      15.0,
+      2.5
+     ],
+     "texture": "#crystal"
+    },
+    "down": {
+     "uv": [
+      13.5,
+      13.5,
+      15.0,
+      15.0
+     ],
+     "texture": "#crystal"
+    }
+   },
+   "rotation": {
+    "axis": "y",
+    "angle": 45,
+    "origin": [
+     14.25,
+     12.25,
+     1.75
+    ]
+   },
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "shade": false
+  },
+  {
+   "from": [
+    1.0,
+    11,
+    13.5
+   ],
+   "to": [
+    2.5,
+    13.5,
+    15.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      13.5,
+      2.5,
+      15.0,
+      5
+     ],
+     "texture": "#crystal"
+    },
+    "south": {
+     "uv": [
+      1.0,
+      2.5,
+      2.5,
+      5
+     ],
+     "texture": "#crystal"
+    },
+    "east": {
+     "uv": [
+      1.0,
+      2.5,
+      2.5,
+      5
+     ],
+     "texture": "#crystal"
+    },
+    "west": {
+     "uv": [
+      13.5,
+      2.5,
+      15.0,
+      5
+     ],
+     "texture": "#crystal"
+    },
+    "up": {
+     "uv": [
+      1.0,
+      13.5,
+      2.5,
+      15.0
+     ],
+     "texture": "#crystal"
+    },
+    "down": {
+     "uv": [
+      1.0,
+      1.0,
+      2.5,
+      2.5
+     ],
+     "texture": "#crystal"
+    }
+   },
+   "rotation": {
+    "axis": "y",
+    "angle": 45,
+    "origin": [
+     1.75,
+     12.25,
+     14.25
+    ]
+   },
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "shade": false
+  },
+  {
+   "from": [
+    13.5,
+    11,
+    13.5
+   ],
+   "to": [
+    15.0,
+    13.5,
+    15.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.0,
+      2.5,
+      2.5,
+      5
+     ],
+     "texture": "#crystal"
+    },
+    "south": {
+     "uv": [
+      13.5,
+      2.5,
+      15.0,
+      5
+     ],
+     "texture": "#crystal"
+    },
+    "east": {
+     "uv": [
+      1.0,
+      2.5,
+      2.5,
+      5
+     ],
+     "texture": "#crystal"
+    },
+    "west": {
+     "uv": [
+      13.5,
+      2.5,
+      15.0,
+      5
+     ],
+     "texture": "#crystal"
+    },
+    "up": {
+     "uv": [
+      13.5,
+      13.5,
+      15.0,
+      15.0
+     ],
+     "texture": "#crystal"
+    },
+    "down": {
+     "uv": [
+      13.5,
+      1.0,
+      15.0,
+      2.5
+     ],
+     "texture": "#crystal"
+    }
+   },
+   "rotation": {
+    "axis": "y",
+    "angle": 45,
+    "origin": [
+     14.25,
+     12.25,
+     14.25
+    ]
+   },
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "shade": false
+  }
+ ],
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "ambientocclusion": false
+}

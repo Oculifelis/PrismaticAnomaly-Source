@@ -1,0 +1,31 @@
+{
+  "parent": "prismatic_anomaly:slay_hyperfold",
+  "display": {
+    "icon": {
+      "id": "prismatic_anomaly:the_prismatic_grimoire"
+    },
+    "title": {
+      "translate": "advancement.prismatic_anomaly.prismatic_grimoire.title"
+    },
+    "description": {
+      "translate": "advancement.prismatic_anomaly.prismatic_grimoire.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "prismatic_anomaly:the_prismatic_grimoire"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

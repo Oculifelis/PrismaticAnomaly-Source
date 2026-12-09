@@ -1,0 +1,12 @@
+{
+  "radius": 2.5,
+  "radius_per_level": 0.25,
+  "height": 3,
+  "duration_ticks": 160,
+  "duration_per_level_ticks": 20,
+  "resistance_ii_level": 5,
+  "enemy_slowness_amplifier": 0,
+  "soak_per_glyph": 4,
+  "glyphs": 7,
+  "bolt_reach": 3
+}

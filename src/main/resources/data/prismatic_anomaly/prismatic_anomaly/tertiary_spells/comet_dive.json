@@ -1,0 +1,8 @@
+{
+  "damage": 1.1,
+  "range": 40,
+  "launch_height": 12,
+  "dive_speed": 2.6,
+  "pass_share": 0.35,
+  "impact_radius": 6
+}

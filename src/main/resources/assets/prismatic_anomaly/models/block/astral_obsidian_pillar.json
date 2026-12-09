@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "prismatic_anomaly:block/chiseled_astral_obsidian",
+    "side": "prismatic_anomaly:block/astral_obsidian"
+  }
+}

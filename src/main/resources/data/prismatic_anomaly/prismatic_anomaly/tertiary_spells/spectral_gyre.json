@@ -1,0 +1,10 @@
+{
+  "damage": 1.0,
+  "range": 32,
+  "duration_ticks": 170,
+  "walk_speed": 0.32,
+  "pull_radius": 10.5,
+  "carry_ticks": 34,
+  "tick_share": 0.12,
+  "fling_speed": 1.7
+}

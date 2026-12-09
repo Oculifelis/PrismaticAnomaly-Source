@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "irons_spellbooks:scroll",
+          "functions": [
+            {
+              "function": "prismatic_anomaly:set_scroll_spell",
+              "spell": "prismatic_anomaly:field_of_eyes",
+              "min_level": 1,
+              "max_level": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

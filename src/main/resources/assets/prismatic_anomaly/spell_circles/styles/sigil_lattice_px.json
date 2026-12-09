@@ -1,0 +1,60 @@
+{
+  "layers": [
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/sigil_lattice_0.png",
+      "tint": "spell",
+      "part": "outer",
+      "spin": -0.2273,
+      "scale": 1.0646
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/sigil_lattice_1.png",
+      "tint": "pale",
+      "part": "outer",
+      "spin": -0.2273,
+      "scale": 1.0646
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/sigil_lattice_2.png",
+      "tint": "white",
+      "part": "outer",
+      "spin": -0.2273,
+      "scale": 1.0646
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/sigil_lattice_3.png",
+      "tint": "spell",
+      "part": "outer",
+      "spin": 0.0,
+      "scale": 1.0646
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/sigil_lattice_4.png",
+      "tint": "pale",
+      "part": "outer",
+      "spin": 0.0,
+      "scale": 1.0646
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/sigil_lattice_5.png",
+      "tint": "pale",
+      "part": "outer",
+      "spin": 0.2727,
+      "scale": 1.0646
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/sigil_lattice_6.png",
+      "tint": "spell",
+      "part": "outer",
+      "spin": 0.4545,
+      "scale": 1.0646
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/sigil_lattice_7.png",
+      "tint": "pale",
+      "part": "outer",
+      "spin": 0.4545,
+      "scale": 1.0646
+    }
+  ]
+}

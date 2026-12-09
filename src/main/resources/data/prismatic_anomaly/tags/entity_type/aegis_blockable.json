@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "irons_spellbooks:wisp",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:firefly_swarm",
+      "required": false
+    }
+  ]
+}

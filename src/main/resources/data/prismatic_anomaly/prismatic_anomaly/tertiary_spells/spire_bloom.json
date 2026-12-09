@@ -1,0 +1,8 @@
+{
+  "damage": 1.0,
+  "range": 28,
+  "spire_share": 0.6,
+  "lift": 0.9,
+  "slam_radius": 12,
+  "slam_share": 1.4
+}

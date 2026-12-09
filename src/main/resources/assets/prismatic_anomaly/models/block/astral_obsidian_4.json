@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "prismatic_anomaly:block/astral_obsidian_4"
+  }
+}

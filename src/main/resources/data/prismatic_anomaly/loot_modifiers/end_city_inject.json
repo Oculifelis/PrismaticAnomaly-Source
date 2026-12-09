@@ -1,0 +1,10 @@
+{
+  "type": "prismatic_anomaly:add_table",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:chests/end_city_treasure"
+    }
+  ],
+  "table": "prismatic_anomaly:inject/end_city_prismatic"
+}

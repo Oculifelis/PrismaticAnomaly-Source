@@ -1,0 +1,35 @@
+{
+  "layers": [
+    {
+      "texture": "prismatic_anomaly:textures/fx/circle/facet_rim_white.png",
+      "tint": "white",
+      "part": "outer"
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/circle/facet_band.png",
+      "tint": "spell",
+      "part": "outer"
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/circle/facet_band_pale.png",
+      "tint": "pale",
+      "part": "outer"
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/circle/facet_star.png",
+      "tint": "spell",
+      "part": "inner"
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/circle/facet_star_pale.png",
+      "tint": "pale",
+      "part": "inner"
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/circle/facet_star_white.png",
+      "tint": "white",
+      "part": "inner"
+    }
+  ],
+  "release": "shatter"
+}

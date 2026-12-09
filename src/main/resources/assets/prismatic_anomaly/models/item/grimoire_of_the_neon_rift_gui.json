@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {"layer0": "prismatic_anomaly:item/grimoire_of_the_neon_rift"}
+}

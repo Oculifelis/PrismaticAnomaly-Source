@@ -1,0 +1,60 @@
+{
+  "layers": [
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/ring_choir_0.png",
+      "tint": "spell",
+      "part": "outer",
+      "spin": -0.6364,
+      "scale": 1.0463
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/ring_choir_1.png",
+      "tint": "pale",
+      "part": "outer",
+      "spin": -0.6364,
+      "scale": 1.0463
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/ring_choir_2.png",
+      "tint": "pale",
+      "part": "outer",
+      "spin": -0.3636,
+      "scale": 1.0463
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/ring_choir_3.png",
+      "tint": "spell",
+      "part": "outer",
+      "spin": 0.0,
+      "scale": 1.0463
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/ring_choir_4.png",
+      "tint": "pale",
+      "part": "outer",
+      "spin": 0.0,
+      "scale": 1.0463
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/ring_choir_5.png",
+      "tint": "spell",
+      "part": "outer",
+      "spin": 0.2727,
+      "scale": 1.0463
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/ring_choir_6.png",
+      "tint": "pale",
+      "part": "outer",
+      "spin": 0.2727,
+      "scale": 1.0463
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/ring_choir_7.png",
+      "tint": "white",
+      "part": "outer",
+      "spin": 0.2727,
+      "scale": 1.0463
+    }
+  ]
+}

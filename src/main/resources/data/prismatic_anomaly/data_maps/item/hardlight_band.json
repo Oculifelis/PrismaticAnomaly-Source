@@ -1,0 +1,9 @@
+{
+  "values": {
+    "prismatic_anomaly:hardlight_band": {
+      "amplifier": 0,
+      "duration_ticks": 100,
+      "cooldown_ticks": 400
+    }
+  }
+}

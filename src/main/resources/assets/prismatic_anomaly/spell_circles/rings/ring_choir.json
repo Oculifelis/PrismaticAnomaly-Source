@@ -1,0 +1,58 @@
+{
+  "kind": "ring",
+  "elements": [
+    {
+      "type": "band",
+      "radius": 1.0,
+      "width": 0.005,
+      "glow": 6
+    },
+    {
+      "type": "dashes",
+      "radius": 0.97,
+      "width": 0.002,
+      "count": 72,
+      "duty": 0.7,
+      "tint": "pale",
+      "spin": -0.4
+    },
+    {
+      "type": "nodes",
+      "radius": 0.935,
+      "count": 7,
+      "size": 0.022,
+      "width": 0.0018,
+      "spin": 0.3
+    },
+    {
+      "type": "runes",
+      "radius": 0.895,
+      "size": 0.035,
+      "count": 35,
+      "width": 0.002,
+      "spin": 0.3,
+      "seed": 3,
+      "tint": "pale"
+    },
+    {
+      "type": "band",
+      "radius": 0.865,
+      "width": 0.002
+    },
+    {
+      "type": "band",
+      "radius": 0.85,
+      "width": 0.02,
+      "alpha": 0.2
+    },
+    {
+      "type": "ticks",
+      "radius": 0.82,
+      "length": 0.03,
+      "count": 56,
+      "width": 0.0015,
+      "spin": -0.7
+    }
+  ],
+  "pixel_style": "prismatic_anomaly:ring_choir_px"
+}
