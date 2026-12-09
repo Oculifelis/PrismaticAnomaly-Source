@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MIM",
+    "IUI",
+    "MIM"
+  ],
+  "key": {
+    "M": {
+      "item": "prismatic_anomaly:prismatic_manuscript"
+    },
+    "I": {
+      "item": "prismatic_anomaly:prismatic_ichor"
+    },
+    "U": {
+      "item": "prismatic_anomaly:unfolded_facet"
+    }
+  },
+  "result": {
+    "id": "prismatic_anomaly:fractured_heart",
+    "count": 1
+  }
+}

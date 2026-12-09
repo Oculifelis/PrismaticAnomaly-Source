@@ -1,0 +1,46 @@
+{
+  "layers": [
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/ring_astral_0.png",
+      "tint": "spell",
+      "part": "outer",
+      "spin": -0.4545,
+      "scale": 1.0463
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/ring_astral_1.png",
+      "tint": "pale",
+      "part": "outer",
+      "spin": -0.4545,
+      "scale": 1.0463
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/ring_astral_2.png",
+      "tint": "spell",
+      "part": "outer",
+      "spin": 0.0,
+      "scale": 1.0463
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/ring_astral_3.png",
+      "tint": "pale",
+      "part": "outer",
+      "spin": 0.0,
+      "scale": 1.0463
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/ring_astral_4.png",
+      "tint": "pale",
+      "part": "outer",
+      "spin": 0.3182,
+      "scale": 1.0463
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/ring/ring_astral_5.png",
+      "tint": "pale",
+      "part": "outer",
+      "spin": 0.7273,
+      "scale": 1.0463
+    }
+  ]
+}

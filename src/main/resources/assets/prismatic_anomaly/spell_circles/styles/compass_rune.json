@@ -1,0 +1,30 @@
+{
+  "layers": [
+    {
+      "texture": "prismatic_anomaly:textures/fx/circle/compass_band.png",
+      "tint": "spell",
+      "part": "outer"
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/circle/compass_band_pale.png",
+      "tint": "pale",
+      "part": "outer"
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/circle/compass_core.png",
+      "tint": "spell",
+      "part": "inner"
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/circle/compass_core_pale.png",
+      "tint": "pale",
+      "part": "inner"
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/circle/compass_core_white.png",
+      "tint": "white",
+      "part": "inner"
+    }
+  ],
+  "release": "lift"
+}

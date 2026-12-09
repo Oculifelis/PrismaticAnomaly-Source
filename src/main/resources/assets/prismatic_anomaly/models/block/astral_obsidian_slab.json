@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "prismatic_anomaly:block/astral_obsidian",
+    "side": "prismatic_anomaly:block/astral_obsidian",
+    "top": "prismatic_anomaly:block/astral_obsidian"
+  }
+}

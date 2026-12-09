@@ -1,0 +1,38 @@
+{
+  "layers": [
+    {
+      "texture": "prismatic_anomaly:textures/fx/circle/lattice_rim.png",
+      "tint": "spell",
+      "part": "outer"
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/circle/lattice_rim_pale.png",
+      "tint": "pale",
+      "part": "outer"
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/circle/lattice_rim_white.png",
+      "tint": "white",
+      "part": "outer"
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/circle/lattice_grid.png",
+      "tint": "spell",
+      "part": "inner",
+      "spin": 0.0
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/circle/lattice_grid_pale.png",
+      "tint": "pale",
+      "part": "inner",
+      "spin": 0.0
+    },
+    {
+      "texture": "prismatic_anomaly:textures/fx/circle/lattice_grid_white.png",
+      "tint": "white",
+      "part": "inner",
+      "spin": 0.0
+    }
+  ],
+  "release": "split"
+}

@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.4
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "prismatic_anomaly:prismatic_ichor",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prismatic_anomaly:codex_of_the_astral_choir",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prismatic_anomaly:rift_resonator",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

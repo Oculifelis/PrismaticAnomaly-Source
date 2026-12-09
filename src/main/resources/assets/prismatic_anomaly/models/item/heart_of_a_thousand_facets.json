@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "prismatic_anomaly:item/heart_of_a_thousand_facets"
+  }
+}

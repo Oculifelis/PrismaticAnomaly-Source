@@ -1,0 +1,99 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "min": 2,
+        "max": 4
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "prismatic_anomaly:prismatic_ichor",
+          "weight": 20,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prismatic_anomaly:prismatic_rune",
+          "weight": 16,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prismatic_anomaly:prismatic_upgrade_orb",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prismatic_anomaly:prism_rod",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prismatic_anomaly:grimoire_of_the_neon_rift",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prismatic_anomaly:ring_of_endless_refraction",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prismatic_anomaly:ocular_pendant",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:amethyst_shard",
+          "weight": 18,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 3,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prismatic_anomaly:prismatic_fragment",
+          "weight": 22,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prismatic_anomaly:prismatic_manuscript",
+          "weight": 6
+        }
+      ]
+    }
+  ]
+}

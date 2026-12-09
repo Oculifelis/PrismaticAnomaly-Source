@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FIF",
+    "IBI",
+    "FIF"
+  ],
+  "key": {
+    "F": {
+      "item": "prismatic_anomaly:prismatic_fragment"
+    },
+    "I": {
+      "item": "prismatic_anomaly:prismatic_ichor"
+    },
+    "B": {
+      "item": "minecraft:book"
+    }
+  },
+  "result": {
+    "id": "prismatic_anomaly:prismatic_manuscript",
+    "count": 1
+  }
+}

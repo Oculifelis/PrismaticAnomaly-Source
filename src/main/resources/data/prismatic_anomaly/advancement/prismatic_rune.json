@@ -1,0 +1,31 @@
+{
+  "parent": "prismatic_anomaly:root",
+  "display": {
+    "icon": {
+      "id": "prismatic_anomaly:prismatic_rune"
+    },
+    "title": {
+      "translate": "advancement.prismatic_anomaly.prismatic_rune.title"
+    },
+    "description": {
+      "translate": "advancement.prismatic_anomaly.prismatic_rune.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "prismatic_anomaly:prismatic_rune"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

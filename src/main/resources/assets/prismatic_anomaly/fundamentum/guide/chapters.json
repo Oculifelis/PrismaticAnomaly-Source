@@ -1,0 +1,11 @@
+{
+  "title": "Prismatic Anomaly",
+  "icon": "prismatic_anomaly:prismatic_ichor",
+  "chapters": [
+    {
+      "id": "field_guide",
+      "title": "Prismatic Anomaly",
+      "icon": "prismatic_anomaly:prismatic_ichor"
+    }
+  ]
+}

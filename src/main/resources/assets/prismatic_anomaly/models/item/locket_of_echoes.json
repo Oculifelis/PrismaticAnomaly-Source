@@ -1,0 +1,6 @@
+{
+  "parent": "prismatic_anomaly:item/ocular_pendant",
+  "textures": {
+    "layer0": "prismatic_anomaly:item/locket_of_echoes"
+  }
+}

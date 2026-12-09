@@ -1,0 +1,10 @@
+{
+  "type": "prismatic_anomaly:add_table",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:chests/ancient_city"
+    }
+  ],
+  "table": "prismatic_anomaly:inject/ancient_city_prismatic"
+}

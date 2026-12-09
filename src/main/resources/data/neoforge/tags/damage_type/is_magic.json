@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "fundamentum:prismatic",
+    "prismatic_anomaly:refraction",
+    "prismatic_anomaly:prismatic_burn",
+    "prismatic_anomaly:void_burn"
+  ]
+}

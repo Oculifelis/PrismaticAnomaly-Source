@@ -1,0 +1,90 @@
+{
+  "kind": "circle",
+  "elements": [
+    {
+      "type": "band",
+      "radius": 1.0,
+      "width": 0.012,
+      "glow": 4
+    },
+    {
+      "type": "runes",
+      "radius": 0.93,
+      "size": 0.06,
+      "count": 24,
+      "width": 0.0045,
+      "tint": "pale",
+      "spin": 0.3
+    },
+    {
+      "type": "band",
+      "radius": 0.87,
+      "width": 0.006
+    },
+    {
+      "type": "star",
+      "radius": 0.86,
+      "count": 12,
+      "step": 5,
+      "width": 0.003,
+      "spin": -0.25
+    },
+    {
+      "type": "star",
+      "radius": 0.86,
+      "count": 12,
+      "step": 1,
+      "width": 0.0025,
+      "spin": -0.25,
+      "tint": "pale"
+    },
+    {
+      "type": "nodes",
+      "radius": 0.86,
+      "count": 12,
+      "size": 0.03,
+      "width": 0.003,
+      "spin": -0.25
+    },
+    {
+      "type": "band",
+      "radius": 0.55,
+      "width": 0.005
+    },
+    {
+      "type": "star",
+      "radius": 0.55,
+      "count": 6,
+      "step": 2,
+      "width": 0.004,
+      "spin": 0.5,
+      "tint": "pale"
+    },
+    {
+      "type": "spokes",
+      "radius": 0.55,
+      "inner": 0.2,
+      "count": 12,
+      "width": 0.0018,
+      "spin": 0.5
+    },
+    {
+      "type": "band",
+      "radius": 0.2,
+      "width": 0.006,
+      "tint": "pale"
+    },
+    {
+      "type": "disc",
+      "radius": 0.2,
+      "alpha": 0.35,
+      "tint": "pale"
+    },
+    {
+      "type": "disc",
+      "radius": 1.0,
+      "alpha": 0.06
+    }
+  ],
+  "pixel_style": "prismatic_anomaly:sigil_lattice_px"
+}

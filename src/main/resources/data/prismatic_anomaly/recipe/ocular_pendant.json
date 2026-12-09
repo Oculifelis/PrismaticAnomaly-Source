@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "GEG",
+    " R "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "R": {
+      "item": "prismatic_anomaly:prismatic_rune"
+    }
+  },
+  "result": {
+    "id": "prismatic_anomaly:ocular_pendant",
+    "count": 1
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "textures": {
+    "particle": "prismatic_anomaly:item/prism_chain_whip"
+  },
+  "base": {
+    "parent": "prismatic_anomaly:item/prism_chain_whip_handle"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "prismatic_anomaly:item/prism_chain_whip_icon"
+    },
+    "ground": {
+      "parent": "prismatic_anomaly:item/prism_chain_whip_icon"
+    },
+    "fixed": {
+      "parent": "prismatic_anomaly:item/prism_chain_whip_icon"
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "fundamentum:whip_flat_handles": 1
+      },
+      "model": "prismatic_anomaly:item/prism_chain_whip_flat"
+    }
+  ]
+}

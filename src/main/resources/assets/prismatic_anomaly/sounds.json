@@ -1,0 +1,677 @@
+{
+  "spell.starshard_volley.cast": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.starshard_volley.cast",
+    "sounds": [
+      {
+        "name": "prismatic_anomaly:spell/starshard_volley/cast",
+        "volume": 0.6,
+        "pitch": 0.88
+      }
+    ]
+  },
+  "spell.lash_of_the_choir.cast": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.lash_of_the_choir.cast",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.sweep",
+        "type": "event",
+        "pitch": 0.75,
+        "volume": 1.0
+      }
+    ]
+  },
+  "spell.prismatic_blink.cast": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.prismatic_blink.cast",
+    "sounds": [
+      {
+        "name": "minecraft:entity.enderman.teleport",
+        "type": "event",
+        "pitch": 1.3,
+        "volume": 1.0
+      }
+    ]
+  },
+  "spell.chromatic_crucible.erupt": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.chromatic_crucible.erupt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.explode",
+        "type": "event",
+        "pitch": 1.4,
+        "volume": 0.7
+      }
+    ]
+  },
+  "spell.ocular_ward.chime": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.ocular_ward.chime",
+    "sounds": [
+      {
+        "name": "minecraft:block.respawn_anchor.charge",
+        "type": "event",
+        "pitch": 1.3,
+        "volume": 0.7
+      }
+    ]
+  },
+  "spell.rift_javelin.throw": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.rift_javelin.throw",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.throw",
+        "type": "event",
+        "pitch": 1.1,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:item.trident.riptide_1",
+        "type": "event",
+        "pitch": 1.3,
+        "volume": 0.6
+      }
+    ]
+  },
+  "spell.prismatic_supercluster.erupt": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.prismatic_supercluster.erupt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker_fangs.attack",
+        "type": "event",
+        "pitch": 0.75,
+        "volume": 1.0
+      }
+    ]
+  },
+  "spell.gravity_carousel.hum": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.gravity_carousel.hum",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.activate",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 1.0
+      }
+    ]
+  },
+  "spell.solaris_prism_beam.beam": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.solaris_prism_beam.beam",
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.shoot",
+        "type": "event",
+        "pitch": 0.55,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:entity.ghast.shoot",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "spell.starlight_deluge.chord": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.starlight_deluge.chord",
+    "sounds": [
+      {
+        "name": "minecraft:entity.lightning_bolt.thunder",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 1.5
+      },
+      {
+        "name": "minecraft:entity.generic.explode",
+        "type": "event",
+        "pitch": 0.55,
+        "volume": 1.5
+      }
+    ]
+  },
+  "spell.iridescent_tendrils.drain": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.iridescent_tendrils.drain",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.heartbeat",
+        "type": "event",
+        "pitch": 1.5,
+        "volume": 1.0
+      }
+    ]
+  },
+  "spell.supernova_apotheosis.charge": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.supernova_apotheosis.charge",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.sonic_charge",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1.4
+      }
+    ]
+  },
+  "spell.supernova_apotheosis.detonate": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.supernova_apotheosis.detonate",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.explode",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 3.0
+      },
+      {
+        "name": "minecraft:entity.lightning_bolt.thunder",
+        "type": "event",
+        "pitch": 0.55,
+        "volume": 3.0
+      }
+    ]
+  },
+  "entity.the_choir_of_the_rift.ambient": {
+    "subtitle": "subtitles.prismatic_anomaly.entity.the_choir_of_the_rift.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:block.portal.ambient",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.the_choir_of_the_rift.phase": {
+    "subtitle": "subtitles.prismatic_anomaly.entity.the_choir_of_the_rift.phase",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ender_dragon.growl",
+        "type": "event",
+        "pitch": 1.35,
+        "volume": 1.0
+      }
+    ]
+  },
+  "spell.refraction.shatter": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.refraction.shatter",
+    "sounds": [
+      {
+        "name": "minecraft:block.glass.break",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 1.0
+      }
+    ]
+  },
+  "spell.chromatic_arcstorm.strike": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.chromatic_arcstorm.strike",
+    "sounds": [
+      {
+        "name": "minecraft:entity.lightning_bolt.thunder",
+        "type": "event",
+        "pitch": 1.0,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:entity.lightning_bolt.impact",
+        "type": "event",
+        "pitch": 1.0,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.the_hyperfold.shift": {
+    "subtitle": "subtitles.prismatic_anomaly.entity.the_hyperfold.shift",
+    "sounds": [
+      {
+        "name": "minecraft:entity.enderman.teleport",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block.respawn_anchor.deplete",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 1.0
+      }
+    ]
+  },
+  "spell.kaleidoscope_cataclysm.shatter": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.kaleidoscope_cataclysm.shatter",
+    "sounds": [
+      {
+        "name": "minecraft:block.glass.break",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1.2
+      },
+      {
+        "name": "minecraft:entity.generic.explode",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 1.0
+      }
+    ]
+  },
+  "spell.prismatic_blink.chime": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.prismatic_blink.chime",
+    "sounds": [
+      {
+        "name": "minecraft:entity.enderman.teleport",
+        "type": "event",
+        "pitch": 1.5,
+        "volume": 0.6
+      }
+    ]
+  },
+  "spell.starshard_volley.chime": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.starshard_volley.chime",
+    "sounds": [
+      {
+        "name": "prismatic_anomaly:spell/starshard_volley/guard",
+        "volume": 0.78
+      }
+    ]
+  },
+  "spell.starshard_volley.sparkle": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.starshard_volley.sparkle",
+    "sounds": [
+      {
+        "name": "prismatic_anomaly:spell/starshard_volley/cast",
+        "volume": 0.92
+      }
+    ]
+  },
+  "spell.starshard_volley.launch": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.starshard_volley.launch",
+    "sounds": [
+      {
+        "name": "prismatic_anomaly:spell/starshard_volley/launch_1",
+        "volume": 0.68
+      },
+      {
+        "name": "prismatic_anomaly:spell/starshard_volley/launch_2",
+        "volume": 0.68
+      },
+      {
+        "name": "prismatic_anomaly:spell/starshard_volley/launch_3",
+        "volume": 0.68
+      },
+      {
+        "name": "prismatic_anomaly:spell/starshard_volley/launch_4",
+        "volume": 0.68
+      }
+    ]
+  },
+  "spell.starshard_volley.impact": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.starshard_volley.impact",
+    "sounds": [
+      {
+        "name": "prismatic_anomaly:spell/starshard_volley/impact_1",
+        "volume": 0.7
+      },
+      {
+        "name": "prismatic_anomaly:spell/starshard_volley/impact_2",
+        "volume": 0.7
+      },
+      {
+        "name": "prismatic_anomaly:spell/starshard_volley/impact_3",
+        "volume": 0.7
+      }
+    ]
+  },
+  "spell.sword_meridian.mark": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.sword_meridian.mark",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "pitch": 1.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "spell.sword_meridian.release": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.sword_meridian.release",
+    "sounds": [
+      {
+        "name": "minecraft:entity.illusioner.cast_spell",
+        "type": "event",
+        "pitch": 1.3,
+        "volume": 1.0
+      }
+    ]
+  },
+  "spell.sword_meridian.blade": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.sword_meridian.blade",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.throw",
+        "type": "event",
+        "pitch": 1.25,
+        "volume": 0.9
+      }
+    ]
+  },
+  "spell.sword_meridian.shatter": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.sword_meridian.shatter",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_cluster.break",
+        "type": "event",
+        "pitch": 0.9,
+        "volume": 1.0
+      }
+    ]
+  },
+  "spell.black_sun_aperture.open": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.black_sun_aperture.open",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.activate",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 1.2
+      }
+    ]
+  },
+  "spell.black_sun_aperture.close": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.black_sun_aperture.close",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.deactivate",
+        "type": "event",
+        "pitch": 0.55,
+        "volume": 1.2
+      }
+    ]
+  },
+  "spell.black_sun_aperture.burn": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.black_sun_aperture.burn",
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.burn",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 0.6
+      }
+    ]
+  },
+  "spell.spectral_gyre.form": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.spectral_gyre.form",
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker.prepare_summon",
+        "type": "event",
+        "pitch": 1.2,
+        "volume": 1.0
+      }
+    ]
+  },
+  "spell.spectral_gyre.howl": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.spectral_gyre.howl",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.riptide_3",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 0.9
+      }
+    ]
+  },
+  "spell.spectral_gyre.fling": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.spectral_gyre.fling",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.sweep",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "spell.hardlight_colossus.form": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.hardlight_colossus.form",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.power_select",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 1.2
+      }
+    ]
+  },
+  "spell.hardlight_colossus.swing": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.hardlight_colossus.swing",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.sweep",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 1.0
+      }
+    ]
+  },
+  "spell.hardlight_colossus.impact": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.hardlight_colossus.impact",
+    "sounds": [
+      {
+        "name": "minecraft:entity.iron_golem.attack",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1.2
+      }
+    ]
+  },
+  "spell.hardlight_colossus.block": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.hardlight_colossus.block",
+    "sounds": [
+      {
+        "name": "minecraft:item.shield.block",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 1.0
+      }
+    ]
+  },
+  "spell.hardlight_colossus.break": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.hardlight_colossus.break",
+    "sounds": [
+      {
+        "name": "minecraft:block.glass.break",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1.2
+      }
+    ]
+  },
+  "spell.gallery_of_angles.place": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.gallery_of_angles.place",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.place",
+        "type": "event",
+        "pitch": 1.4,
+        "volume": 1.0
+      }
+    ]
+  },
+  "spell.gallery_of_angles.link": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.gallery_of_angles.link",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.resonate",
+        "type": "event",
+        "pitch": 1.5,
+        "volume": 0.9
+      }
+    ]
+  },
+  "spell.gallery_of_angles.pass": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.gallery_of_angles.pass",
+    "sounds": [
+      {
+        "name": "minecraft:entity.illusioner.mirror_move",
+        "type": "event",
+        "pitch": 1.4,
+        "volume": 0.8
+      }
+    ]
+  },
+  "spell.refraction_loom.weave": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.refraction_loom.weave",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 1.0
+      }
+    ]
+  },
+  "spell.refraction_loom.taut": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.refraction_loom.taut",
+    "sounds": [
+      {
+        "name": "minecraft:item.crossbow.loading_end",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "spell.refraction_loom.snap": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.refraction_loom.snap",
+    "sounds": [
+      {
+        "name": "minecraft:item.crossbow.shoot",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 1.2
+      }
+    ]
+  },
+  "spell.spire_bloom.rise": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.spire_bloom.rise",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_cluster.place",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1.2
+      }
+    ]
+  },
+  "spell.spire_bloom.shatter": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.spire_bloom.shatter",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_cluster.break",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 1.2
+      }
+    ]
+  },
+  "spell.spire_bloom.slam": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.spire_bloom.slam",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.explode",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 0.9
+      }
+    ]
+  },
+  "spell.comet_dive.launch": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.comet_dive.launch",
+    "sounds": [
+      {
+        "name": "minecraft:entity.firework_rocket.launch",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 1.0
+      }
+    ]
+  },
+  "spell.comet_dive.charge": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.comet_dive.charge",
+    "sounds": [
+      {
+        "name": "minecraft:block.respawn_anchor.charge",
+        "type": "event",
+        "pitch": 1.2,
+        "volume": 0.9
+      }
+    ]
+  },
+  "spell.comet_dive.fall": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.comet_dive.fall",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.swoop",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 1.0
+      }
+    ]
+  },
+  "spell.comet_dive.impact": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.comet_dive.impact",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.explode",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1.1
+      }
+    ]
+  },
+  "spell.field_of_eyes.open": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.field_of_eyes.open",
+    "sounds": [
+      {
+        "name": "minecraft:block.end_portal_frame.fill",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1.2
+      }
+    ]
+  },
+  "spell.field_of_eyes.beam": {
+    "subtitle": "subtitles.prismatic_anomaly.spell.field_of_eyes.beam",
+    "sounds": [
+      {
+        "name": "minecraft:entity.shulker.shoot",
+        "type": "event",
+        "pitch": 1.4,
+        "volume": 0.8
+      }
+    ]
+  },
+  "item.prism_wings.flap": {
+    "subtitle": "subtitles.prismatic_anomaly.item.prism_wings.flap",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "volume": 0.6,
+        "pitch": 1.35
+      },
+      {
+        "name": "minecraft:entity.phantom.flap",
+        "type": "event",
+        "volume": 0.35,
+        "pitch": 1.55
+      }
+    ]
+  },
+  "item.prism_wings.takeoff": {
+    "subtitle": "subtitles.prismatic_anomaly.item.prism_wings.takeoff",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.resonate",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.25
+      }
+    ]
+  }
+}

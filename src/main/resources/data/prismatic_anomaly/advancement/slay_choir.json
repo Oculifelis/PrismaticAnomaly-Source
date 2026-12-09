@@ -1,0 +1,27 @@
+{
+  "parent": "prismatic_anomaly:root",
+  "display": {
+    "icon": {
+      "id": "prismatic_anomaly:the_prismatic_grimoire"
+    },
+    "title": {
+      "translate": "advancement.prismatic_anomaly.slay_choir.title"
+    },
+    "description": {
+      "translate": "advancement.prismatic_anomaly.slay_choir.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "prismatic_anomaly:the_choir_of_the_rift"
+        }
+      }
+    }
+  }
+}

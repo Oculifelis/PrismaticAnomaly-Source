@@ -1,0 +1,1527 @@
+{
+  "replace": false,
+  "values": {
+    "prismatic_anomaly:astral_celebrant_cowl": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:fabrico",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 3
+        }
+      ]
+    },
+    "prismatic_anomaly:astral_celebrant_leggings": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:fabrico",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 3
+        }
+      ]
+    },
+    "prismatic_anomaly:astral_celebrant_robes": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:fabrico",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        }
+      ]
+    },
+    "prismatic_anomaly:astral_celebrant_slippers": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:fabrico",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 2
+        }
+      ]
+    },
+    "prismatic_anomaly:astral_obsidian": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:tenebrae",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 2
+        }
+      ]
+    },
+    "prismatic_anomaly:astral_obsidian_pillar": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:tenebrae",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 2
+        }
+      ]
+    },
+    "prismatic_anomaly:astral_obsidian_slab": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:tenebrae",
+          "amount": 1
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 1
+        }
+      ]
+    },
+    "prismatic_anomaly:astral_obsidian_stairs": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:tenebrae",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 1
+        }
+      ]
+    },
+    "prismatic_anomaly:astral_obsidian_wall": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:tenebrae",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 2
+        }
+      ]
+    },
+    "prismatic_anomaly:aurora_brazier": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 2
+        }
+      ]
+    },
+    "prismatic_anomaly:bottled_starlight": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 2
+        }
+      ]
+    },
+    "prismatic_anomaly:chiseled_astral_obsidian": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:tenebrae",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 2
+        }
+      ]
+    },
+    "prismatic_anomaly:choir_lash_whip": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:instrumentum",
+          "amount": 3
+        }
+      ]
+    },
+    "prismatic_anomaly:choir_regalia_boots": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 2
+        }
+      ]
+    },
+    "prismatic_anomaly:choir_regalia_crown": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 3
+        }
+      ]
+    },
+    "prismatic_anomaly:choir_regalia_leggings": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 3
+        }
+      ]
+    },
+    "prismatic_anomaly:choir_regalia_vestments": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        }
+      ]
+    },
+    "prismatic_anomaly:codex_of_the_astral_choir": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:cognitio",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 5
+        }
+      ]
+    },
+    "prismatic_anomaly:crest_raptor_spawn_egg": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:volatus",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 2
+        }
+      ]
+    },
+    "prismatic_anomaly:elixir_of_refraction": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:alkimia",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:permutatio",
+          "amount": 3
+        }
+      ]
+    },
+    "prismatic_anomaly:facet_gauntlets": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        }
+      ]
+    },
+    "prismatic_anomaly:facet_shards": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 2
+        }
+      ]
+    },
+    "prismatic_anomaly:folded_core": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:permutatio",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 4
+        }
+      ]
+    },
+    "prismatic_anomaly:fractured_heart": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 6
+        }
+      ]
+    },
+    "prismatic_anomaly:grimoire_of_the_neon_rift": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:cognitio",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 5
+        }
+      ]
+    },
+    "prismatic_anomaly:halo_of_the_choir": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 3
+        }
+      ]
+    },
+    "prismatic_anomaly:hardlight_band": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 3
+        }
+      ]
+    },
+    "prismatic_anomaly:heart_of_a_thousand_facets": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 4
+        }
+      ]
+    },
+    "prismatic_anomaly:hyperfold_band": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:permutatio",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:motus",
+          "amount": 3
+        }
+      ]
+    },
+    "prismatic_anomaly:lantern_ape_spawn_egg": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 1
+        }
+      ]
+    },
+    "prismatic_anomaly:locket_of_echoes": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 4
+        }
+      ]
+    },
+    "prismatic_anomaly:lumen_wisp_spawn_egg": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:volatus",
+          "amount": 2
+        }
+      ]
+    },
+    "prismatic_anomaly:luminous_prism_lamp": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:potentia",
+          "amount": 2
+        }
+      ]
+    },
+    "prismatic_anomaly:ocular_pendant": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 3
+        }
+      ]
+    },
+    "prismatic_anomaly:prism_chain_whip": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:instrumentum",
+          "amount": 3
+        }
+      ]
+    },
+    "prismatic_anomaly:prism_rod": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:instrumentum",
+          "amount": 4
+        }
+      ]
+    },
+    "prismatic_anomaly:prism_stag_spawn_egg": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 2
+        }
+      ]
+    },
+    "prismatic_anomaly:prism_wings": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:volatus",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 3
+        }
+      ]
+    },
+    "prismatic_anomaly:prismatic_boss_bag": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:desiderium",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:fabrico",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        }
+      ]
+    },
+    "prismatic_anomaly:prismatic_cluster": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:auram",
+          "amount": 2
+        }
+      ]
+    },
+    "prismatic_anomaly:prismatic_crystal_block": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        }
+      ]
+    },
+    "prismatic_anomaly:prismatic_fragment": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 2
+        }
+      ]
+    },
+    "prismatic_anomaly:prismatic_ichor": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:alkimia",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 3
+        }
+      ]
+    },
+    "prismatic_anomaly:prismatic_manuscript": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:cognitio",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 2
+        }
+      ]
+    },
+    "prismatic_anomaly:prismatic_rune": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:cognitio",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 2
+        }
+      ]
+    },
+    "prismatic_anomaly:prismatic_upgrade_orb": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:potentia",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 4
+        }
+      ]
+    },
+    "prismatic_anomaly:prismweaver_acolyte_spawn_egg": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:humanus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 2
+        }
+      ]
+    },
+    "prismatic_anomaly:prismweaver_boots": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:fabrico",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 2
+        }
+      ]
+    },
+    "prismatic_anomaly:prismweaver_hood": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:fabrico",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 2
+        }
+      ]
+    },
+    "prismatic_anomaly:prismweaver_leggings": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:fabrico",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 2
+        }
+      ]
+    },
+    "prismatic_anomaly:prismweaver_robes": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:fabrico",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 3
+        }
+      ]
+    },
+    "prismatic_anomaly:refracted_glass": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 2
+        }
+      ]
+    },
+    "prismatic_anomaly:refracted_greatsword": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 4
+        }
+      ]
+    },
+    "prismatic_anomaly:refracted_sentinel_spawn_egg": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 2
+        }
+      ]
+    },
+    "prismatic_anomaly:refracted_spear": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 3
+        }
+      ]
+    },
+    "prismatic_anomaly:refraction_pylon": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:potentia",
+          "amount": 4
+        }
+      ]
+    },
+    "prismatic_anomaly:rift_resonator": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        }
+      ]
+    },
+    "prismatic_anomaly:rift_summoning_altar": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 4
+        }
+      ]
+    },
+    "prismatic_anomaly:ring_of_endless_refraction": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:desiderium",
+          "amount": 3
+        }
+      ]
+    },
+    "prismatic_anomaly:scepter_of_the_refracted_sky": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:instrumentum",
+          "amount": 4
+        }
+      ]
+    },
+    "prismatic_anomaly:spectrum_longbow": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:volatus",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 4
+        }
+      ]
+    },
+    "prismatic_anomaly:starlight_condenser": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:machina",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:alkimia",
+          "amount": 4
+        }
+      ]
+    },
+    "prismatic_anomaly:starthread_whip": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:instrumentum",
+          "amount": 3
+        }
+      ]
+    },
+    "prismatic_anomaly:tesseract_catalyst": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:permutatio",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 4
+        }
+      ]
+    },
+    "prismatic_anomaly:the_choir_of_the_rift_spawn_egg": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 7
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 7
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 5
+        }
+      ]
+    },
+    "prismatic_anomaly:the_hyperfold_spawn_egg": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:permutatio",
+          "amount": 7
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 7
+        },
+        {
+          "aspect": "thaumaturge:tenebrae",
+          "amount": 5
+        }
+      ]
+    },
+    "prismatic_anomaly:the_prismatic_grimoire": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:cognitio",
+          "amount": 12
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 12
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 6
+        }
+      ]
+    },
+    "prismatic_anomaly:the_thousand_facets_spawn_egg": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 7
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 7
+        },
+        {
+          "aspect": "thaumaturge:permutatio",
+          "amount": 5
+        }
+      ]
+    },
+    "prismatic_anomaly:unfolded_facet": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:permutatio",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 4
+        }
+      ]
+    }
+  }
+}

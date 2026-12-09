@@ -1,0 +1,27 @@
+{
+  "values": {
+    "prismatic_anomaly:starthread_whip": {
+      "arc_ticks": 20,
+      "spark_cooldown": 80
+    },
+    "prismatic_anomaly:prism_chain_whip": {
+      "chain_range": 5
+    },
+    "prismatic_anomaly:choir_lash_whip": {
+      "split_count": 7
+    },
+    "prismatic_anomaly:choir_regalia_vestments": {
+      "ward_range": 12
+    },
+    "prismatic_anomaly:facet_gauntlets": {
+      "fist_damage": 10,
+      "fist_speed": 1.6,
+      "fist_range": 10
+    },
+    "prismatic_anomaly:facet_shards": {
+      "shard_split_count": 3,
+      "shard_fan_degrees": 40,
+      "shard_split_damage_share": 0.5
+    }
+  }
+}

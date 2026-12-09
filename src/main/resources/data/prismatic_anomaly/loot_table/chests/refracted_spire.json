@@ -1,0 +1,85 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "min": 3,
+        "max": 5
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "prismatic_anomaly:prismatic_ichor",
+          "weight": 20,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prismatic_anomaly:prismatic_rune",
+          "weight": 18,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prismatic_anomaly:prismatic_upgrade_orb",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prismatic_anomaly:elixir_of_refraction",
+          "weight": 12
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prismatic_anomaly:codex_of_the_astral_choir",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prismatic_anomaly:spectrum_longbow",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prismatic_anomaly:refracted_greatsword",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prismatic_anomaly:prismatic_fragment",
+          "weight": 20,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prismatic_anomaly:prismatic_manuscript",
+          "weight": 10
+        }
+      ]
+    }
+  ]
+}

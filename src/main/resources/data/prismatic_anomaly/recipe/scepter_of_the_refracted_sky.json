@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " GR",
+    " BG",
+    "B  "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "R": {
+      "item": "prismatic_anomaly:prismatic_rune"
+    },
+    "B": {
+      "item": "minecraft:blaze_rod"
+    }
+  },
+  "result": {
+    "id": "prismatic_anomaly:scepter_of_the_refracted_sky",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "PFP",
+    "P P"
+  ],
+  "key": {
+    "P": {
+      "item": "prismatic_anomaly:prismatic_ichor"
+    },
+    "F": {
+      "item": "prismatic_anomaly:folded_core"
+    }
+  },
+  "result": {
+    "id": "prismatic_anomaly:choir_regalia_leggings",
+    "count": 1
+  }
+}

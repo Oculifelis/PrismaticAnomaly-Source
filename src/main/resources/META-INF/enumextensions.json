@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "PRISMATIC_ANOMALY_LONGBOW_DRAW",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "com/oculifelis/prismaticanomaly/client/LongbowArmPose",
+        "field": "PROXY"
+      }
+    },
+    {
+      "name": "PRISMATIC_ANOMALY_REFRACTED_SPEAR",
+      "parameters": {
+        "class": "com/oculifelis/prismaticanomaly/client/SpearArmPose",
+        "field": "PROXY"
+      },
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose"
+    }
+  ]
+}

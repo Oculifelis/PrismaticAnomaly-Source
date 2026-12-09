@@ -1,0 +1,10 @@
+{
+  "values": {
+    "prismatic_anomaly:heart_of_a_thousand_facets": {
+      "shard_count": 6,
+      "orbit_radius": 1.8,
+      "damage": 4,
+      "hit_interval_ticks": 20
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "bar_names": [
+    "entity.prismatic_anomaly.the_thousand_facets"
+  ],
+  "frame": "prismatic_anomaly:textures/gui/boss_bar/the_thousand_facets_frame.png",
+  "width": 244,
+  "height": 54,
+  "fill": "prismatic_anomaly:textures/gui/boss_bar/the_thousand_facets_fill.png",
+  "fill_x": 31,
+  "fill_y": 36,
+  "frames": 16,
+  "frame_ms": 100,
+  "variants": 3,
+  "pips": {
+    "texture": "prismatic_anomaly:textures/gui/boss_bar/the_thousand_facets_pips.png",
+    "size": 5,
+    "y": 30,
+    "x": [
+      112,
+      119,
+      126
+    ]
+  }
+}

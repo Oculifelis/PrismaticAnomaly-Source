@@ -1,0 +1,7 @@
+{
+  "range": 12,
+  "duration_ticks": 1200,
+  "mirror_radius": 2.6,
+  "projectile_cooldown_ticks": 10,
+  "speed_multiplier": 1.15
+}

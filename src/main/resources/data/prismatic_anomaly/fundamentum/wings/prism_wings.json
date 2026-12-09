@@ -1,0 +1,26 @@
+{
+  "item": "prismatic_anomaly:prism_wings",
+  "flight_ticks": 160,
+  "rise_speed": 0.55,
+  "rise_acceleration": 0.12,
+  "horizontal_speed": 1.15,
+  "glide_fall_speed": 0.05,
+  "fx": {
+    "burst": [
+      "prismatic_anomaly:rainbow_spark"
+    ],
+    "burst_count": 12,
+    "flap": [
+      "prismatic_anomaly:star_spark"
+    ],
+    "flap_count": 2,
+    "trail": [
+      "prismatic_anomaly:rainbow_spark"
+    ],
+    "trail_rate": 0.5,
+    "flap_sound": "prismatic_anomaly:item.prism_wings.flap",
+    "takeoff_sound": "prismatic_anomaly:item.prism_wings.takeoff",
+    "volume": 0.45,
+    "pitch": 1.0
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "prismatic_anomaly:prismatic_rune",
+  "display": {
+    "icon": {
+      "id": "prismatic_anomaly:scepter_of_the_refracted_sky"
+    },
+    "title": {
+      "translate": "advancement.prismatic_anomaly.scepter.title"
+    },
+    "description": {
+      "translate": "advancement.prismatic_anomaly.scepter.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "prismatic_anomaly:scepter_of_the_refracted_sky"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

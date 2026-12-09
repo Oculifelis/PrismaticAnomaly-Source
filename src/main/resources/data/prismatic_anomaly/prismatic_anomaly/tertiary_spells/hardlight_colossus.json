@@ -1,0 +1,8 @@
+{
+  "damage": 0.85,
+  "duration_ticks": 400,
+  "punch_reach": 6.5,
+  "knockback": 1.6,
+  "rear_blocks": 6,
+  "rear_cone": 0.2
+}

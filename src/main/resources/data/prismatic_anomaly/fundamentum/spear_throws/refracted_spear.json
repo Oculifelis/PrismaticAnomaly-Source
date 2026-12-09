@@ -1,0 +1,7 @@
+{
+  "item": "prismatic_anomaly:refracted_spear",
+  "damage": 9,
+  "velocity": 2.6,
+  "charge_ticks": 10,
+  "sneak": true
+}

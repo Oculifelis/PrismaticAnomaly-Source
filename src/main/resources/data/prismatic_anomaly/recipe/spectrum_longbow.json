@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " RG",
+    "R S",
+    " RG"
+  ],
+  "key": {
+    "R": {
+      "item": "prismatic_anomaly:prismatic_rune"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "id": "prismatic_anomaly:spectrum_longbow",
+    "count": 1
+  }
+}

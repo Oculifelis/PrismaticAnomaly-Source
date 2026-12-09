@@ -1,0 +1,35 @@
+{
+  "kind": "ring",
+  "elements": [
+    {
+      "type": "band",
+      "radius": 1.0,
+      "width": 0.02,
+      "glow": 3
+    },
+    {
+      "type": "runes",
+      "radius": 0.86,
+      "size": 0.1,
+      "count": 12,
+      "width": 0.008,
+      "tint": "pale",
+      "spin": 0.5,
+      "seed": 2
+    },
+    {
+      "type": "band",
+      "radius": 0.74,
+      "width": 0.01
+    },
+    {
+      "type": "ticks",
+      "radius": 0.7,
+      "length": 0.05,
+      "count": 36,
+      "width": 0.005,
+      "spin": -0.6
+    }
+  ],
+  "pixel_style": "prismatic_anomaly:ring_mending_px"
+}

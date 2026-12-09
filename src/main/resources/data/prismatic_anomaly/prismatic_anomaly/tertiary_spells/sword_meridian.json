@@ -1,0 +1,9 @@
+{
+  "damage": 0.9,
+  "max_length": 22,
+  "blade_spacing": 1.15,
+  "blade_interval_ticks": 1.4,
+  "blade_radius": 1.35,
+  "blade_height": 4.6,
+  "lift": 0.55
+}

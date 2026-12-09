@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:item/handheld",
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "irons_spellbooks:item/template_spell_book_model",
+    "textures": {"book": "prismatic_anomaly:item/spell_books/the_prismatic_grimoire_model", "particle": "prismatic_anomaly:item/spell_books/the_prismatic_grimoire_model"}
+  },
+  "perspectives": {
+    "gui": {"parent": "prismatic_anomaly:item/the_prismatic_grimoire_gui"},
+    "head": {
+      "parent": "irons_spellbooks:item/template_spell_book_model_open",
+      "textures": {"book": "prismatic_anomaly:item/spell_books/the_prismatic_grimoire_model", "particle": "prismatic_anomaly:item/spell_books/the_prismatic_grimoire_model"}
+    }
+  }
+}

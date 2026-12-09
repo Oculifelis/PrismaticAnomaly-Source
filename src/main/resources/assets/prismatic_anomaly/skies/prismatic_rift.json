@@ -1,0 +1,19 @@
+{
+  "fade_seconds": 6.0,
+  "speed": 1.0,
+  "opacity": 0.94,
+  "bands": 1.0,
+  "caustics": 0.8,
+  "shafts": 0.9,
+  "stars": 1.0,
+  "horizon": 0.02,
+  "hue_shift": 0.0,
+  "prism_yaw": 2.3,
+  "prism_height": 0.55,
+  "deep": "#07031A",
+  "high": "#1C0B3A",
+  "fog_blend": 0.55,
+  "boss_range": 160.0,
+  "bosses": ["prismatic_anomaly:the_choir_of_the_rift"],
+  "night_events": ["prismatic_anomaly:prismatic_rift"]
+}

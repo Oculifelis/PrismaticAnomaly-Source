@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "prismatic_anomaly:block/astral_obsidian"
+  }
+}

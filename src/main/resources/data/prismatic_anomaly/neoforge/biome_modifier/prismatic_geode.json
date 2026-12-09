@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "prismatic_anomaly:prismatic_geode",
+  "step": "local_modifications"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "OO",
+    "OI"
+  ],
+  "key": {
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "I": {
+      "item": "prismatic_anomaly:prismatic_ichor"
+    }
+  },
+  "result": {
+    "id": "prismatic_anomaly:astral_obsidian",
+    "count": 4
+  }
+}

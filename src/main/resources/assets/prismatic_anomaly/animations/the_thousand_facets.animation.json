@@ -1,0 +1,705 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.the_thousand_facets.idle_swarm": {
+   "animation_length": 4,
+   "bones": {
+    "heart": {
+     "rotation": {
+      "0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "2": {
+       "vector": [
+        0,
+        180,
+        0
+       ]
+      },
+      "4": {
+       "vector": [
+        0,
+        360,
+        0
+       ]
+      }
+     },
+     "position": {
+      "0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "2": {
+       "vector": [
+        0,
+        1.5,
+        0
+       ]
+      },
+      "4": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    }
+   },
+   "loop": true
+  },
+  "animation.the_thousand_facets.idle_fists": {
+   "animation_length": 4,
+   "bones": {
+    "heart": {
+     "rotation": {
+      "0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "4": {
+       "vector": [
+        0,
+        -360,
+        0
+       ]
+      }
+     },
+     "position": {
+      "0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "2": {
+       "vector": [
+        0,
+        1.5,
+        0
+       ]
+      },
+      "4": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    }
+   },
+   "loop": true
+  },
+  "animation.the_thousand_facets.idle_giant": {
+   "animation_length": 4,
+   "bones": {
+    "heart": {
+     "rotation": {
+      "0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "4": {
+       "vector": [
+        0,
+        360,
+        0
+       ]
+      }
+     }
+    },
+    "torso": {
+     "rotation": {
+      "0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "2": {
+       "vector": [
+        2,
+        0,
+        0
+       ]
+      },
+      "4": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "scale": {
+      "0": {
+       "vector": [
+        1,
+        1,
+        1
+       ]
+      },
+      "2": {
+       "vector": [
+        1.03,
+        1.03,
+        1.03
+       ]
+      },
+      "4": {
+       "vector": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    },
+    "arm_left": {
+     "rotation": {
+      "0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "2": {
+       "vector": [
+        -6,
+        0,
+        4
+       ]
+      },
+      "4": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    "arm_right": {
+     "rotation": {
+      "0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "2": {
+       "vector": [
+        -6,
+        0,
+        -4
+       ]
+      },
+      "4": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    }
+   },
+   "loop": true
+  },
+  "animation.the_thousand_facets.form_giant": {
+   "animation_length": 2,
+   "bones": {
+    "heart": {
+     "rotation": {
+      "0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "2": {
+       "vector": [
+        0,
+        720,
+        0
+       ]
+      }
+     },
+     "scale": {
+      "0": {
+       "vector": [
+        1.4,
+        1.4,
+        1.4
+       ]
+      },
+      "2": {
+       "vector": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    },
+    "torso": {
+     "rotation": {
+      "0": {
+       "vector": [
+        20,
+        0,
+        0
+       ]
+      },
+      "2": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    "arm_left": {
+     "rotation": {
+      "0": {
+       "vector": [
+        -40,
+        0,
+        60
+       ]
+      },
+      "2": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    "arm_right": {
+     "rotation": {
+      "0": {
+       "vector": [
+        -40,
+        0,
+        -60
+       ]
+      },
+      "2": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    }
+   },
+   "loop": "hold_on_last_frame"
+  },
+  "animation.the_thousand_facets.heart_open": {
+   "animation_length": 1,
+   "bones": {
+    "heart": {
+     "rotation": {
+      "0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "1": {
+       "vector": [
+        0,
+        360,
+        0
+       ]
+      }
+     },
+     "scale": {
+      "0": {
+       "vector": [
+        1.3,
+        1.3,
+        1.3
+       ]
+      },
+      "0.5": {
+       "vector": [
+        1.55,
+        1.55,
+        1.55
+       ]
+      },
+      "1": {
+       "vector": [
+        1.3,
+        1.3,
+        1.3
+       ]
+      }
+     }
+    }
+   },
+   "loop": true
+  },
+  "animation.the_thousand_facets.ground_pound": {
+   "animation_length": 1.8,
+   "bones": {
+    "torso": {
+     "rotation": {
+      "0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "0.7": {
+       "vector": [
+        -12,
+        0,
+        0
+       ]
+      },
+      "1": {
+       "vector": [
+        18,
+        0,
+        0
+       ]
+      },
+      "1.8": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    "arm_left": {
+     "rotation": {
+      "0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "0.7": {
+       "vector": [
+        -160,
+        0,
+        10
+       ]
+      },
+      "1": {
+       "vector": [
+        -40,
+        0,
+        0
+       ]
+      },
+      "1.8": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    "arm_right": {
+     "rotation": {
+      "0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "0.7": {
+       "vector": [
+        -160,
+        0,
+        -10
+       ]
+      },
+      "1": {
+       "vector": [
+        -40,
+        0,
+        0
+       ]
+      },
+      "1.8": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    "legs": {
+     "position": {
+      "0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "1": {
+       "vector": [
+        0,
+        -3,
+        0
+       ]
+      },
+      "1.8": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    }
+   }
+  },
+  "animation.the_thousand_facets.sweep": {
+   "animation_length": 1.8,
+   "bones": {
+    "torso": {
+     "rotation": {
+      "0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "1": {
+       "vector": [
+        0,
+        35,
+        0
+       ]
+      },
+      "1.3": {
+       "vector": [
+        0,
+        -40,
+        0
+       ]
+      },
+      "1.8": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    "arm_right": {
+     "rotation": {
+      "0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "1": {
+       "vector": [
+        -70,
+        50,
+        -30
+       ]
+      },
+      "1.3": {
+       "vector": [
+        -70,
+        -70,
+        -30
+       ]
+      },
+      "1.8": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    }
+   }
+  },
+  "animation.the_thousand_facets.shard_rain": {
+   "animation_length": 2.5,
+   "bones": {
+    "arm_left": {
+     "rotation": {
+      "0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "0.6": {
+       "vector": [
+        -170,
+        0,
+        20
+       ]
+      },
+      "2": {
+       "vector": [
+        -170,
+        0,
+        20
+       ]
+      },
+      "2.5": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    "arm_right": {
+     "rotation": {
+      "0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "0.6": {
+       "vector": [
+        -170,
+        0,
+        -20
+       ]
+      },
+      "2": {
+       "vector": [
+        -170,
+        0,
+        -20
+       ]
+      },
+      "2.5": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    "heart": {
+     "scale": {
+      "0": {
+       "vector": [
+        1,
+        1,
+        1
+       ]
+      },
+      "0.6": {
+       "vector": [
+        1.4,
+        1.4,
+        1.4
+       ]
+      },
+      "2.5": {
+       "vector": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    }
+   }
+  },
+  "animation.the_thousand_facets.death": {
+   "animation_length": 3,
+   "bones": {
+    "heart": {
+     "rotation": {
+      "0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "3": {
+       "vector": [
+        0,
+        1800,
+        360
+       ]
+      }
+     },
+     "scale": {
+      "0": {
+       "vector": [
+        1,
+        1,
+        1
+       ]
+      },
+      "2.5": {
+       "vector": [
+        1.6,
+        1.6,
+        1.6
+       ]
+      },
+      "3": {
+       "vector": [
+        0.6,
+        0.6,
+        0.6
+       ]
+      }
+     }
+    }
+   },
+   "loop": "hold_on_last_frame"
+  }
+ }
+}

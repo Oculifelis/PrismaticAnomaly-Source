@@ -1,0 +1,9 @@
+{
+  "item": "prismatic_anomaly:facet_shards",
+  "throw_speed": 2.0,
+  "gravity": 0.02,
+  "damage": 6,
+  "consumable": true,
+  "sticks_in_target": true,
+  "spin": "tumble"
+}

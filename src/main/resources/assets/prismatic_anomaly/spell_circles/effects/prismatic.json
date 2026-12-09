@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "effects": {
+    "prismatic_anomaly:supernova_sky": [
+      "prismatic_anomaly:ring_astral",
+      "prismatic_anomaly:ring_choir",
+      "prismatic_anomaly:ring_lattice"
+    ],
+    "prismatic_anomaly:chromatic_mending": [
+      "prismatic_anomaly:ring_mending"
+    ],
+    "prismatic_anomaly:prism_crush": [
+      "prismatic_anomaly:ring_astral"
+    ],
+    "prismatic_anomaly:sky_canopy": [
+      "prismatic_anomaly:ring_lattice"
+    ],
+    "prismatic_anomaly:prismatic_supercluster": [
+      "prismatic_anomaly:sigil_lattice"
+    ],
+    "prismatic_anomaly:gravity_carousel": [
+      "prismatic_anomaly:sigil_choir"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "bar_names": [
+    "entity.prismatic_anomaly.the_hyperfold"
+  ],
+  "frame": "prismatic_anomaly:textures/gui/boss_bar/the_hyperfold_frame.png",
+  "width": 244,
+  "height": 48,
+  "fill": "prismatic_anomaly:textures/gui/boss_bar/the_hyperfold_fill.png",
+  "fill_x": 31,
+  "fill_y": 30,
+  "frames": 16,
+  "frame_ms": 100
+}

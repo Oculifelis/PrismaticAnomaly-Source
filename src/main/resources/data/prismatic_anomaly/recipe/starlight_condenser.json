@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GGG",
+    " R ",
+    "AAA"
+  ],
+  "key": {
+    "G": {
+      "item": "prismatic_anomaly:refracted_glass"
+    },
+    "R": {
+      "item": "prismatic_anomaly:prismatic_rune"
+    },
+    "A": {
+      "item": "prismatic_anomaly:astral_obsidian"
+    }
+  },
+  "result": {
+    "id": "prismatic_anomaly:starlight_condenser",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "prismatic_anomaly:add_table",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "irons_spellbooks:chests/evoker_fort"
+    }
+  ],
+  "table": "prismatic_anomaly:inject/irons_dungeon_prismatic"
+}

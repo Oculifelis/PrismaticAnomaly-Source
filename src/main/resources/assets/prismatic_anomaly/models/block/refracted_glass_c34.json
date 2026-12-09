@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/cube",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "prismatic_anomaly:block/refracted_glass",
+    "north": "prismatic_anomaly:block/refracted_glass_6",
+    "south": "prismatic_anomaly:block/refracted_glass_12",
+    "east": "prismatic_anomaly:block/refracted_glass_4",
+    "west": "prismatic_anomaly:block/refracted_glass_4",
+    "up": "prismatic_anomaly:block/refracted_glass_8",
+    "down": "prismatic_anomaly:block/refracted_glass_8"
+  }
+}

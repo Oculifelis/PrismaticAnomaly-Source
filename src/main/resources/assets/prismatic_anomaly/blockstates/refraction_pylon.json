@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "prismatic_anomaly:block/refraction_pylon"
+    },
+    "facing=down": {
+      "model": "prismatic_anomaly:block/refraction_pylon",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "prismatic_anomaly:block/refraction_pylon",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "prismatic_anomaly:block/refraction_pylon",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "prismatic_anomaly:block/refraction_pylon",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "prismatic_anomaly:block/refraction_pylon",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

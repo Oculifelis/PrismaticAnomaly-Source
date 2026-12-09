@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "W W",
+    "RRR",
+    "WWW"
+  ],
+  "key": {
+    "R": {
+      "item": "prismatic_anomaly:prismatic_rune"
+    },
+    "W": {
+      "item": "minecraft:purple_wool"
+    }
+  },
+  "result": {
+    "id": "prismatic_anomaly:prismweaver_robes",
+    "count": 1
+  }
+}

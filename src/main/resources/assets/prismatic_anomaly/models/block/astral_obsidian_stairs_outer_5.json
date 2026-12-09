@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "prismatic_anomaly:block/astral_obsidian_5",
+    "side": "prismatic_anomaly:block/astral_obsidian_5",
+    "top": "prismatic_anomaly:block/astral_obsidian_5"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " R ",
+    "GCG",
+    "AAA"
+  ],
+  "key": {
+    "R": {
+      "item": "prismatic_anomaly:prismatic_rune"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "C": {
+      "item": "prismatic_anomaly:prismatic_crystal_block"
+    },
+    "A": {
+      "item": "prismatic_anomaly:astral_obsidian"
+    }
+  },
+  "result": {
+    "id": "prismatic_anomaly:refraction_pylon",
+    "count": 1
+  }
+}

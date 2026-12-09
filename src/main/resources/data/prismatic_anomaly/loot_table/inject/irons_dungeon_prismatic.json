@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.25
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "prismatic_anomaly:prismatic_ichor",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prismatic_anomaly:grimoire_of_the_neon_rift",
+          "weight": 2
+        }
+      ]
+    }
+  ]
+}

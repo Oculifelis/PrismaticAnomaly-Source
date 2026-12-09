@@ -1,0 +1,17 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="prismatic_anomaly_test"
+version="1.0.0"
+displayName="Prismatic Anomaly Tests"
+authors="Oculifelis"
+description="Automated GameTests for Prismatic Anomaly."
+
+[[dependencies.prismatic_anomaly_test]]
+modId="prismatic_anomaly"
+type="required"
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"

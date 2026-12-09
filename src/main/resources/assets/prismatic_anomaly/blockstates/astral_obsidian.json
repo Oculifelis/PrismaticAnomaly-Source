@@ -1,0 +1,120 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian",
+        "weight": 4
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian",
+        "weight": 4,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian",
+        "weight": 4,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian",
+        "weight": 4,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_1",
+        "weight": 3
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_1",
+        "weight": 3,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_1",
+        "weight": 3,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_1",
+        "weight": 3,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_2",
+        "weight": 3
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_2",
+        "weight": 3,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_2",
+        "weight": 3,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_2",
+        "weight": 3,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_3",
+        "weight": 3
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_3",
+        "weight": 3,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_3",
+        "weight": 3,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_3",
+        "weight": 3,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_4",
+        "weight": 3
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_4",
+        "weight": 3,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_4",
+        "weight": 3,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_4",
+        "weight": 3,
+        "y": 270
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_5",
+        "weight": 3
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_5",
+        "weight": 3,
+        "y": 90
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_5",
+        "weight": 3,
+        "y": 180
+      },
+      {
+        "model": "prismatic_anomaly:block/astral_obsidian_5",
+        "weight": 3,
+        "y": 270
+      }
+    ]
+  }
+}

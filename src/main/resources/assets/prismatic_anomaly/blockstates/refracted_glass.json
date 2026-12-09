@@ -1,0 +1,196 @@
+{
+  "variants": {
+    "down=false,east=false,north=false,south=false,up=false,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass"
+    },
+    "down=false,east=false,north=false,south=false,up=true,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c1"
+    },
+    "down=true,east=false,north=false,south=false,up=false,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c2"
+    },
+    "down=true,east=false,north=false,south=false,up=true,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c3"
+    },
+    "down=false,east=false,north=true,south=false,up=false,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c4"
+    },
+    "down=false,east=false,north=true,south=false,up=true,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c5"
+    },
+    "down=true,east=false,north=true,south=false,up=false,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c6"
+    },
+    "down=true,east=false,north=true,south=false,up=true,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c7"
+    },
+    "down=false,east=false,north=false,south=true,up=false,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c8"
+    },
+    "down=false,east=false,north=false,south=true,up=true,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c9"
+    },
+    "down=true,east=false,north=false,south=true,up=false,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c10"
+    },
+    "down=true,east=false,north=false,south=true,up=true,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c11"
+    },
+    "down=false,east=false,north=true,south=true,up=false,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c12"
+    },
+    "down=false,east=false,north=true,south=true,up=true,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c13"
+    },
+    "down=true,east=false,north=true,south=true,up=false,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c14"
+    },
+    "down=true,east=false,north=true,south=true,up=true,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c15"
+    },
+    "down=false,east=true,north=false,south=false,up=false,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c16"
+    },
+    "down=false,east=true,north=false,south=false,up=true,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c17"
+    },
+    "down=true,east=true,north=false,south=false,up=false,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c18"
+    },
+    "down=true,east=true,north=false,south=false,up=true,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c19"
+    },
+    "down=false,east=true,north=true,south=false,up=false,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c20"
+    },
+    "down=false,east=true,north=true,south=false,up=true,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c21"
+    },
+    "down=true,east=true,north=true,south=false,up=false,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c22"
+    },
+    "down=true,east=true,north=true,south=false,up=true,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c23"
+    },
+    "down=false,east=true,north=false,south=true,up=false,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c24"
+    },
+    "down=false,east=true,north=false,south=true,up=true,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c25"
+    },
+    "down=true,east=true,north=false,south=true,up=false,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c26"
+    },
+    "down=true,east=true,north=false,south=true,up=true,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c27"
+    },
+    "down=false,east=true,north=true,south=true,up=false,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c28"
+    },
+    "down=false,east=true,north=true,south=true,up=true,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c29"
+    },
+    "down=true,east=true,north=true,south=true,up=false,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c30"
+    },
+    "down=true,east=true,north=true,south=true,up=true,west=false": {
+      "model": "prismatic_anomaly:block/refracted_glass_c31"
+    },
+    "down=false,east=false,north=false,south=false,up=false,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c32"
+    },
+    "down=false,east=false,north=false,south=false,up=true,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c33"
+    },
+    "down=true,east=false,north=false,south=false,up=false,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c34"
+    },
+    "down=true,east=false,north=false,south=false,up=true,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c35"
+    },
+    "down=false,east=false,north=true,south=false,up=false,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c36"
+    },
+    "down=false,east=false,north=true,south=false,up=true,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c37"
+    },
+    "down=true,east=false,north=true,south=false,up=false,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c38"
+    },
+    "down=true,east=false,north=true,south=false,up=true,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c39"
+    },
+    "down=false,east=false,north=false,south=true,up=false,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c40"
+    },
+    "down=false,east=false,north=false,south=true,up=true,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c41"
+    },
+    "down=true,east=false,north=false,south=true,up=false,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c42"
+    },
+    "down=true,east=false,north=false,south=true,up=true,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c43"
+    },
+    "down=false,east=false,north=true,south=true,up=false,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c44"
+    },
+    "down=false,east=false,north=true,south=true,up=true,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c45"
+    },
+    "down=true,east=false,north=true,south=true,up=false,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c46"
+    },
+    "down=true,east=false,north=true,south=true,up=true,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c47"
+    },
+    "down=false,east=true,north=false,south=false,up=false,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c48"
+    },
+    "down=false,east=true,north=false,south=false,up=true,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c49"
+    },
+    "down=true,east=true,north=false,south=false,up=false,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c50"
+    },
+    "down=true,east=true,north=false,south=false,up=true,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c51"
+    },
+    "down=false,east=true,north=true,south=false,up=false,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c52"
+    },
+    "down=false,east=true,north=true,south=false,up=true,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c53"
+    },
+    "down=true,east=true,north=true,south=false,up=false,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c54"
+    },
+    "down=true,east=true,north=true,south=false,up=true,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c55"
+    },
+    "down=false,east=true,north=false,south=true,up=false,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c56"
+    },
+    "down=false,east=true,north=false,south=true,up=true,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c57"
+    },
+    "down=true,east=true,north=false,south=true,up=false,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c58"
+    },
+    "down=true,east=true,north=false,south=true,up=true,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c59"
+    },
+    "down=false,east=true,north=true,south=true,up=false,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c60"
+    },
+    "down=false,east=true,north=true,south=true,up=true,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c61"
+    },
+    "down=true,east=true,north=true,south=true,up=false,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c62"
+    },
+    "down=true,east=true,north=true,south=true,up=true,west=true": {
+      "model": "prismatic_anomaly:block/refracted_glass_c63"
+    }
+  }
+}
