@@ -18,7 +18,7 @@ import java.lang.reflect.Field;
 /**
  * Chromatic Arcstorm has no duration cap: it channels while the cast key is held. Iron's spellbook key only
  * starts a cast on press and sends nothing on release, so this watches the key and cancels the channel when
- * it is let go. Scroll and item casts already stop when the use button is released.
+ * it is let go (quick-cast keys count too). Scroll and item casts already stop when the use button is released.
  */
 @EventBusSubscriber(modid = PrismaticAnomalyMod.MOD_ID, value = Dist.CLIENT)
 public final class HeldChannelClientEvents {
@@ -36,11 +36,24 @@ public final class HeldChannelClientEvents {
             sent = false;
             return;
         }
-        if (sent || castSource() != CastSource.SPELLBOOK || KeyMappings.SPELLBOOK_CAST_ACTIVE_KEYMAP.isDown()) {
+        if (sent || castSource() != CastSource.SPELLBOOK || castKeyHeld()) {
             return;
         }
         sent = true;
         PacketDistributor.sendToServer(new CancelCastPacket(true));
+    }
+
+    /** The active-spell key or any quick-cast key; quick casts also report the spellbook as their source. */
+    private static boolean castKeyHeld() {
+        if (KeyMappings.SPELLBOOK_CAST_ACTIVE_KEYMAP.isDown()) {
+            return true;
+        }
+        for (var key : KeyMappings.QUICK_CAST_MAPPINGS) {
+            if (key.isDown()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static CastSource castSource() {

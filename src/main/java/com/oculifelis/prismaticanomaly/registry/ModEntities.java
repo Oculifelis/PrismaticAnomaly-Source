@@ -145,6 +145,10 @@ public final class ModEntities {
             ENTITIES.register("refraction_arc", () -> EntityType.Builder.<RefractionArcEntity>of(RefractionArcEntity::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F).clientTrackingRange(96).build("refraction_arc"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<com.oculifelis.prismaticanomaly.entity.spell.ArcForkEntity>> ARC_FORK =
+            ENTITIES.register("arc_fork", () -> EntityType.Builder.<com.oculifelis.prismaticanomaly.entity.spell.ArcForkEntity>of(com.oculifelis.prismaticanomaly.entity.spell.ArcForkEntity::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F).clientTrackingRange(96).updateInterval(1).build("arc_fork"));
+
     public static final DeferredHolder<EntityType<?>, EntityType<SupernovaRiftEntity>> SUPERNOVA_RIFT =
             ENTITIES.register("supernova_rift", () -> EntityType.Builder.<SupernovaRiftEntity>of(SupernovaRiftEntity::new, MobCategory.MISC)
                     .sized(3.0F, 3.0F)

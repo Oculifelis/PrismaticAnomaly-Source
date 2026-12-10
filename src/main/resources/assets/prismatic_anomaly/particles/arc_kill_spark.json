@@ -1,0 +1,16 @@
+{
+  "textures": [
+    "prismatic_anomaly:arc_kill_spark_0_hi",
+    "prismatic_anomaly:arc_kill_spark_0_mid",
+    "prismatic_anomaly:arc_kill_spark_0_lo",
+    "prismatic_anomaly:arc_kill_spark_1_hi",
+    "prismatic_anomaly:arc_kill_spark_1_mid",
+    "prismatic_anomaly:arc_kill_spark_1_lo",
+    "prismatic_anomaly:arc_kill_spark_2_hi",
+    "prismatic_anomaly:arc_kill_spark_2_mid",
+    "prismatic_anomaly:arc_kill_spark_2_lo",
+    "prismatic_anomaly:arc_kill_spark_3_hi",
+    "prismatic_anomaly:arc_kill_spark_3_mid",
+    "prismatic_anomaly:arc_kill_spark_3_lo"
+  ]
+}

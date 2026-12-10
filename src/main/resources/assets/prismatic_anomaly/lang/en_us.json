@@ -73,6 +73,7 @@
   "block.prismatic_anomaly.rift_summoning_altar": "Rift Summoning Altar",
   "effect.prismatic_anomaly.prismatic_refraction": "Prismatic Refraction",
   "entity.prismatic_anomaly.refraction_arc": "Refraction Arc",
+  "entity.prismatic_anomaly.arc_fork": "Forked Arc",
   "message.prismatic_anomaly.altar_awakened": "The Rift Summoning Altar resonates—The Choir of the Rift descends!",
   "advancement.prismatic_anomaly.root.title": "Prismatic Anomaly",
   "advancement.prismatic_anomaly.root.desc": "Acquire Prismatic Ichor and harness higher-dimensional light.",

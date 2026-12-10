@@ -22,6 +22,9 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.phys.Vec3;
+import com.oculifelis.prismaticanomaly.config.PrismaticServerConfig;
+import net.minecraft.world.damagesource.DamageSource;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -44,11 +47,37 @@ public final class PrismaticCurioEvents {
                 .orElse(false);
     }
 
+    /** True when the curio triggers run only on hits that land (the default), false to keep the old early trigger. */
+    private static boolean landedHitsOnly() {
+        return PrismaticServerConfig.CURIO_LANDED_HITS_ONLY.get();
+    }
+
+    /**
+     * The early trigger, before shields and the hurt timer: used only when the server config turns the landed-hit
+     * rule off.
+     */
     @SubscribeEvent
-    public static void onLivingHurt(LivingIncomingDamageEvent event) {
-        LivingEntity victim = event.getEntity();
+    public static void onIncomingHit(LivingIncomingDamageEvent event) {
+        if (landedHitsOnly()) return;
+        onLivingHurt(event.getEntity(), event.getSource());
+        onBandHit(event.getEntity(), event.getSource(), event.getAmount());
+    }
+
+    /**
+     * The landed-hit trigger. LivingDamageEvent.Pre only fires for a hit that got past the hurt timer, and a hit a
+     * shield stopped arrives here with no damage left, so both are skipped. Runs before the Hardlight Skin soaks the
+     * hit, so a skin the Band raises still takes that hit.
+     */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onLandedHit(LivingDamageEvent.Pre event) {
+        if (!landedHitsOnly() || event.getNewDamage() <= 0.0F) return;
+        onLivingHurt(event.getEntity(), event.getSource());
+        onBandHit(event.getEntity(), event.getSource(), event.getNewDamage());
+    }
+
+    private static void onLivingHurt(LivingEntity victim, DamageSource source) {
         if (!(victim.level() instanceof ServerLevel sl)) return;
-        if (!(event.getSource().getEntity() instanceof LivingEntity attacker) || attacker == victim) return;
+        if (!(source.getEntity() instanceof LivingEntity attacker) || attacker == victim) return;
 
         // 1. Ocular Pendant Passive: Counter-zap attacker with Refraction lightning + apply Refraction!
         if (!Boolean.TRUE.equals(PENDANT_RETALIATION.get()) && isWearingCurio(victim, ModItems.OCULAR_PENDANT.get())) {
@@ -69,7 +98,8 @@ public final class PrismaticCurioEvents {
         if (isWearingCurio(attacker, ModItems.TESSERACT_CATALYST.get())) {
             long now = sl.getGameTime();
             long nextReady = TESSERACT_COOLDOWN.getOrDefault(attacker.getUUID(), 0L);
-            if (now >= nextReady) {
+            // an entry more than one cooldown ahead is left over from another world with a later clock
+            if (now >= nextReady || nextReady - now > 400L) {
                 TESSERACT_COOLDOWN.put(attacker.getUUID(), now + 400L);
                 Vec3 dir = victim.getBoundingBox().getCenter().subtract(attacker.getEyePosition()).normalize();
                 for (int i = -1; i <= 1; i++) {
@@ -108,10 +138,9 @@ public final class PrismaticCurioEvents {
     }
 
     /** Hardlight Band: a hit taken while the ring is ready and no skin is up raises a short Hardlight Skin that soaks it. */
-    @SubscribeEvent
-    public static void onBandHit(LivingIncomingDamageEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer wearer) || wearer instanceof FakePlayer || !wearer.isAlive()
-                || event.getAmount() <= 0 || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)
+    private static void onBandHit(LivingEntity victim, DamageSource source, float amount) {
+        if (!(victim instanceof ServerPlayer wearer) || wearer instanceof FakePlayer || !wearer.isAlive()
+                || amount <= 0 || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)
                 || wearer.hasEffect(ModEffects.HARDLIGHT_SKIN)) return;
         Item band = ModItems.HARDLIGHT_BAND.get();
         if (wearer.getCooldowns().isOnCooldown(band) || !isWearingCurio(wearer, band)) return;

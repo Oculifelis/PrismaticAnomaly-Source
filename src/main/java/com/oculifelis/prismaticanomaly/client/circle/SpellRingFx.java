@@ -96,11 +96,10 @@ public final class SpellRingFx {
 
     public static final ResourceLocation GLOW_RING_PX = ResourceLocation.fromNamespaceAndPath("prismatic_anomaly", "textures/fx/ring/glow_ring_px.png");
     public static final ResourceLocation GLOW_RING_PX_PALE = ResourceLocation.fromNamespaceAndPath("prismatic_anomaly", "textures/fx/ring/glow_ring_px_pale.png");
-    public static final ResourceLocation GLOW_RING_PX_HOT = ResourceLocation.fromNamespaceAndPath("prismatic_anomaly", "textures/fx/ring/glow_ring_px_hot.png");
 
     /**
-     * The glow ring as pixel art: the same bands at the same places (fractions of the outer radius), baked into three
-     * nearest-filtered layers tinted with the color, a paler mix and a near-white mix.
+     * The glow ring as pixel art: the same bands at the same places (fractions of the outer radius), baked into two
+     * nearest-filtered layers tinted with the color and a paler mix (no glow band uses the near-white layer).
      */
     public static void glowRing(PoseStack pose, MultiBufferSource buf, float outerR, int rgb, float alpha) {
         if (alpha <= 0.003F || outerR <= 0.01F) return;
@@ -108,7 +107,6 @@ public final class SpellRingFx {
         PoseStack.Pose last = pose.last();
         flat(buf.getBuffer(PrismaticRenderTypes.additiveGlow(GLOW_RING_PX)), last, outerR, rgb, a);
         flat(buf.getBuffer(PrismaticRenderTypes.additiveGlow(GLOW_RING_PX_PALE)), last, outerR, SpellCircleRenderer.mix(rgb, 0xFFFFFF, 0.35F), a);
-        flat(buf.getBuffer(PrismaticRenderTypes.additiveGlow(GLOW_RING_PX_HOT)), last, outerR, SpellCircleRenderer.mix(rgb, 0xFFFFFF, 0.7F), a);
     }
 
     private static void flat(VertexConsumer vc, PoseStack.Pose last, float r, int rgb, float a) {

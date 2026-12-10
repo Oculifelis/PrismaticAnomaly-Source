@@ -1401,7 +1401,7 @@
         }
       ]
     },
-    "prismatic_anomaly:the_choir_of_the_rift_spawn_egg": {
+    "prismatic_anomaly:choir_of_the_rift_spawn_egg": {
       "neoforge:conditions": [
         {
           "type": "neoforge:mod_loaded",

@@ -63,6 +63,7 @@ public class PrismaticAnomalyMod {
         ModSchools.register(modEventBus);
         ModSpells.register(modEventBus);
         com.oculifelis.prismaticanomaly.spell.tertiary.TertiaryTuning.init();
+        com.oculifelis.prismaticanomaly.spell.KillBurstTuning.init();
         ModLootModifiers.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
         LegacyIds.register();

@@ -97,6 +97,38 @@ public class PrismaticGameTests {
     }
 
     /**
+     * The Arcstorm forked arc hits the nearest mob within range for the configured 2 damage, sent through Iron's
+     * spell damage like every other spell hit (so armour and spell resistance still apply). Measures the loss on an
+     * armoured husk and on one with no armour, logs both, and fails when the fork is missing or hits for more than 2.
+     */
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void arcstormForkHitsNearestForTwo(GameTestHelper helper) {
+        ServerPlayer player = testPlayer(helper);
+        player.setGameMode(GameType.SURVIVAL);
+        player.moveTo(helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 2.0, 1.5)));
+        AbstractSpell spell = ModSpells.CHROMATIC_ARCSTORM.get();
+        float[] loss = new float[2];
+        for (int i = 0; i < 2; i++) {
+            double z = 1.5 + i * 12.0;
+            Husk dead = helper.spawnWithNoFreeWill(EntityType.HUSK, new net.minecraft.world.phys.Vec3(6.0, 2.0, z));
+            Husk near = helper.spawnWithNoFreeWill(EntityType.HUSK, new net.minecraft.world.phys.Vec3(8.5, 2.0, z));
+            near.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(100.0);
+            if (i == 1) near.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR).setBaseValue(0.0);
+            near.setHealth(100.0F);
+            com.oculifelis.prismaticanomaly.spell.ArcstormKillBurst.play(helper.getLevel(), player, dead,
+                    spell.getDamageSource(player), java.util.List.of(dead));
+            loss[i] = 100.0F - near.getHealth();
+        }
+        com.mojang.logging.LogUtils.getLogger().info("ARCFORK measured loss: armoured husk {} , no armour {} (config {})",
+                loss[0], loss[1], com.oculifelis.prismaticanomaly.spell.KillBurstTuning.forkDamage());
+        helper.assertTrue(loss[1] > 1.99F && loss[1] < 2.01F, "unarmoured mob lost " + loss[1] + ", expected the flat 2");
+        // A husk's 2 armour points take 4% off a 2 damage hit (measured 1.92).
+        helper.assertTrue(loss[0] > 1.9F && loss[0] < 1.94F, "armoured husk lost " + loss[0] + ", expected 1.92");
+        player.discard();
+        helper.succeed();
+    }
+
+    /**
      * Sanctum Sigil gives the caster Resistance, stops a new harmful effect and lights a glyph for it, and casting
      * again ends it early with a bolt at the nearest enemy.
      */
@@ -126,5 +158,158 @@ public class PrismaticGameTests {
             player.discard();
             helper.succeed();
         });
+    }
+
+    private static void placeFacingEast(GameTestHelper helper, ServerPlayer player, double x, double y, double z) {
+        net.minecraft.world.phys.Vec3 at = helper.absoluteVec(new net.minecraft.world.phys.Vec3(x, y, z));
+        player.moveTo(at.x, at.y, at.z, -90.0F, 0.0F);
+        player.setYHeadRot(-90.0F);
+    }
+
+    private static void equipCurio(ServerPlayer player, String slot, net.minecraft.world.item.Item item) {
+        top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player)
+                .ifPresent(inv -> inv.setEquippedCurio(slot, 0, new net.minecraft.world.item.ItemStack(item)));
+    }
+
+    /** A fresh ServerPlayer ignores every hit for its first 60 ticks; tests need it hittable at once. */
+    private static void clearSpawnShield(ServerPlayer player) {
+        net.neoforged.fml.util.ObfuscationReflectionHelper.setPrivateValue(ServerPlayer.class, player, 0, "spawnInvulnerableTime");
+    }
+
+    /**
+     * The Hardlight Band and Ocular Pendant trigger only on hits that land: a shield-blocked hit and a hit the hurt
+     * timer ignores raise no skin, start no cooldown and zap nobody. A hit that lands raises the skin, and the new
+     * skin still soaks that hit.
+     */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void curiosSkipBlockedAndIgnoredHits(GameTestHelper helper) {
+        helper.getLevel().getServer().setDifficulty(net.minecraft.world.Difficulty.NORMAL, true);
+        ServerPlayer player = testPlayer(helper);
+        player.setGameMode(GameType.SURVIVAL);
+        clearSpawnShield(player);
+        placeFacingEast(helper, player, 1.5, 2.0, 1.5);
+        Husk husk = helper.spawnWithNoFreeWill(EntityType.HUSK, new net.minecraft.world.phys.Vec3(3.5, 2.0, 1.5));
+        net.minecraft.world.item.Item band = com.oculifelis.prismaticanomaly.registry.ModItems.HARDLIGHT_BAND.get();
+        equipCurio(player, "ring", band);
+        equipCurio(player, "necklace", com.oculifelis.prismaticanomaly.registry.ModItems.OCULAR_PENDANT.get());
+        player.setItemInHand(InteractionHand.OFF_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.SHIELD));
+        player.startUsingItem(InteractionHand.OFF_HAND);
+        var skin = com.oculifelis.prismaticanomaly.registry.ModEffects.HARDLIGHT_SKIN;
+
+        helper.runAfterDelay(8, () -> {
+            helper.assertTrue(com.oculifelis.prismaticanomaly.item.PrismaticCurioEvents.isWearingCurio(player, band), "band not worn");
+            helper.assertTrue(player.isBlocking(), "player is not blocking with the shield");
+            float huskMax = husk.getMaxHealth();
+            husk.setHealth(huskMax);
+
+            // 1. shield-blocked hit
+            player.invulnerableTime = 0;
+            player.setYRot(-90.0F);
+            player.setYHeadRot(-90.0F);
+            player.hurt(player.damageSources().mobAttack(husk), 4.0F);
+            helper.assertFalse(player.hasEffect(skin), "Hardlight Band raised a skin on a shield-blocked hit");
+            helper.assertFalse(player.getCooldowns().isOnCooldown(band), "Hardlight Band cooldown started on a blocked hit");
+            helper.assertTrue(husk.getHealth() >= huskMax, "Ocular Pendant zapped back on a blocked hit");
+            player.stopUsingItem();
+            player.setItemInHand(InteractionHand.OFF_HAND, net.minecraft.world.item.ItemStack.EMPTY);
+
+            // 2. hit ignored by the hurt timer: an earlier bigger hit sets the timer, with the band held off for it
+            player.getCooldowns().addCooldown(band, 1000);
+            player.invulnerableTime = 0;
+            player.hurt(player.damageSources().generic(), 6.0F);
+            player.getCooldowns().removeCooldown(band);
+            player.setHealth(player.getMaxHealth());
+            helper.assertTrue(player.invulnerableTime > 10, "hurt timer not running after the first hit");
+            boolean ignored = !player.hurt(player.damageSources().mobAttack(husk), 4.0F);
+            helper.assertTrue(ignored, "hurt timer did not ignore the smaller hit");
+            helper.assertFalse(player.hasEffect(skin), "Hardlight Band raised a skin on a hit the hurt timer ignored");
+            helper.assertTrue(husk.getHealth() >= huskMax, "Ocular Pendant zapped back on a hit the hurt timer ignored");
+
+            // 3. a hit that lands
+            player.invulnerableTime = 0;
+            float before = player.getHealth();
+            helper.assertTrue(player.hurt(player.damageSources().mobAttack(husk), 4.0F), "landed hit refused");
+            helper.assertTrue(player.hasEffect(skin), "Hardlight Band raised no skin on a landed hit");
+            helper.assertTrue(player.getCooldowns().isOnCooldown(band), "Hardlight Band cooldown not started on a landed hit");
+            helper.assertTrue(player.getHealth() >= before - 0.01F, "the new skin did not soak the hit that raised it (health "
+                    + before + " to " + player.getHealth() + ")");
+            helper.assertTrue(husk.getHealth() < huskMax, "Ocular Pendant did not zap back on a landed hit");
+            player.discard();
+            helper.succeed();
+        });
+    }
+
+    /** The Tesseract Catalyst volley skips a hit the hurt timer ignores and fires on a hit that lands. */
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void tesseractSkipsIgnoredHits(GameTestHelper helper) {
+        ServerPlayer player = testPlayer(helper);
+        player.setGameMode(GameType.SURVIVAL);
+        placeFacingEast(helper, player, 1.5, 2.0, 1.5);
+        equipCurio(player, "charm", com.oculifelis.prismaticanomaly.registry.ModItems.TESSERACT_CATALYST.get());
+        helper.assertTrue(com.oculifelis.prismaticanomaly.item.PrismaticCurioEvents.isWearingCurio(player,
+                com.oculifelis.prismaticanomaly.registry.ModItems.TESSERACT_CATALYST.get()), "player has no charm slot for the Tesseract Catalyst");
+        equipCurio(player, "head", com.oculifelis.prismaticanomaly.registry.ModItems.HALO_OF_THE_CHOIR.get());
+        helper.assertTrue(com.oculifelis.prismaticanomaly.item.PrismaticCurioEvents.isWearingCurio(player,
+                com.oculifelis.prismaticanomaly.registry.ModItems.HALO_OF_THE_CHOIR.get()), "player has no head slot for the Halo of the Choir");
+        Husk husk = helper.spawnWithNoFreeWill(EntityType.HUSK, new net.minecraft.world.phys.Vec3(4.5, 2.0, 1.5));
+        net.minecraft.world.phys.AABB around = player.getBoundingBox().inflate(10.0);
+        Class<com.oculifelis.prismaticanomaly.entity.spell.StarshardProjectile> shard =
+                com.oculifelis.prismaticanomaly.entity.spell.StarshardProjectile.class;
+
+        net.neoforged.fml.util.ObfuscationReflectionHelper.setPrivateValue(net.minecraft.world.entity.LivingEntity.class, husk, 10.0F, "lastHurt");
+        husk.invulnerableTime = 20;
+        helper.assertFalse(husk.hurt(player.damageSources().playerAttack(player), 4.0F), "hurt timer did not ignore the hit");
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(shard, around).isEmpty(), "Tesseract volley fired on an ignored hit");
+
+        husk.invulnerableTime = 0;
+        helper.assertTrue(husk.hurt(player.damageSources().playerAttack(player), 4.0F), "landed hit refused");
+        int shards = helper.getLevel().getEntitiesOfClass(shard, around).size();
+        helper.assertTrue(shards == 3, "Tesseract volley fired " + shards + " shards on a landed hit, expected 3");
+        helper.getLevel().getEntitiesOfClass(shard, around).forEach(net.minecraft.world.entity.Entity::discard);
+        player.discard();
+        helper.succeed();
+    }
+
+    /**
+     * The Arcstorm cone and its kill fork spare a tamed pet (here a wolf owned by someone else, so the caster's own
+     * ally check does not cover it) but still hit a villager.
+     */
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void arcstormSparesTamedPets(GameTestHelper helper) {
+        ServerPlayer player = testPlayer(helper);
+        player.setGameMode(GameType.SURVIVAL);
+        placeFacingEast(helper, player, 1.5, 2.0, 1.5);
+        player.setYHeadRot(-90.0F);
+        AbstractSpell spell = ModSpells.CHROMATIC_ARCSTORM.get();
+        UUID stranger = UUID.randomUUID();
+
+        // cone: pet and villager side by side in front of the caster
+        net.minecraft.world.entity.animal.Wolf wolf = helper.spawnWithNoFreeWill(EntityType.WOLF, new net.minecraft.world.phys.Vec3(6.5, 2.0, 1.0));
+        wolf.setTame(true, false);
+        wolf.setOwnerUUID(stranger);
+        net.minecraft.world.entity.npc.Villager villager = helper.spawnWithNoFreeWill(EntityType.VILLAGER, new net.minecraft.world.phys.Vec3(6.5, 2.0, 2.2));
+        helper.assertTrue(com.oculifelis.prismaticanomaly.spell.ArcstormTargets.isTamedPet(wolf), "wolf not seen as a tamed pet");
+        helper.assertFalse(wolf.isAlliedTo(player), "wolf counts as the caster's ally, the test would prove nothing");
+        float wolfHp = wolf.getHealth(), villagerHp = villager.getHealth();
+        spell.onCast(player.level(), 1, player, CastSource.SPELLBOOK, MagicData.getPlayerMagicData(player));
+        helper.assertTrue(wolf.getHealth() >= wolfHp, "Arcstorm cone hit a tamed pet");
+        helper.assertTrue(villager.getHealth() < villagerHp, "Arcstorm cone missed the villager");
+        wolf.discard();
+        villager.discard();
+        com.oculifelis.prismaticanomaly.entity.spell.ChromaticArcstormEntity.releaseFor(player.level(), player);
+
+        // fork: the pet is nearer the kill than the villager, so the fork must pass it by
+        Husk dead = helper.spawnWithNoFreeWill(EntityType.HUSK, new net.minecraft.world.phys.Vec3(1.5, 2.0, 12.5));
+        net.minecraft.world.entity.animal.Wolf pet = helper.spawnWithNoFreeWill(EntityType.WOLF, new net.minecraft.world.phys.Vec3(2.5, 2.0, 12.5));
+        pet.setTame(true, false);
+        pet.setOwnerUUID(stranger);
+        net.minecraft.world.entity.npc.Villager near = helper.spawnWithNoFreeWill(EntityType.VILLAGER, new net.minecraft.world.phys.Vec3(1.5, 2.0, 15.0));
+        float petHp = pet.getHealth(), nearHp = near.getHealth();
+        com.oculifelis.prismaticanomaly.spell.ArcstormKillBurst.play(helper.getLevel(), player, dead,
+                spell.getDamageSource(player), java.util.List.of(dead));
+        helper.assertTrue(pet.getHealth() >= petHp, "Arcstorm fork hit a tamed pet");
+        helper.assertTrue(near.getHealth() < nearHp, "Arcstorm fork skipped the villager");
+        player.discard();
+        helper.succeed();
     }
 }

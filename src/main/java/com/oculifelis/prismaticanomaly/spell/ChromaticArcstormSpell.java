@@ -130,6 +130,9 @@ public class ChromaticArcstormSpell extends AbstractPrismaticSpell {
             }
             actualLen = first;
         }
+        // spared targets (tamed pets by default) get no damage and no bolt drawn to them
+        shown = shown.stream().filter(ArcstormTargets::mayHit).toList();
+        targets = targets.stream().filter(ArcstormTargets::mayHit).toList();
         return new Aim(actualLen, shown, targets, hit);
     }
 
@@ -150,7 +153,9 @@ public class ChromaticArcstormSpell extends AbstractPrismaticSpell {
             ChromaticArcstormEntity storm = ChromaticArcstormEntity.getOrCreate(sl, entity, aim.length(), aim.shown());
             boolean detonate = storm.tickCount >= 20 && (storm.tickCount / 10) % 3 == 0;
             LivingEntity prevTarget = null;
+            List<LivingEntity> killed = new java.util.ArrayList<>();
             for (LivingEntity target : aim.targets()) {
+                boolean wasAlive = target.isAlive() && !target.isDeadOrDying();
                 DamageSources.applyDamage(target, dmg, getDamageSource(entity));
                 // Force-lightning stagger & slight lift
                 target.setDeltaMovement(target.getDeltaMovement().scale(0.45).add(look.x * 0.18, 0.08, look.z * 0.18));
@@ -161,6 +166,7 @@ public class ChromaticArcstormSpell extends AbstractPrismaticSpell {
                 } else {
                     PrismaticSynergyHandler.applyRefraction(target, 120, 1);
                 }
+                if (wasAlive && target.isDeadOrDying()) killed.add(target);
 
                 // Chain lightning arc between adjacent electrocuted mobs!
                 if (prevTarget != null) {
@@ -169,6 +175,10 @@ public class ChromaticArcstormSpell extends AbstractPrismaticSpell {
                             target.getX(), target.getY() + target.getBbHeight() * 0.6, target.getZ()));
                 }
                 prevTarget = target;
+            }
+            // Kill burst after the whole pulse, so the fork only looks at mobs that are still standing.
+            for (LivingEntity dead : killed) {
+                ArcstormKillBurst.play(sl, entity, dead, getDamageSource(entity), killed);
             }
         }
         super.onCast(level, spellLevel, entity, castSource, playerMagicData);
