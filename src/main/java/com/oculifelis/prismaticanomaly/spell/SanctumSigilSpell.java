@@ -5,6 +5,7 @@ import com.oculifelis.prismaticanomaly.registry.ModSchools;
 import com.oculifelis.prismaticanomaly.registry.ModSounds;
 import io.redspace.ironsspellbooks.api.config.DefaultConfig;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
+import io.redspace.ironsspellbooks.api.spells.CastResult;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
 import io.redspace.ironsspellbooks.api.spells.CastType;
 import io.redspace.ironsspellbooks.api.spells.ICastDataSerializable;
@@ -14,12 +15,16 @@ import io.redspace.ironsspellbooks.api.util.AnimationHolder;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.capabilities.magic.RecastInstance;
 import io.redspace.ironsspellbooks.capabilities.magic.RecastResult;
+import io.redspace.ironsspellbooks.config.ServerConfigs;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 
 import java.util.List;
@@ -51,6 +56,20 @@ public class SanctumSigilSpell extends AbstractPrismaticSpell {
     @Override public Optional<SoundEvent> getCastFinishSound() { return Optional.of(ModSounds.STARSHARD_CHIME.get()); }
     @Override public AnimationHolder getCastStartAnimation() { return SpellAnimations.ANIMATION_INSTANT_CAST; }
     @Override public int getRecastCount(int spellLevel, LivingEntity caster) { return 2; }
+
+    @Override
+    public CastResult canBeCastedBy(int spellLevel, CastSource castSource, MagicData playerMagicData, Player player) {
+        if (castSource == CastSource.SCROLL) {
+            // Iron's refuses scrolls for spells with recasts; casting the scroll again releases the sigil the same way
+            if (ServerConfigs.DISABLE_ADVENTURE_MODE_CASTING.get() && player instanceof ServerPlayer serverPlayer
+                    && serverPlayer.gameMode.getGameModeForPlayer() == GameType.ADVENTURE) {
+                return new CastResult(CastResult.Type.FAILURE,
+                        Component.translatable("ui.irons_spellbooks.cast_error_adventure").withStyle(ChatFormatting.RED));
+            }
+            return new CastResult(CastResult.Type.SUCCESS);
+        }
+        return super.canBeCastedBy(spellLevel, castSource, playerMagicData, player);
+    }
 
     @Override
     public List<MutableComponent> getUniqueInfo(int spellLevel, LivingEntity caster) {

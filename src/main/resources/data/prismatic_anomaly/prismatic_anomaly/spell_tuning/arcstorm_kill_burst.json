@@ -1,0 +1,14 @@
+{
+  "spark_pop_flash": true,
+  "spark_pop_sparks": true,
+  "spark_count": 8,
+  "flash_ticks": 10,
+  "spark_ticks": 12,
+  "forked_arc_facet": true,
+  "forked_arc_fork": true,
+  "facet_ticks": 6,
+  "fork_range": 4,
+  "fork_damage": 2,
+  "fork_ticks": 3,
+  "fork_hit_ticks": 3
+}

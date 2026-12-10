@@ -229,6 +229,7 @@ public final class PrismaticClientEvents {
         event.registerEntityRenderer(ModEntities.PRISMATIC_AFTERBURN.get(), PrismaticAfterburnRenderer::new);
         event.registerEntityRenderer(ModEntities.ASTRAL_BLADE.get(), AstralBladeRenderer::new);
         event.registerEntityRenderer(ModEntities.REFRACTION_ARC.get(), RefractionArcRenderer::new);
+        event.registerEntityRenderer(ModEntities.ARC_FORK.get(), com.oculifelis.prismaticanomaly.client.renderer.ArcForkRenderer::new);
         event.registerEntityRenderer(ModEntities.SUPERNOVA_RIFT.get(), SupernovaRiftRenderer::new);
         event.registerEntityRenderer(ModEntities.PRISMATIC_RIFT.get(), PrismaticRiftRenderer::new);
         event.registerEntityRenderer(ModEntities.SWORD_MERIDIAN.get(), SwordMeridianRenderer::new);
@@ -258,6 +259,10 @@ public final class PrismaticClientEvents {
         event.registerSpriteSet(ModParticles.PRISMATIC_EYE.get(), PrismaticGlowParticle.Provider::new);
         event.registerSpriteSet(ModParticles.VOID_WISP.get(), PrismaticGlowParticle.Provider::new);
         event.registerSpriteSet(ModParticles.RAINBOW_SPARK.get(), RainbowSparkParticle.Provider::new);
+        event.registerSpriteSet(ModParticles.ARC_KILL_FLASH.get(), s -> new com.oculifelis.prismaticanomaly.client.particle.KillBurstParticle.Provider(s, com.oculifelis.prismaticanomaly.client.particle.KillBurstParticle.Kind.FLASH));
+        event.registerSpriteSet(ModParticles.ARC_KILL_SPARK.get(), s -> new com.oculifelis.prismaticanomaly.client.particle.KillBurstParticle.Provider(s, com.oculifelis.prismaticanomaly.client.particle.KillBurstParticle.Kind.SPARK));
+        event.registerSpriteSet(ModParticles.ARC_KILL_FACET.get(), s -> new com.oculifelis.prismaticanomaly.client.particle.KillBurstParticle.Provider(s, com.oculifelis.prismaticanomaly.client.particle.KillBurstParticle.Kind.FACET));
+        event.registerSpriteSet(ModParticles.ARC_FORK_HIT.get(), s -> new com.oculifelis.prismaticanomaly.client.particle.KillBurstParticle.Provider(s, com.oculifelis.prismaticanomaly.client.particle.KillBurstParticle.Kind.HIT));
     }
 
     private PrismaticClientEvents() {}

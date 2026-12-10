@@ -118,6 +118,7 @@ dependencies {
     runtimeOnly "dev.kosmx.player-anim:player-animation-lib-forge:${player_animator_version}"
     runtimeOnly "io.redspace:irons_lib:1.21.1-2.4.0"
     gametestImplementation "io.redspace:irons_spellbooks:${irons_spells_version}"
+    gametestImplementation "top.theillusivec4.curios:curios-neoforge:${curios_version}"
 }
 
 tasks.withType(ProcessResources).configureEach {

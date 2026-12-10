@@ -23,6 +23,15 @@ public final class ModParticles {
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> VOID_WISP =
             PARTICLES.register("void_wisp", () -> new SimpleParticleType(true));
 
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> ARC_KILL_FLASH =
+            PARTICLES.register("arc_kill_flash", () -> new SimpleParticleType(true));
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> ARC_KILL_SPARK =
+            PARTICLES.register("arc_kill_spark", () -> new SimpleParticleType(true));
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> ARC_KILL_FACET =
+            PARTICLES.register("arc_kill_facet", () -> new SimpleParticleType(true));
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> ARC_FORK_HIT =
+            PARTICLES.register("arc_fork_hit", () -> new SimpleParticleType(true));
+
     public static void register(IEventBus bus) {
         PARTICLES.register(bus);
     }

@@ -197,9 +197,10 @@ public class SanctumSigilEntity extends TertiarySpellEntity {
     }
 
     @Override
-    public void remove(RemovalReason reason) {
+    public void onRemovedFromLevel() {
+        // runs for discards, kills and chunk unloads alike, so the live list never keeps an unloaded sigil
         LIVE.remove(this);
-        super.remove(reason);
+        super.onRemovedFromLevel();
     }
 
     private static SanctumSigilEntity guarding(LivingEntity e) {

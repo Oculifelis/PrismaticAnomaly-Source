@@ -21,6 +21,8 @@ public final class PrismaticServerConfig {
     public static final ModConfigSpec.IntValue HARDLIGHT_REGROW_DELAY;
     public static final ModConfigSpec.DoubleValue HARDLIGHT_POOL_PER_LEVEL;
 
+    public static final ModConfigSpec.BooleanValue CURIO_LANDED_HITS_ONLY;
+
     public static final ModConfigSpec.IntValue LAST_HUE_DURATION;
     public static final ModConfigSpec.DoubleValue LAST_HUE_RADIUS;
     public static final ModConfigSpec.DoubleValue LAST_HUE_HEAL;
@@ -66,6 +68,11 @@ public final class PrismaticServerConfig {
                 .defineInRange("regrowDelayTicks", 160, 20, 2400);
         HARDLIGHT_POOL_PER_LEVEL = builder.comment("Damage the skin soaks per effect level (level I soaks this much, level II twice as much).")
                 .defineInRange("poolPerLevel", 8.0, 1.0, 100.0);
+        builder.pop();
+
+        builder.push("curios");
+        CURIO_LANDED_HITS_ONLY = builder.comment("If true, the Hardlight Band, Ocular Pendant and Tesseract Catalyst trigger only on hits that land, not on hits a shield blocked or the hurt timer ignored.")
+                .define("triggerOnLandedHitsOnly", true);
         builder.pop();
 
         builder.push("last_hue");
