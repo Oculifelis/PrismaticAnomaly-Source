@@ -1,8 +1,17 @@
 {
   "replace": false,
   "values": [
-    "prismatic_anomaly:starthread_whip",
-    "prismatic_anomaly:prism_chain_whip",
-    "prismatic_anomaly:choir_lash_whip"
+    {
+      "id": "prismatic_anomaly:starthread_whip",
+      "required": false
+    },
+    {
+      "id": "prismatic_anomaly:prism_chain_whip",
+      "required": false
+    },
+    {
+      "id": "prismatic_anomaly:choir_lash_whip",
+      "required": false
+    }
   ]
 }

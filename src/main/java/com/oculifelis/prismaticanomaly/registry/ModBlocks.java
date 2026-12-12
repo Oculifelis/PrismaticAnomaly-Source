@@ -1,6 +1,7 @@
 package com.oculifelis.prismaticanomaly.registry;
 
 import com.oculifelis.prismaticanomaly.PrismaticAnomalyMod;
+import com.oculifelis.prismaticanomaly.config.Feature;
 import com.oculifelis.prismaticanomaly.block.ConnectedGlassBlock;
 import com.oculifelis.prismaticanomaly.block.AuroraBrazierBlock;
 import com.oculifelis.prismaticanomaly.block.RefractionPylonBlock;
@@ -22,24 +23,31 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(PrismaticAnomalyMod.MOD_ID);
+    /** Entries of feature groups that are off land here. This register is never attached, so they never exist. */
+    private static final DeferredRegister.Blocks OFF = DeferredRegister.createBlocks(PrismaticAnomalyMod.MOD_ID);
 
-    public static final DeferredBlock<Block> RIFT_SUMMONING_ALTAR = BLOCKS.register("rift_summoning_altar",
+    private static DeferredRegister.Blocks reg(Feature feature) {
+        return feature.on() ? BLOCKS : OFF;
+    }
+
+
+    public static final DeferredBlock<Block> RIFT_SUMMONING_ALTAR = reg(Feature.BOSSES).register("rift_summoning_altar",
             () -> new RiftSummoningAltarBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_PURPLE).strength(6.0F, 24.0F).requiresCorrectToolForDrops()
                     .lightLevel(s -> 13).sound(SoundType.AMETHYST).noOcclusion()));
 
     // --- Functional Blocks ---
-    public static final DeferredBlock<Block> REFRACTION_PYLON = BLOCKS.register("refraction_pylon",
+    public static final DeferredBlock<Block> REFRACTION_PYLON = reg(Feature.MACHINES).register("refraction_pylon",
             () -> new RefractionPylonBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_CYAN).strength(4.5F, 16.0F).requiresCorrectToolForDrops()
                     .lightLevel(s -> 12).sound(SoundType.AMETHYST).noOcclusion()));
 
-    public static final DeferredBlock<Block> STARLIGHT_CONDENSER = BLOCKS.register("starlight_condenser",
+    public static final DeferredBlock<Block> STARLIGHT_CONDENSER = reg(Feature.MACHINES).register("starlight_condenser",
             () -> new StarlightCondenserBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.GOLD).strength(4.5F, 16.0F).requiresCorrectToolForDrops()
                     .lightLevel(s -> 10).sound(SoundType.AMETHYST).noOcclusion()));
 
-    public static final DeferredBlock<Block> AURORA_BRAZIER = BLOCKS.register("aurora_brazier",
+    public static final DeferredBlock<Block> AURORA_BRAZIER = reg(Feature.MACHINES).register("aurora_brazier",
             () -> new AuroraBrazierBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_PURPLE).strength(3.5F, 12.0F).requiresCorrectToolForDrops()
                     .lightLevel(s -> 15).sound(SoundType.AMETHYST).noOcclusion()));

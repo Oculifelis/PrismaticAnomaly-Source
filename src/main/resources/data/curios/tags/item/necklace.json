@@ -1,8 +1,17 @@
 {
   "replace": false,
   "values": [
-    "prismatic_anomaly:ocular_pendant",
-    "prismatic_anomaly:locket_of_echoes",
-    "prismatic_anomaly:heart_of_a_thousand_facets"
+    {
+      "id": "prismatic_anomaly:ocular_pendant",
+      "required": false
+    },
+    {
+      "id": "prismatic_anomaly:locket_of_echoes",
+      "required": false
+    },
+    {
+      "id": "prismatic_anomaly:heart_of_a_thousand_facets",
+      "required": false
+    }
   ]
 }

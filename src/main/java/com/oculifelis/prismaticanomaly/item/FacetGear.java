@@ -1,5 +1,6 @@
 package com.oculifelis.prismaticanomaly.item;
 
+import com.oculifelis.prismaticanomaly.config.Feature;
 import com.fundamentum.gauntlet.Gauntlets;
 import com.fundamentum.thrown.ThrownStats;
 import com.fundamentum.thrown.ThrownWeapons;
@@ -35,6 +36,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class FacetGear {
     private FacetGear() {}
 
+    /** Only called while the weapons group is on. */
     public static void register(IEventBus modBus) {
         // code defaults; data/prismatic_anomaly/fundamentum/thrown/facet_shards.json lays over them
         ThrownWeapons.register(ModItems.FACET_SHARDS.getId(), new ThrownStats(2.0, 0.02, 0, 6, 1, true, false, true, 200, null));
@@ -65,6 +67,7 @@ public final class FacetGear {
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
+        if (!Feature.ACCESSORIES.on()) return;
         Player player = event.getEntity();
         if (!(player.level() instanceof ServerLevel level) || player.isSpectator() || !player.isAlive()) return;
         FacetsHeartData data = heartData();

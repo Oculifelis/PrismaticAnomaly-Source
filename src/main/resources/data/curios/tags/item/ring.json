@@ -1,8 +1,17 @@
 {
   "replace": false,
   "values": [
-    "prismatic_anomaly:ring_of_endless_refraction",
-    "prismatic_anomaly:hyperfold_band",
-    "prismatic_anomaly:hardlight_band"
+    {
+      "id": "prismatic_anomaly:ring_of_endless_refraction",
+      "required": false
+    },
+    {
+      "id": "prismatic_anomaly:hyperfold_band",
+      "required": false
+    },
+    {
+      "id": "prismatic_anomaly:hardlight_band",
+      "required": false
+    }
   ]
 }

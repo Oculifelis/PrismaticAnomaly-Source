@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "prismatic_anomaly:feature",
+      "feature": "armor"
+    }
+  ],
   "parent": "prismatic_anomaly:prismatic_rune",
   "display": {
     "icon": {

@@ -6,6 +6,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "beasts"
         }
       ],
       "value": [
@@ -28,6 +32,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "beasts"
         }
       ],
       "value": [
@@ -50,6 +58,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "riftCreatures"
         }
       ],
       "value": [
@@ -72,6 +84,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "beasts"
         }
       ],
       "value": [
@@ -94,6 +110,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "riftCreatures"
         }
       ],
       "value": [
@@ -116,6 +136,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "riftCreatures"
         }
       ],
       "value": [
@@ -138,6 +162,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "bosses"
         }
       ],
       "value": [
@@ -164,6 +192,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "bosses"
         }
       ],
       "value": [
@@ -190,6 +222,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "bosses"
         }
       ],
       "value": [

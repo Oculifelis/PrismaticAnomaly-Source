@@ -51,14 +51,50 @@
           "weight": 4
         },
         {
-          "type": "minecraft:item",
-          "name": "prismatic_anomaly:ring_of_endless_refraction",
-          "weight": 3
+          "type": "minecraft:loot_table",
+          "weight": 3,
+          "value": {
+            "pools": [
+              {
+                "neoforge:conditions": [
+                  {
+                    "type": "prismatic_anomaly:feature",
+                    "feature": "accessories"
+                  }
+                ],
+                "rolls": 1,
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "name": "prismatic_anomaly:ring_of_endless_refraction"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
-          "type": "minecraft:item",
-          "name": "prismatic_anomaly:ocular_pendant",
-          "weight": 3
+          "type": "minecraft:loot_table",
+          "weight": 3,
+          "value": {
+            "pools": [
+              {
+                "neoforge:conditions": [
+                  {
+                    "type": "prismatic_anomaly:feature",
+                    "feature": "accessories"
+                  }
+                ],
+                "rolls": 1,
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "name": "prismatic_anomaly:ocular_pendant"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "type": "minecraft:item",

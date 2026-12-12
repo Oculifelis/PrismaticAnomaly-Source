@@ -1,6 +1,7 @@
 package com.oculifelis.prismaticanomaly.registry;
 
 import com.oculifelis.prismaticanomaly.PrismaticAnomalyMod;
+import com.oculifelis.prismaticanomaly.config.Feature;
 import com.oculifelis.prismaticanomaly.spell.tertiary.*;
 import com.oculifelis.prismaticanomaly.spell.ChromaticCrucibleSpell;
 import com.oculifelis.prismaticanomaly.spell.ChromaticArcstormSpell;
@@ -36,6 +37,14 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class ModSpells {
     public static final DeferredRegister<AbstractSpell> SPELLS =
             DeferredRegister.create(SpellRegistry.SPELL_REGISTRY_KEY, PrismaticAnomalyMod.MOD_ID);
+    /** Spells of feature groups that are off land here. This register is never attached, so they never exist. */
+    private static final DeferredRegister<AbstractSpell> OFF =
+            DeferredRegister.create(SpellRegistry.SPELL_REGISTRY_KEY, PrismaticAnomalyMod.MOD_ID);
+
+    private static DeferredRegister<AbstractSpell> reg(Feature feature) {
+        return feature.on() ? SPELLS : OFF;
+    }
+
 
     public static final DeferredHolder<AbstractSpell, AbstractSpell> STARSHARD_VOLLEY =
             SPELLS.register("starshard_volley", StarshardVolleySpell::new);
@@ -46,13 +55,13 @@ public final class ModSpells {
     public static final DeferredHolder<AbstractSpell, AbstractSpell> CHROMATIC_CRUCIBLE =
             SPELLS.register("chromatic_crucible", ChromaticCrucibleSpell::new);
     public static final DeferredHolder<AbstractSpell, AbstractSpell> OCULAR_WARD =
-            SPELLS.register("ocular_ward", OcularWardSpell::new);
+            reg(Feature.DEFENSE_SPELLS).register("ocular_ward", OcularWardSpell::new);
     public static final DeferredHolder<AbstractSpell, AbstractSpell> CHROMATIC_MENDING =
-            SPELLS.register("chromatic_mending", ChromaticMendingSpell::new);
+            reg(Feature.DEFENSE_SPELLS).register("chromatic_mending", ChromaticMendingSpell::new);
     public static final DeferredHolder<AbstractSpell, AbstractSpell> REFRACTION_AEGIS =
-            SPELLS.register("refraction_aegis", RefractionAegisSpell::new);
+            reg(Feature.DEFENSE_SPELLS).register("refraction_aegis", RefractionAegisSpell::new);
     public static final DeferredHolder<AbstractSpell, AbstractSpell> SANCTUM_SIGIL =
-            SPELLS.register("sanctum_sigil", SanctumSigilSpell::new);
+            reg(Feature.DEFENSE_SPELLS).register("sanctum_sigil", SanctumSigilSpell::new);
     public static final DeferredHolder<AbstractSpell, AbstractSpell> LIGHTWEAVE =
             SPELLS.register("lightweave", LightweaveSpell::new);
     public static final DeferredHolder<AbstractSpell, AbstractSpell> PRISM_BARRAGE =
@@ -92,23 +101,23 @@ public final class ModSpells {
 
     // Tertiary ring (Field of Eyes is scroll-only)
     public static final DeferredHolder<AbstractSpell, AbstractSpell> SWORD_MERIDIAN =
-            SPELLS.register("sword_meridian", SwordMeridianSpell::new);
+            reg(Feature.TERTIARY_SPELLS).register("sword_meridian", SwordMeridianSpell::new);
     public static final DeferredHolder<AbstractSpell, AbstractSpell> BLACK_SUN_APERTURE =
-            SPELLS.register("black_sun_aperture", BlackSunApertureSpell::new);
+            reg(Feature.TERTIARY_SPELLS).register("black_sun_aperture", BlackSunApertureSpell::new);
     public static final DeferredHolder<AbstractSpell, AbstractSpell> SPECTRAL_GYRE =
-            SPELLS.register("spectral_gyre", SpectralGyreSpell::new);
+            reg(Feature.TERTIARY_SPELLS).register("spectral_gyre", SpectralGyreSpell::new);
     public static final DeferredHolder<AbstractSpell, AbstractSpell> HARDLIGHT_COLOSSUS =
-            SPELLS.register("hardlight_colossus", HardlightColossusSpell::new);
+            reg(Feature.TERTIARY_SPELLS).register("hardlight_colossus", HardlightColossusSpell::new);
     public static final DeferredHolder<AbstractSpell, AbstractSpell> GALLERY_OF_ANGLES =
-            SPELLS.register("gallery_of_angles", GalleryOfAnglesSpell::new);
+            reg(Feature.TERTIARY_SPELLS).register("gallery_of_angles", GalleryOfAnglesSpell::new);
     public static final DeferredHolder<AbstractSpell, AbstractSpell> REFRACTION_LOOM =
-            SPELLS.register("refraction_loom", RefractionLoomSpell::new);
+            reg(Feature.TERTIARY_SPELLS).register("refraction_loom", RefractionLoomSpell::new);
     public static final DeferredHolder<AbstractSpell, AbstractSpell> SPIRE_BLOOM =
-            SPELLS.register("spire_bloom", SpireBloomSpell::new);
+            reg(Feature.TERTIARY_SPELLS).register("spire_bloom", SpireBloomSpell::new);
     public static final DeferredHolder<AbstractSpell, AbstractSpell> COMET_DIVE =
-            SPELLS.register("comet_dive", CometDiveSpell::new);
+            reg(Feature.TERTIARY_SPELLS).register("comet_dive", CometDiveSpell::new);
     public static final DeferredHolder<AbstractSpell, AbstractSpell> FIELD_OF_EYES =
-            SPELLS.register("field_of_eyes", FieldOfEyesSpell::new);
+            reg(Feature.TERTIARY_SPELLS).register("field_of_eyes", FieldOfEyesSpell::new);
 
     public static void register(IEventBus bus) {
         SPELLS.register(bus);

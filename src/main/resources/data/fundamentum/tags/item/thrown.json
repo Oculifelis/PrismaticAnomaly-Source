@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "prismatic_anomaly:facet_shards"
+    {
+      "id": "prismatic_anomaly:facet_shards",
+      "required": false
+    }
   ]
 }

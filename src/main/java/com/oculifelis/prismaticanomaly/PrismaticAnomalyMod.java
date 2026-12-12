@@ -1,7 +1,10 @@
 package com.oculifelis.prismaticanomaly;
 
 import com.mojang.logging.LogUtils;
+import com.oculifelis.prismaticanomaly.config.Feature;
+import com.oculifelis.prismaticanomaly.config.FeatureCondition;
 import com.oculifelis.prismaticanomaly.config.PrismaticClientConfig;
+import com.oculifelis.prismaticanomaly.config.PrismaticCommonConfig;
 import com.oculifelis.prismaticanomaly.item.PrismaticWhips;
 import com.oculifelis.prismaticanomaly.config.PrismaticServerConfig;
 import com.oculifelis.prismaticanomaly.datamap.PrismaticDataMaps;
@@ -48,6 +51,9 @@ public class PrismaticAnomalyMod {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public PrismaticAnomalyMod(IEventBus modEventBus, ModContainer modContainer) {
+        // read first: the feature switches decide what the registries below hold
+        modContainer.registerConfig(ModConfig.Type.STARTUP, PrismaticCommonConfig.SPEC, "prismatic_anomaly-common.toml");
+        FeatureCondition.register(modEventBus);
         ModAttributes.register(modEventBus);
         ModSounds.register(modEventBus);
         ModParticles.register(modEventBus);
@@ -58,8 +64,10 @@ public class PrismaticAnomalyMod {
         ModBlocks.register(modEventBus);
         ModBlockEntities.register(modEventBus);
         ModItems.register(modEventBus);
-        PrismaticWhips.register();
-        com.oculifelis.prismaticanomaly.item.FacetGear.register(modEventBus);
+        if (Feature.WEAPONS.on()) {
+            PrismaticWhips.register();
+            com.oculifelis.prismaticanomaly.item.FacetGear.register(modEventBus);
+        }
         ModSchools.register(modEventBus);
         ModSpells.register(modEventBus);
         com.oculifelis.prismaticanomaly.spell.tertiary.TertiaryTuning.init();
@@ -67,7 +75,7 @@ public class PrismaticAnomalyMod {
         ModLootModifiers.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
         LegacyIds.register();
-        com.oculifelis.prismaticanomaly.rift.PrismaticRift.init();
+        if (Feature.RIFT_CREATURES.on()) com.oculifelis.prismaticanomaly.rift.PrismaticRift.init();
 
         modEventBus.addListener(com.oculifelis.prismaticanomaly.network.PrismaticNetwork::register);
         modEventBus.addListener(this::onEntityAttributeCreation);
@@ -84,20 +92,27 @@ public class PrismaticAnomalyMod {
     }
 
     private void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
-        event.put(ModEntities.THE_CHOIR_OF_THE_RIFT.get(), TheChoirOfTheRiftEntity.createAttributes().build());
-        event.put(ModEntities.THE_HYPERFOLD.get(), HyperfoldBossEntity.createAttributes().build());
-        event.put(ModEntities.THE_THOUSAND_FACETS.get(), com.oculifelis.prismaticanomaly.entity.boss.TheThousandFacetsEntity.createAttributes().build());
         event.put(ModEntities.CHROMATIC_ECHO.get(), com.oculifelis.prismaticanomaly.entity.spell.ChromaticEchoEntity.createAttributes().build());
-        event.put(ModEntities.PRISMWEAVER_ACOLYTE.get(), PrismweaverAcolyteEntity.createAttributes().build());
-        event.put(ModEntities.REFRACTED_SENTINEL.get(), RefractedSentinelEntity.createAttributes().build());
-        event.put(ModEntities.LUMEN_WISP.get(), LumenWispEntity.createAttributes().build());
-        event.put(ModEntities.PRISM_STAG.get(), PrismStagEntity.createAttributes().build());
-        event.put(ModEntities.LANTERN_APE.get(), LanternApeEntity.createAttributes().build());
-        event.put(ModEntities.CREST_RAPTOR.get(), CrestRaptorEntity.createAttributes().build());
+        if (Feature.BOSSES.on()) {
+            event.put(ModEntities.THE_CHOIR_OF_THE_RIFT.get(), TheChoirOfTheRiftEntity.createAttributes().build());
+            event.put(ModEntities.THE_HYPERFOLD.get(), HyperfoldBossEntity.createAttributes().build());
+            event.put(ModEntities.THE_THOUSAND_FACETS.get(), com.oculifelis.prismaticanomaly.entity.boss.TheThousandFacetsEntity.createAttributes().build());
+        }
+        if (Feature.RIFT_CREATURES.on()) {
+            event.put(ModEntities.PRISMWEAVER_ACOLYTE.get(), PrismweaverAcolyteEntity.createAttributes().build());
+            event.put(ModEntities.REFRACTED_SENTINEL.get(), RefractedSentinelEntity.createAttributes().build());
+            event.put(ModEntities.LUMEN_WISP.get(), LumenWispEntity.createAttributes().build());
+        }
+        if (Feature.BEASTS.on()) {
+            event.put(ModEntities.PRISM_STAG.get(), PrismStagEntity.createAttributes().build());
+            event.put(ModEntities.LANTERN_APE.get(), LanternApeEntity.createAttributes().build());
+            event.put(ModEntities.CREST_RAPTOR.get(), CrestRaptorEntity.createAttributes().build());
+        }
     }
 
     /** Natural overworld spawns for the two hostile mobs that have biome spawn entries. */
     private void onRegisterSpawnPlacements(RegisterSpawnPlacementsEvent event) {
+        if (!Feature.RIFT_CREATURES.on()) return;
         event.register(ModEntities.LUMEN_WISP.get(), SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(ModEntities.PRISMWEAVER_ACOLYTE.get(), SpawnPlacementTypes.ON_GROUND,

@@ -1,84 +1,100 @@
 {
   "values": {
     "prismatic_anomaly:the_choir_of_the_rift": {
-      "max_health": 650.0,
-      "armor": 14.0,
-      "armor_toughness": 6.0,
-      "attack_damage": 12.0,
-      "spell_power_multiplier": 1.35,
-      "phase_two_threshold": 0.7,
-      "phase_three_threshold": 0.35,
-      "base_cast_interval_ticks": 55
+      "neoforge:conditions": [
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "bosses"
+        }
+      ],
+      "value": {
+        "max_health": 650.0,
+        "armor": 14.0,
+        "armor_toughness": 6.0,
+        "attack_damage": 12.0,
+        "spell_power_multiplier": 1.35,
+        "phase_two_threshold": 0.7,
+        "phase_three_threshold": 0.35,
+        "base_cast_interval_ticks": 55
+      }
     },
     "prismatic_anomaly:the_thousand_facets": {
-      "max_health": 900.0,
-      "armor": 12.0,
-      "armor_toughness": 6.0,
-      "attack_damage": 14.0,
-      "spell_power_multiplier": 1.35,
-      "phase_two_threshold": 0.67,
-      "phase_three_threshold": 0.34,
-      "base_cast_interval_ticks": 50,
-      "body_damage_multiplier": 0.25,
-      "heart_hits_per_phase": 3,
-      "facets": {
-        "heart_damage_multiplier": 1.0,
-        "heart_open_damage_multiplier": 1.5,
-        "heart_open_ticks": 60,
-        "phase_one_heart_window_ticks": 50,
-        "heart_window_every_attacks": 3,
-        "heart_hit_cooldown_ticks": 10,
-        "phase_resistance": {
-          "start_fraction": [
-            0.8,
-            0.5
-          ],
-          "max_resistance": 0.9,
-          "curve": 2.0
-        },
-        "shard_spray": {
-          "count": 7,
-          "damage": 6,
-          "spread_degrees": 30
-        },
-        "orbit_grind": {
-          "radius": 4.0,
-          "damage": 4,
-          "interval_ticks": 10,
-          "duration_ticks": 60
-        },
-        "glass_wall": {
-          "length": 9,
-          "height": 3,
-          "duration_ticks": 100
-        },
-        "facet_fist": {
-          "damage": 16,
-          "windup_ticks": 20,
-          "radius": 2.5
-        },
-        "shard_wave": {
-          "damage": 12,
-          "length": 18,
-          "speed": 0.6
-        },
-        "ground_pound": {
-          "damage": 18,
-          "ring_damage": 10,
-          "ring_radius": 10,
-          "ring_speed": 0.5
-        },
-        "shard_rain": {
-          "count": 24,
-          "damage": 8,
-          "radius": 12,
-          "warn_ticks": 20
-        },
-        "sweep": {
-          "damage": 20,
-          "arc_degrees": 200,
-          "reach": 7,
-          "windup_ticks": 25
+      "neoforge:conditions": [
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "bosses"
+        }
+      ],
+      "value": {
+        "max_health": 900.0,
+        "armor": 12.0,
+        "armor_toughness": 6.0,
+        "attack_damage": 14.0,
+        "spell_power_multiplier": 1.35,
+        "phase_two_threshold": 0.67,
+        "phase_three_threshold": 0.34,
+        "base_cast_interval_ticks": 50,
+        "body_damage_multiplier": 0.25,
+        "heart_hits_per_phase": 3,
+        "facets": {
+          "heart_damage_multiplier": 1.0,
+          "heart_open_damage_multiplier": 1.5,
+          "heart_open_ticks": 60,
+          "phase_one_heart_window_ticks": 50,
+          "heart_window_every_attacks": 3,
+          "heart_hit_cooldown_ticks": 10,
+          "phase_resistance": {
+            "start_fraction": [
+              0.8,
+              0.5
+            ],
+            "max_resistance": 0.9,
+            "curve": 2.0
+          },
+          "shard_spray": {
+            "count": 7,
+            "damage": 6,
+            "spread_degrees": 30
+          },
+          "orbit_grind": {
+            "radius": 4.0,
+            "damage": 4,
+            "interval_ticks": 10,
+            "duration_ticks": 60
+          },
+          "glass_wall": {
+            "length": 9,
+            "height": 3,
+            "duration_ticks": 100
+          },
+          "facet_fist": {
+            "damage": 16,
+            "windup_ticks": 20,
+            "radius": 2.5
+          },
+          "shard_wave": {
+            "damage": 12,
+            "length": 18,
+            "speed": 0.6
+          },
+          "ground_pound": {
+            "damage": 18,
+            "ring_damage": 10,
+            "ring_radius": 10,
+            "ring_speed": 0.5
+          },
+          "shard_rain": {
+            "count": 24,
+            "damage": 8,
+            "radius": 12,
+            "warn_ticks": 20
+          },
+          "sweep": {
+            "damage": 20,
+            "arc_degrees": 200,
+            "reach": 7,
+            "windup_ticks": 25
+          }
         }
       }
     }

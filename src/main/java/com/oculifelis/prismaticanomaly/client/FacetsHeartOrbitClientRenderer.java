@@ -25,7 +25,8 @@ public final class FacetsHeartOrbitClientRenderer {
     @SubscribeEvent
     public static void onRenderLivingPost(RenderLivingEvent.Post<?, ?> event) {
         LivingEntity entity = event.getEntity();
-        if (!PrismaticCurioEvents.isWearingCurio(entity, ModItems.HEART_OF_A_THOUSAND_FACETS.get())) return;
+        if (!ModItems.HEART_OF_A_THOUSAND_FACETS.isBound()
+                || !PrismaticCurioEvents.isWearingCurio(entity, ModItems.HEART_OF_A_THOUSAND_FACETS.get())) return;
         FacetsHeartData data = FacetGear.heartData();
         PoseStack pose = event.getPoseStack();
         float t = entity.tickCount + event.getPartialTick();

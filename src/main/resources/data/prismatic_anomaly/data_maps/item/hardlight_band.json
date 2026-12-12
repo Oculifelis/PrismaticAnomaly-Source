@@ -1,9 +1,17 @@
 {
   "values": {
     "prismatic_anomaly:hardlight_band": {
-      "amplifier": 0,
-      "duration_ticks": 100,
-      "cooldown_ticks": 400
+      "neoforge:conditions": [
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "accessories"
+        }
+      ],
+      "value": {
+        "amplifier": 0,
+        "duration_ticks": 100,
+        "cooldown_ticks": 400
+      }
     }
   }
 }

@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "prismatic_anomaly:astral_celebrant_robes"
+    {
+      "id": "prismatic_anomaly:astral_celebrant_robes",
+      "required": false
+    }
   ]
 }

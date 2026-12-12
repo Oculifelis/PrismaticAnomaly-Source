@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "prismatic_anomaly:feature",
+      "feature": "machines"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "pattern": [
     " I ",

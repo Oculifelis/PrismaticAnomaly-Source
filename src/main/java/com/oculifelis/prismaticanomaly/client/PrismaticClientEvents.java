@@ -1,5 +1,10 @@
 package com.oculifelis.prismaticanomaly.client;
 
+import com.oculifelis.prismaticanomaly.config.Feature;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Entity;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.oculifelis.prismaticanomaly.PrismaticAnomalyMod;
 import com.oculifelis.prismaticanomaly.client.particle.PrismaticGlowParticle;
@@ -85,7 +90,7 @@ public final class PrismaticClientEvents {
     /** The Spectrum Longbow draws through the same pull frames as the vanilla bow. */
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> {
+        if (Feature.WEAPONS.on()) event.enqueueWork(() -> {
             ItemProperties.register(ModItems.SPECTRUM_LONGBOW.get(), ResourceLocation.withDefaultNamespace("pull"), (stack, level, entity, seed) ->
                     entity == null || entity.getUseItem() != stack ? 0.0F : (stack.getUseDuration(entity) - entity.getUseItemRemainingTicks()) / 20.0F);
             ItemProperties.register(ModItems.SPECTRUM_LONGBOW.get(), ResourceLocation.withDefaultNamespace("pulling"), (stack, level, entity, seed) ->
@@ -135,7 +140,7 @@ public final class PrismaticClientEvents {
     /** The Tesseract Catalyst is drawn in code as a turning four-dimensional cube; the Folded Sphere turns its shells; the Spectrum Longbow draws its string. */
     @SubscribeEvent
     public static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
-        event.registerItem(new IClientItemExtensions() {
+        if (Feature.ACCESSORIES.on()) event.registerItem(new IClientItemExtensions() {
             private TesseractCatalystRenderer renderer;
 
             @Override
@@ -146,7 +151,7 @@ public final class PrismaticClientEvents {
                 return renderer;
             }
         }, ModItems.TESSERACT_CATALYST.get());
-        event.registerItem(new SpearArmPose(), ModItems.REFRACTED_SPEAR.get());
+        if (Feature.WEAPONS.on()) event.registerItem(new SpearArmPose(), ModItems.REFRACTED_SPEAR.get());
         event.registerItem(new IClientItemExtensions() {
             private FoldedCoreRenderer renderer;
 
@@ -158,7 +163,7 @@ public final class PrismaticClientEvents {
                 return renderer;
             }
         }, ModItems.FOLDED_CORE.get());
-        event.registerItem(new IClientItemExtensions() {
+        if (Feature.WEAPONS.on()) event.registerItem(new IClientItemExtensions() {
             private SpectrumLongbowRenderer renderer;
 
             @Override
@@ -196,60 +201,66 @@ public final class PrismaticClientEvents {
 
     @SubscribeEvent
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        PrismaticWhipStyles.register();
-        event.registerEntityRenderer(ModEntities.THE_CHOIR_OF_THE_RIFT.get(), TheChoirOfTheRiftRenderer::new);
-        event.registerEntityRenderer(ModEntities.PRISMATIC_SPELL_EFFECT.get(), PrismaticSpellEffectRenderer::new);
-        event.registerEntityRenderer(ModEntities.PRISMATIC_BOSS_DEATH_BURST.get(), PrismaticBossDeathBurstRenderer::new);
-        event.registerEntityRenderer(ModEntities.STARSHARD.get(), StarshardRenderer::new);
-        event.registerEntityRenderer(ModEntities.RIFT_JAVELIN.get(), RiftJavelinRenderer::new);
-        event.registerEntityRenderer(ModEntities.CHROMATIC_CRUCIBLE.get(), ChromaticCrucibleRenderer::new);
-        event.registerEntityRenderer(ModEntities.GRAVITY_CAROUSEL.get(), GravityCarouselRenderer::new);
-        event.registerEntityRenderer(ModEntities.PRISMATIC_SUPERCLUSTER.get(), PrismaticSuperclusterRenderer::new);
-        event.registerEntityRenderer(ModEntities.PRISM_CRUSH.get(), PrismCrushRenderer::new);
-        event.registerEntityRenderer(ModEntities.SHATTERED_SELF.get(), ShatteredSelfRenderer::new);
-        event.registerEntityRenderer(ModEntities.CHOIR_SLASH.get(), ChoirSlashRenderer::new);
-        event.registerEntityRenderer(ModEntities.SOLARIS_PRISM_BEAM.get(), SolarisPrismBeamRenderer::new);
-        event.registerEntityRenderer(ModEntities.STARLIGHT_CANOPY.get(), StarlightCanopyRenderer::new);
-        event.registerEntityRenderer(ModEntities.BLINK_AFTERIMAGE.get(), BlinkAfterimageRenderer::new);
-        event.registerEntityRenderer(ModEntities.PRISMWEAVER_ACOLYTE.get(), PrismweaverAcolyteRenderer::new);
-        event.registerEntityRenderer(ModEntities.REFRACTED_SENTINEL.get(), RefractedSentinelRenderer::new);
-        event.registerEntityRenderer(ModEntities.LUMEN_WISP.get(), LumenWispRenderer::new);
-        event.registerEntityRenderer(ModEntities.PRISM_STAG.get(), ctx -> new WardenBeastRenderer<>(ctx, 0.6F));
-        event.registerEntityRenderer(ModEntities.LANTERN_APE.get(), ctx -> new WardenBeastRenderer<>(ctx, 0.7F));
-        event.registerEntityRenderer(ModEntities.CREST_RAPTOR.get(), ctx -> new WardenBeastRenderer<>(ctx, 0.5F));
-        event.registerEntityRenderer(ModEntities.CHROMATIC_MENDING.get(), ChromaticMendingRenderer::new);
-        event.registerEntityRenderer(ModEntities.REFRACTION_AEGIS.get(), RefractionAegisRenderer::new);
-        event.registerEntityRenderer(ModEntities.THE_HYPERFOLD.get(), HyperfoldBossRenderer::new);
-        event.registerEntityRenderer(ModEntities.HYPERFOLD_MANIFESTATION.get(), HyperfoldManifestationRenderer::new);
-        event.registerEntityRenderer(ModEntities.CHROMATIC_ECHO.get(), com.oculifelis.prismaticanomaly.client.renderer.ChromaticEchoRenderer::new);
-        event.registerEntityRenderer(ModEntities.REFRACTION_PRISM.get(), RefractionPrismRenderer::new);
-        event.registerEntityRenderer(ModEntities.KALEIDOSCOPE_DOMAIN.get(), KaleidoscopeDomainRenderer::new);
-        event.registerEntityRenderer(ModEntities.CHROMATIC_ARCSTORM.get(), ChromaticArcstormRenderer::new);
-        event.registerEntityRenderer(ModEntities.IRIDESCENT_TENDRILS.get(), IridescentTendrilsRenderer::new);
-        event.registerEntityRenderer(ModEntities.PRISMATIC_AFTERBURN.get(), PrismaticAfterburnRenderer::new);
-        event.registerEntityRenderer(ModEntities.ASTRAL_BLADE.get(), AstralBladeRenderer::new);
-        event.registerEntityRenderer(ModEntities.REFRACTION_ARC.get(), RefractionArcRenderer::new);
-        event.registerEntityRenderer(ModEntities.ARC_FORK.get(), com.oculifelis.prismaticanomaly.client.renderer.ArcForkRenderer::new);
-        event.registerEntityRenderer(ModEntities.SUPERNOVA_RIFT.get(), SupernovaRiftRenderer::new);
-        event.registerEntityRenderer(ModEntities.PRISMATIC_RIFT.get(), PrismaticRiftRenderer::new);
-        event.registerEntityRenderer(ModEntities.SWORD_MERIDIAN.get(), SwordMeridianRenderer::new);
-        event.registerEntityRenderer(ModEntities.BLACK_SUN_APERTURE.get(), BlackSunApertureRenderer::new);
-        event.registerEntityRenderer(ModEntities.SPECTRAL_GYRE.get(), SpectralGyreRenderer::new);
-        event.registerEntityRenderer(ModEntities.HARDLIGHT_COLOSSUS.get(), HardlightColossusRenderer::new);
-        event.registerEntityRenderer(ModEntities.GALLERY_MIRROR.get(), GalleryMirrorRenderer::new);
-        event.registerEntityRenderer(ModEntities.REFRACTION_LOOM.get(), RefractionLoomRenderer::new);
-        event.registerEntityRenderer(ModEntities.SPIRE_BLOOM.get(), SpireBloomRenderer::new);
-        event.registerEntityRenderer(ModEntities.COMET_DIVE.get(), CometDiveRenderer::new);
-        event.registerEntityRenderer(ModEntities.FIELD_OF_EYES.get(), FieldOfEyesRenderer::new);
-        event.registerEntityRenderer(ModEntities.THE_THOUSAND_FACETS.get(), TheThousandFacetsRenderer::new);
-        event.registerEntityRenderer(ModEntities.FACET_SHARD.get(), FacetEntityRenderers.Shard::new);
-        event.registerEntityRenderer(ModEntities.FACET_GLASS_WALL.get(), FacetEntityRenderers.Wall::new);
-        event.registerEntityRenderer(ModEntities.FACET_SHARD_WAVE.get(), FacetEntityRenderers.Wave::new);
-        event.registerEntityRenderer(ModEntities.FACET_SHOCKWAVE.get(), FacetEntityRenderers.Shockwave::new);
-        event.registerEntityRenderer(ModEntities.FACET_SHARDS_THROWN.get(),
+        if (Feature.WEAPONS.on()) PrismaticWhipStyles.register();
+        entity(event, ModEntities.THE_CHOIR_OF_THE_RIFT, TheChoirOfTheRiftRenderer::new);
+        entity(event, ModEntities.PRISMATIC_SPELL_EFFECT, PrismaticSpellEffectRenderer::new);
+        entity(event, ModEntities.PRISMATIC_BOSS_DEATH_BURST, PrismaticBossDeathBurstRenderer::new);
+        entity(event, ModEntities.STARSHARD, StarshardRenderer::new);
+        entity(event, ModEntities.RIFT_JAVELIN, RiftJavelinRenderer::new);
+        entity(event, ModEntities.CHROMATIC_CRUCIBLE, ChromaticCrucibleRenderer::new);
+        entity(event, ModEntities.GRAVITY_CAROUSEL, GravityCarouselRenderer::new);
+        entity(event, ModEntities.PRISMATIC_SUPERCLUSTER, PrismaticSuperclusterRenderer::new);
+        entity(event, ModEntities.PRISM_CRUSH, PrismCrushRenderer::new);
+        entity(event, ModEntities.SHATTERED_SELF, ShatteredSelfRenderer::new);
+        entity(event, ModEntities.CHOIR_SLASH, ChoirSlashRenderer::new);
+        entity(event, ModEntities.SOLARIS_PRISM_BEAM, SolarisPrismBeamRenderer::new);
+        entity(event, ModEntities.STARLIGHT_CANOPY, StarlightCanopyRenderer::new);
+        entity(event, ModEntities.BLINK_AFTERIMAGE, BlinkAfterimageRenderer::new);
+        entity(event, ModEntities.PRISMWEAVER_ACOLYTE, PrismweaverAcolyteRenderer::new);
+        entity(event, ModEntities.REFRACTED_SENTINEL, RefractedSentinelRenderer::new);
+        entity(event, ModEntities.LUMEN_WISP, LumenWispRenderer::new);
+        entity(event, ModEntities.PRISM_STAG, ctx -> new WardenBeastRenderer<>(ctx, 0.6F));
+        entity(event, ModEntities.LANTERN_APE, ctx -> new WardenBeastRenderer<>(ctx, 0.7F));
+        entity(event, ModEntities.CREST_RAPTOR, ctx -> new WardenBeastRenderer<>(ctx, 0.5F));
+        entity(event, ModEntities.CHROMATIC_MENDING, ChromaticMendingRenderer::new);
+        entity(event, ModEntities.REFRACTION_AEGIS, RefractionAegisRenderer::new);
+        entity(event, ModEntities.THE_HYPERFOLD, HyperfoldBossRenderer::new);
+        entity(event, ModEntities.HYPERFOLD_MANIFESTATION, HyperfoldManifestationRenderer::new);
+        entity(event, ModEntities.CHROMATIC_ECHO, com.oculifelis.prismaticanomaly.client.renderer.ChromaticEchoRenderer::new);
+        entity(event, ModEntities.REFRACTION_PRISM, RefractionPrismRenderer::new);
+        entity(event, ModEntities.KALEIDOSCOPE_DOMAIN, KaleidoscopeDomainRenderer::new);
+        entity(event, ModEntities.CHROMATIC_ARCSTORM, ChromaticArcstormRenderer::new);
+        entity(event, ModEntities.IRIDESCENT_TENDRILS, IridescentTendrilsRenderer::new);
+        entity(event, ModEntities.PRISMATIC_AFTERBURN, PrismaticAfterburnRenderer::new);
+        entity(event, ModEntities.ASTRAL_BLADE, AstralBladeRenderer::new);
+        entity(event, ModEntities.REFRACTION_ARC, RefractionArcRenderer::new);
+        entity(event, ModEntities.ARC_FORK, com.oculifelis.prismaticanomaly.client.renderer.ArcForkRenderer::new);
+        entity(event, ModEntities.SUPERNOVA_RIFT, SupernovaRiftRenderer::new);
+        entity(event, ModEntities.PRISMATIC_RIFT, PrismaticRiftRenderer::new);
+        entity(event, ModEntities.SWORD_MERIDIAN, SwordMeridianRenderer::new);
+        entity(event, ModEntities.BLACK_SUN_APERTURE, BlackSunApertureRenderer::new);
+        entity(event, ModEntities.SPECTRAL_GYRE, SpectralGyreRenderer::new);
+        entity(event, ModEntities.HARDLIGHT_COLOSSUS, HardlightColossusRenderer::new);
+        entity(event, ModEntities.GALLERY_MIRROR, GalleryMirrorRenderer::new);
+        entity(event, ModEntities.REFRACTION_LOOM, RefractionLoomRenderer::new);
+        entity(event, ModEntities.SPIRE_BLOOM, SpireBloomRenderer::new);
+        entity(event, ModEntities.COMET_DIVE, CometDiveRenderer::new);
+        entity(event, ModEntities.FIELD_OF_EYES, FieldOfEyesRenderer::new);
+        entity(event, ModEntities.THE_THOUSAND_FACETS, TheThousandFacetsRenderer::new);
+        entity(event, ModEntities.FACET_SHARD, FacetEntityRenderers.Shard::new);
+        entity(event, ModEntities.FACET_GLASS_WALL, FacetEntityRenderers.Wall::new);
+        entity(event, ModEntities.FACET_SHARD_WAVE, FacetEntityRenderers.Wave::new);
+        entity(event, ModEntities.FACET_SHOCKWAVE, FacetEntityRenderers.Shockwave::new);
+        entity(event, ModEntities.FACET_SHARDS_THROWN,
                 context -> new com.fundamentum.thrown.ThrownWeaponRenderer<>(context, "tumble", 42F));
-        event.registerEntityRenderer(ModEntities.SANCTUM_SIGIL.get(), SanctumSigilRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.AURORA_BRAZIER.get(), AuroraBrazierRenderer::new);
+        entity(event, ModEntities.SANCTUM_SIGIL, SanctumSigilRenderer::new);
+        if (Feature.MACHINES.on()) event.registerBlockEntityRenderer(ModBlockEntities.AURORA_BRAZIER.get(), AuroraBrazierRenderer::new);
+    }
+
+    /** Entities of a switched-off feature group are never registered, so they get no renderer either. */
+    private static <T extends Entity> void entity(EntityRenderersEvent.RegisterRenderers event,
+            DeferredHolder<EntityType<?>, EntityType<T>> type, EntityRendererProvider<T> provider) {
+        if (type.isBound()) event.registerEntityRenderer(type.get(), provider);
     }
 
     @SubscribeEvent

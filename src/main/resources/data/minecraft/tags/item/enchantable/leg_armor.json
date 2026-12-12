@@ -1,5 +1,8 @@
 {
   "values": [
-    "prismatic_anomaly:choir_regalia_leggings"
+    {
+      "id": "prismatic_anomaly:choir_regalia_leggings",
+      "required": false
+    }
   ]
 }

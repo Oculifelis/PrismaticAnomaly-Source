@@ -18,7 +18,8 @@ public final class HaloOfTheChoirClientRenderer {
     @SubscribeEvent
     public static void onRenderLivingPost(RenderLivingEvent.Post<?, ?> event) {
         LivingEntity entity = event.getEntity();
-        if (!PrismaticCurioEvents.isWearingCurio(entity, ModItems.HALO_OF_THE_CHOIR.get())) return;
+        if (!ModItems.HALO_OF_THE_CHOIR.isBound()
+                || !PrismaticCurioEvents.isWearingCurio(entity, ModItems.HALO_OF_THE_CHOIR.get())) return;
 
         PoseStack poseStack = event.getPoseStack();
         float t = entity.tickCount + event.getPartialTick();

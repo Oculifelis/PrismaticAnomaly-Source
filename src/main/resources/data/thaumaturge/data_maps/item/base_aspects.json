@@ -6,6 +6,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "armor"
         }
       ],
       "value": [
@@ -28,6 +32,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "armor"
         }
       ],
       "value": [
@@ -50,6 +58,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "armor"
         }
       ],
       "value": [
@@ -72,6 +84,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "armor"
         }
       ],
       "value": [
@@ -204,6 +220,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "machines"
         }
       ],
       "value": [
@@ -270,6 +290,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "weapons"
         }
       ],
       "value": [
@@ -292,6 +316,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "armor"
         }
       ],
       "value": [
@@ -314,6 +342,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "armor"
         }
       ],
       "value": [
@@ -336,6 +368,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "armor"
         }
       ],
       "value": [
@@ -358,6 +394,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "armor"
         }
       ],
       "value": [
@@ -402,6 +442,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "beasts"
         }
       ],
       "value": [
@@ -446,6 +490,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "weapons"
         }
       ],
       "value": [
@@ -468,6 +516,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "weapons"
         }
       ],
       "value": [
@@ -508,6 +560,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "bosses"
         }
       ],
       "value": [
@@ -552,6 +608,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "accessories"
         }
       ],
       "value": [
@@ -574,6 +634,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "accessories"
         }
       ],
       "value": [
@@ -596,6 +660,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "accessories"
         }
       ],
       "value": [
@@ -618,6 +686,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "accessories"
         }
       ],
       "value": [
@@ -640,6 +712,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "beasts"
         }
       ],
       "value": [
@@ -662,6 +738,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "accessories"
         }
       ],
       "value": [
@@ -684,6 +764,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "riftCreatures"
         }
       ],
       "value": [
@@ -728,6 +812,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "accessories"
         }
       ],
       "value": [
@@ -750,6 +838,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "weapons"
         }
       ],
       "value": [
@@ -794,6 +886,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "beasts"
         }
       ],
       "value": [
@@ -816,6 +912,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "accessories"
         }
       ],
       "value": [
@@ -838,6 +938,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "bosses"
         }
       ],
       "value": [
@@ -1014,6 +1118,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "riftCreatures"
         }
       ],
       "value": [
@@ -1036,6 +1144,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "armor"
         }
       ],
       "value": [
@@ -1058,6 +1170,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "armor"
         }
       ],
       "value": [
@@ -1080,6 +1196,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "armor"
         }
       ],
       "value": [
@@ -1102,6 +1222,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "armor"
         }
       ],
       "value": [
@@ -1142,6 +1266,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "weapons"
         }
       ],
       "value": [
@@ -1164,6 +1292,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "riftCreatures"
         }
       ],
       "value": [
@@ -1186,6 +1318,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "weapons"
         }
       ],
       "value": [
@@ -1208,6 +1344,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "machines"
         }
       ],
       "value": [
@@ -1230,6 +1370,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "bosses"
         }
       ],
       "value": [
@@ -1252,6 +1396,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "bosses"
         }
       ],
       "value": [
@@ -1274,6 +1422,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "accessories"
         }
       ],
       "value": [
@@ -1318,6 +1470,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "weapons"
         }
       ],
       "value": [
@@ -1340,6 +1496,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "machines"
         }
       ],
       "value": [
@@ -1362,6 +1522,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "weapons"
         }
       ],
       "value": [
@@ -1384,6 +1548,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "accessories"
         }
       ],
       "value": [
@@ -1406,6 +1574,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "bosses"
         }
       ],
       "value": [
@@ -1432,6 +1604,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "bosses"
         }
       ],
       "value": [
@@ -1480,6 +1656,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "bosses"
         }
       ],
       "value": [
@@ -1506,6 +1686,10 @@
         {
           "type": "neoforge:mod_loaded",
           "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "bosses"
         }
       ],
       "value": [

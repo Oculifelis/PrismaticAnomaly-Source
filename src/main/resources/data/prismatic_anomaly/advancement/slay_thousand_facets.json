@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "prismatic_anomaly:feature",
+      "feature": "bosses"
+    }
+  ],
   "parent": "prismatic_anomaly:slay_hyperfold",
   "display": {
     "icon": {

@@ -1,4 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "prismatic_anomaly:feature",
+      "feature": "accessories"
+    },
+    {
+      "type": "prismatic_anomaly:feature",
+      "feature": "weapons"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "pattern": [

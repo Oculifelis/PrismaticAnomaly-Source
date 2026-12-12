@@ -1,5 +1,6 @@
 package com.oculifelis.prismaticanomaly.spell;
 
+import com.oculifelis.prismaticanomaly.config.Feature;
 import com.oculifelis.prismaticanomaly.PrismaticAnomalyMod;
 import com.oculifelis.prismaticanomaly.config.PrismaticServerConfig;
 import com.oculifelis.prismaticanomaly.entity.spell.PrismaticSpellEffectEntity;
@@ -136,9 +137,9 @@ public final class CompassSpells {
     }
 
     public static boolean canReel(LivingEntity entity) {
-        return entity.getType() != ModEntities.THE_CHOIR_OF_THE_RIFT.get()
-                && entity.getType() != ModEntities.THE_HYPERFOLD.get()
-                && entity.getType() != ModEntities.THE_THOUSAND_FACETS.get()
+        return !(Feature.BOSSES.on() && (entity.getType() == ModEntities.THE_CHOIR_OF_THE_RIFT.get()
+                || entity.getType() == ModEntities.THE_HYPERFOLD.get()
+                || entity.getType() == ModEntities.THE_THOUSAND_FACETS.get()))
                 && !entity.getType().is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES);
     }
 }

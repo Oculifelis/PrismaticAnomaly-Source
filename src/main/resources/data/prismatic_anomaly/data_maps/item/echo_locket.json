@@ -1,9 +1,17 @@
 {
   "values": {
     "prismatic_anomaly:locket_of_echoes": {
-      "duration_ticks": 120,
-      "cooldown_ticks": 500,
-      "damage_share": 0.4
+      "neoforge:conditions": [
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "accessories"
+        }
+      ],
+      "value": {
+        "duration_ticks": 120,
+        "cooldown_ticks": 500,
+        "damage_share": 0.4
+      }
     }
   }
 }

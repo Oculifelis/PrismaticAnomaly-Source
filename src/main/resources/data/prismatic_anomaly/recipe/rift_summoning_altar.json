@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "prismatic_anomaly:feature",
+      "feature": "bosses"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "OEO",
