@@ -21,9 +21,27 @@
           "weight": 2
         },
         {
-          "type": "minecraft:item",
-          "name": "prismatic_anomaly:rift_resonator",
-          "weight": 1
+          "type": "minecraft:loot_table",
+          "weight": 1,
+          "value": {
+            "pools": [
+              {
+                "neoforge:conditions": [
+                  {
+                    "type": "prismatic_anomaly:feature",
+                    "feature": "bosses"
+                  }
+                ],
+                "rolls": 1,
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "name": "prismatic_anomaly:rift_resonator"
+                  }
+                ]
+              }
+            ]
+          }
         }
       ]
     }

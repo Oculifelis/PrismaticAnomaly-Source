@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "prismatic_anomaly:prism_wings"
+    {
+      "id": "prismatic_anomaly:prism_wings",
+      "required": false
+    }
   ]
 }

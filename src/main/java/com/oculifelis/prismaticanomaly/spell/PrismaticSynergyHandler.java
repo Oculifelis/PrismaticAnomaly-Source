@@ -1,5 +1,6 @@
 package com.oculifelis.prismaticanomaly.spell;
 
+import com.oculifelis.prismaticanomaly.config.Feature;
 import com.oculifelis.prismaticanomaly.registry.ModDamageTypes;
 import com.oculifelis.prismaticanomaly.entity.spell.RefractionArcEntity;
 import com.oculifelis.prismaticanomaly.item.PrismaticCurioEvents;
@@ -28,7 +29,7 @@ public final class PrismaticSynergyHandler {
         int stacks = effect.getAmplifier() + 1;
         primaryTarget.removeEffect(ModEffects.PRISMATIC_REFRACTION);
 
-        boolean hasRing = PrismaticCurioEvents.isWearingCurio(caster, ModItems.RING_OF_ENDLESS_REFRACTION.get());
+        boolean hasRing = Feature.ACCESSORIES.on() && PrismaticCurioEvents.isWearingCurio(caster, ModItems.RING_OF_ENDLESS_REFRACTION.get());
         float shatterDmg = baseDamage * (0.45F * stacks) * (hasRing ? 1.25F : 1.0F);
         primaryTarget.hurt(ModDamageTypes.refraction(level, caster), shatterDmg);
         level.playSound(null, primaryTarget.blockPosition(), SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 1.8F, 1.45F);

@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "prismatic_anomaly:refracted_spear"
+    {
+      "id": "prismatic_anomaly:refracted_spear",
+      "required": false
+    }
   ]
 }

@@ -4,7 +4,13 @@
     "minecraft:ender_dragon",
     "minecraft:wither",
     "minecraft:warden",
-    "prismatic_anomaly:the_choir_of_the_rift",
-    "prismatic_anomaly:the_thousand_facets"
+    {
+      "id": "prismatic_anomaly:the_choir_of_the_rift",
+      "required": false
+    },
+    {
+      "id": "prismatic_anomaly:the_thousand_facets",
+      "required": false
+    }
   ]
 }

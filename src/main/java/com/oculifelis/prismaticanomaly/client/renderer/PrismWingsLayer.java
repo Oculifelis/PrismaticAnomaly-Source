@@ -52,7 +52,7 @@ public class PrismWingsLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
         if (player.isInvisible()) return;
         if (player.getItemBySlot(EquipmentSlot.CHEST).canElytraFly(player)) return;
         ItemStack worn = Slots.shown(player, Slots.WINGS);
-        if (worn.isEmpty() || !worn.is(ModItems.PRISM_WINGS.get())) return;
+        if (worn.isEmpty() || !ModItems.PRISM_WINGS.isBound() || !worn.is(ModItems.PRISM_WINGS.get())) return;
 
         WingsAnim.Pose pose = WingsAnim.pose(player, partialTick);
         float xRot = pose == null ? REST_X : pose.xRot();

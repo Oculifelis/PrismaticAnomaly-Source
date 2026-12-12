@@ -1,6 +1,7 @@
 package com.oculifelis.prismaticanomaly.registry;
 
 import com.oculifelis.prismaticanomaly.PrismaticAnomalyMod;
+import com.oculifelis.prismaticanomaly.config.Feature;
 import com.oculifelis.prismaticanomaly.item.ChoirRegaliaArmorItem;
 import com.oculifelis.prismaticanomaly.item.PrismaticWhipItem;
 import com.oculifelis.prismaticanomaly.item.RefractedSpearItem;
@@ -39,6 +40,12 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(PrismaticAnomalyMod.MOD_ID);
+    /** Items of feature groups that are off land here. This register is never attached, so they never exist. */
+    private static final DeferredRegister.Items OFF = DeferredRegister.createItems(PrismaticAnomalyMod.MOD_ID);
+
+    private static DeferredRegister.Items items(Feature feature) {
+        return feature.on() ? ITEMS : OFF;
+    }
 
     public static final DeferredItem<Item> PRISMATIC_ICHOR = ITEMS.register("prismatic_ichor",
             () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
@@ -46,7 +53,7 @@ public final class ModItems {
     public static final DeferredItem<Item> PRISMATIC_FRAGMENT = ITEMS.register("prismatic_fragment",
             () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
 
-    public static final DeferredItem<Item> PRISMATIC_BOSS_BAG = ITEMS.register("prismatic_boss_bag",
+    public static final DeferredItem<Item> PRISMATIC_BOSS_BAG = items(Feature.BOSSES).register("prismatic_boss_bag",
             () -> new PrismaticBossBagItem(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC).fireResistant()));
 
     public static final DeferredItem<Item> PRISMATIC_MANUSCRIPT = ITEMS.register("prismatic_manuscript",
@@ -67,19 +74,19 @@ public final class ModItems {
                             .add(AttributeRegistry.MAX_MANA, new AttributeModifier(PrismaticAnomalyMod.id("prism_rod_mana"), 75.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                             .build())));
 
-    public static final DeferredItem<Item> REFRACTED_GREATSWORD = ITEMS.register("refracted_greatsword",
+    public static final DeferredItem<Item> REFRACTED_GREATSWORD = items(Feature.WEAPONS).register("refracted_greatsword",
             () -> new RefractedGreatswordItem(new Item.Properties().rarity(Rarity.EPIC).attributes(
                     net.minecraft.world.item.SwordItem.createAttributes(net.minecraft.world.item.Tiers.DIAMOND, 4, -2.6F))));
 
-    public static final DeferredItem<Item> STARTHREAD_WHIP = ITEMS.register("starthread_whip",
+    public static final DeferredItem<Item> STARTHREAD_WHIP = items(Feature.WEAPONS).register("starthread_whip",
             () -> new PrismaticWhipItem(PrismaticWhipItem.Whip.STARTHREAD, new Item.Properties().rarity(Rarity.RARE).durability(285)));
-    public static final DeferredItem<ArmorItem> PRISMWEAVER_HOOD = ITEMS.register("prismweaver_hood",
+    public static final DeferredItem<ArmorItem> PRISMWEAVER_HOOD = items(Feature.ARMOR).register("prismweaver_hood",
             () -> new PrismweaverArmorItem(ArmorItem.Type.HELMET, new Item.Properties().rarity(Rarity.RARE).durability(ArmorItem.Type.HELMET.getDurability(24))));
-    public static final DeferredItem<ArmorItem> PRISMWEAVER_ROBES = ITEMS.register("prismweaver_robes",
+    public static final DeferredItem<ArmorItem> PRISMWEAVER_ROBES = items(Feature.ARMOR).register("prismweaver_robes",
             () -> new PrismweaverArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties().rarity(Rarity.RARE).durability(ArmorItem.Type.CHESTPLATE.getDurability(24))));
-    public static final DeferredItem<ArmorItem> PRISMWEAVER_LEGGINGS = ITEMS.register("prismweaver_leggings",
+    public static final DeferredItem<ArmorItem> PRISMWEAVER_LEGGINGS = items(Feature.ARMOR).register("prismweaver_leggings",
             () -> new PrismweaverArmorItem(ArmorItem.Type.LEGGINGS, new Item.Properties().rarity(Rarity.RARE).durability(ArmorItem.Type.LEGGINGS.getDurability(24))));
-    public static final DeferredItem<ArmorItem> PRISMWEAVER_BOOTS = ITEMS.register("prismweaver_boots",
+    public static final DeferredItem<ArmorItem> PRISMWEAVER_BOOTS = items(Feature.ARMOR).register("prismweaver_boots",
             () -> new PrismweaverArmorItem(ArmorItem.Type.BOOTS, new Item.Properties().rarity(Rarity.RARE).durability(ArmorItem.Type.BOOTS.getDurability(24))));
 
     public static final DeferredItem<BlockItem> ASTRAL_OBSIDIAN = ITEMS.register("astral_obsidian",
@@ -93,49 +100,49 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> REFRACTED_GLASS = ITEMS.register("refracted_glass",
             () -> new BlockItem(ModBlocks.REFRACTED_GLASS.get(), new Item.Properties()));
 
-    public static final DeferredItem<Item> PRISMWEAVER_ACOLYTE_SPAWN_EGG = ITEMS.register("prismweaver_acolyte_spawn_egg",
+    public static final DeferredItem<Item> PRISMWEAVER_ACOLYTE_SPAWN_EGG = items(Feature.RIFT_CREATURES).register("prismweaver_acolyte_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.PRISMWEAVER_ACOLYTE, PrismaticPalette.ABYSSAL_VOID, PrismaticPalette.ASTRAL_GOLD, new Item.Properties()));
 
     public static final DeferredItem<Item> FOLDED_CORE = ITEMS.register("folded_core",
             () -> new Item(new Item.Properties().rarity(Rarity.EPIC)));
 
     /** The Hyperfold's drop; the core of the Fractured Heart. */
-    public static final DeferredItem<Item> UNFOLDED_FACET = ITEMS.register("unfolded_facet",
+    public static final DeferredItem<Item> UNFOLDED_FACET = items(Feature.BOSSES).register("unfolded_facet",
             () -> new Item(new Item.Properties().rarity(Rarity.EPIC)));
 
     /** Summons the Thousand Facets at the Rift Summoning Altar. */
-    public static final DeferredItem<Item> FRACTURED_HEART = ITEMS.register("fractured_heart",
+    public static final DeferredItem<Item> FRACTURED_HEART = items(Feature.BOSSES).register("fractured_heart",
             () -> new PrismaticTooltipItem("tooltip.prismatic_anomaly.fractured_heart", new Item.Properties().rarity(Rarity.EPIC)));
 
-    public static final DeferredItem<Item> HALO_OF_THE_CHOIR = ITEMS.register("halo_of_the_choir",
+    public static final DeferredItem<Item> HALO_OF_THE_CHOIR = items(Feature.ACCESSORIES).register("halo_of_the_choir",
             () -> new PrismaticCurioItem("head", "tooltip.prismatic_anomaly.halo_of_the_choir",
                     new AttributeContainer(ModAttributes.PRISMATIC_SPELL_POWER, 0.15, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
                     new AttributeContainer(AttributeRegistry.MANA_REGEN, 0.20, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)));
 
-    public static final DeferredItem<Item> TESSERACT_CATALYST = ITEMS.register("tesseract_catalyst",
+    public static final DeferredItem<Item> TESSERACT_CATALYST = items(Feature.ACCESSORIES).register("tesseract_catalyst",
             () -> new PrismaticCurioItem("charm", "tooltip.prismatic_anomaly.tesseract_catalyst",
                     new AttributeContainer(ModAttributes.PRISMATIC_SPELL_POWER, 0.18, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
                     new AttributeContainer(AttributeRegistry.COOLDOWN_REDUCTION, 0.12, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)));
 
     // --- The Thousand Facets drops (Fundamentum gauntlets, thrown weapons and a necklace curio) ---
     /** Fundamentum gauntlets: combo and finisher from data/prismatic_anomaly/fundamentum/gauntlets/facet_gauntlets.json, the shard fist from FacetGear. */
-    public static final DeferredItem<Item> FACET_GAUNTLETS = ITEMS.register("facet_gauntlets",
+    public static final DeferredItem<Item> FACET_GAUNTLETS = items(Feature.WEAPONS).register("facet_gauntlets",
             () -> new PrismaticTooltipItem("tooltip.prismatic_anomaly.facet_gauntlets", new Item.Properties().rarity(Rarity.EPIC).durability(1800).fireResistant().attributes(
                     ItemAttributeModifiers.builder()
                             .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 7.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                             .add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, -1.8, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                             .build())));
 
-    public static final DeferredItem<Item> FACET_SHARDS = ITEMS.register("facet_shards",
+    public static final DeferredItem<Item> FACET_SHARDS = items(Feature.WEAPONS).register("facet_shards",
             () -> new FacetShardsItem(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
 
-    public static final DeferredItem<Item> HEART_OF_A_THOUSAND_FACETS = ITEMS.register("heart_of_a_thousand_facets",
+    public static final DeferredItem<Item> HEART_OF_A_THOUSAND_FACETS = items(Feature.ACCESSORIES).register("heart_of_a_thousand_facets",
             () -> new PrismaticCurioItem("necklace", "tooltip.prismatic_anomaly.heart_of_a_thousand_facets",
                     new AttributeContainer(ModAttributes.PRISMATIC_SPELL_POWER, 0.18, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
                     new AttributeContainer(AttributeRegistry.MAX_MANA, 100.0, AttributeModifier.Operation.ADD_VALUE)));
 
     /** Fundamentum wings: flight comes from data/prismatic_anomaly/fundamentum/wings/prism_wings.json, the look from PrismWingsLayer. */
-    public static final DeferredItem<Item> PRISM_WINGS = ITEMS.register("prism_wings",
+    public static final DeferredItem<Item> PRISM_WINGS = items(Feature.ACCESSORIES).register("prism_wings",
             () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
 
     public static final DeferredItem<Item> ELIXIR_OF_REFRACTION = ITEMS.register("elixir_of_refraction",
@@ -144,14 +151,14 @@ public final class ModItems {
     public static final DeferredItem<Item> BOTTLED_STARLIGHT = ITEMS.register("bottled_starlight",
             () -> new BottledStarlightItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
 
-    public static final DeferredItem<Item> SPECTRUM_LONGBOW = ITEMS.register("spectrum_longbow",
+    public static final DeferredItem<Item> SPECTRUM_LONGBOW = items(Feature.WEAPONS).register("spectrum_longbow",
             () -> new SpectrumLongbowItem(new Item.Properties().durability(650).rarity(Rarity.EPIC)));
 
-    public static final DeferredItem<BlockItem> REFRACTION_PYLON = ITEMS.register("refraction_pylon",
+    public static final DeferredItem<BlockItem> REFRACTION_PYLON = items(Feature.MACHINES).register("refraction_pylon",
             () -> new BlockItem(ModBlocks.REFRACTION_PYLON.get(), new Item.Properties().rarity(Rarity.RARE)));
-    public static final DeferredItem<BlockItem> STARLIGHT_CONDENSER = ITEMS.register("starlight_condenser",
+    public static final DeferredItem<BlockItem> STARLIGHT_CONDENSER = items(Feature.MACHINES).register("starlight_condenser",
             () -> new BlockItem(ModBlocks.STARLIGHT_CONDENSER.get(), new Item.Properties().rarity(Rarity.RARE)));
-    public static final DeferredItem<BlockItem> AURORA_BRAZIER = ITEMS.register("aurora_brazier",
+    public static final DeferredItem<BlockItem> AURORA_BRAZIER = items(Feature.MACHINES).register("aurora_brazier",
             () -> new BlockItem(ModBlocks.AURORA_BRAZIER.get(), new Item.Properties().rarity(Rarity.UNCOMMON)));
     public static final DeferredItem<BlockItem> PRISMATIC_CLUSTER = ITEMS.register("prismatic_cluster",
             () -> new BlockItem(ModBlocks.PRISMATIC_CLUSTER.get(), new Item.Properties().rarity(Rarity.UNCOMMON)));
@@ -164,21 +171,21 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> ASTRAL_OBSIDIAN_WALL = ITEMS.register("astral_obsidian_wall",
             () -> new BlockItem(ModBlocks.ASTRAL_OBSIDIAN_WALL.get(), new Item.Properties()));
 
-    public static final DeferredItem<Item> REFRACTED_SENTINEL_SPAWN_EGG = ITEMS.register("refracted_sentinel_spawn_egg",
+    public static final DeferredItem<Item> REFRACTED_SENTINEL_SPAWN_EGG = items(Feature.RIFT_CREATURES).register("refracted_sentinel_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.REFRACTED_SENTINEL, PrismaticPalette.ABYSSAL_VOID, PrismaticPalette.NEON_VIOLET, new Item.Properties()));
-    public static final DeferredItem<Item> LUMEN_WISP_SPAWN_EGG = ITEMS.register("lumen_wisp_spawn_egg",
+    public static final DeferredItem<Item> LUMEN_WISP_SPAWN_EGG = items(Feature.RIFT_CREATURES).register("lumen_wisp_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.LUMEN_WISP, PrismaticPalette.ELECTRIC_CYAN, PrismaticPalette.ASTRAL_GOLD, new Item.Properties()));
-    public static final DeferredItem<Item> PRISM_STAG_SPAWN_EGG = ITEMS.register("prism_stag_spawn_egg",
+    public static final DeferredItem<Item> PRISM_STAG_SPAWN_EGG = items(Feature.BEASTS).register("prism_stag_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.PRISM_STAG, PrismaticPalette.ABYSSAL_VOID, PrismaticPalette.ELECTRIC_CYAN, new Item.Properties()));
-    public static final DeferredItem<Item> LANTERN_APE_SPAWN_EGG = ITEMS.register("lantern_ape_spawn_egg",
+    public static final DeferredItem<Item> LANTERN_APE_SPAWN_EGG = items(Feature.BEASTS).register("lantern_ape_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.LANTERN_APE, PrismaticPalette.ABYSSAL_VOID, PrismaticPalette.ASTRAL_GOLD, new Item.Properties()));
-    public static final DeferredItem<Item> CREST_RAPTOR_SPAWN_EGG = ITEMS.register("crest_raptor_spawn_egg",
+    public static final DeferredItem<Item> CREST_RAPTOR_SPAWN_EGG = items(Feature.BEASTS).register("crest_raptor_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.CREST_RAPTOR, PrismaticPalette.ABYSSAL_VOID, PrismaticPalette.FESTIVAL_MAGENTA, new Item.Properties()));
 
-    public static final DeferredItem<BlockItem> RIFT_SUMMONING_ALTAR = ITEMS.register("rift_summoning_altar",
+    public static final DeferredItem<BlockItem> RIFT_SUMMONING_ALTAR = items(Feature.BOSSES).register("rift_summoning_altar",
             () -> new BlockItem(ModBlocks.RIFT_SUMMONING_ALTAR.get(), new Item.Properties().rarity(Rarity.EPIC)));
 
-    public static final DeferredItem<Item> RIFT_RESONATOR = ITEMS.register("rift_resonator",
+    public static final DeferredItem<Item> RIFT_RESONATOR = items(Feature.BOSSES).register("rift_resonator",
             () -> new RiftResonatorItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
     // --- Flagship 3D Prismatic Casting Scepter ---
@@ -193,25 +200,25 @@ public final class ModItems {
                             .build())));
 
     // --- Curios Accessories (Rings & Necklace) ---
-    public static final DeferredItem<Item> RING_OF_ENDLESS_REFRACTION = ITEMS.register("ring_of_endless_refraction",
+    public static final DeferredItem<Item> RING_OF_ENDLESS_REFRACTION = items(Feature.ACCESSORIES).register("ring_of_endless_refraction",
             () -> new PrismaticCurioItem("ring", "tooltip.prismatic_anomaly.ring_of_endless_refraction",
                     new AttributeContainer(ModAttributes.PRISMATIC_SPELL_POWER, 0.12, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
                     new AttributeContainer(AttributeRegistry.COOLDOWN_REDUCTION, 0.08, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)));
 
-    public static final DeferredItem<Item> OCULAR_PENDANT = ITEMS.register("ocular_pendant",
+    public static final DeferredItem<Item> OCULAR_PENDANT = items(Feature.ACCESSORIES).register("ocular_pendant",
             () -> new PrismaticCurioItem("necklace", "tooltip.prismatic_anomaly.ocular_pendant",
                     new AttributeContainer(AttributeRegistry.MAX_MANA, 150.0, AttributeModifier.Operation.ADD_VALUE),
                     new AttributeContainer(ModAttributes.PRISMATIC_MAGIC_RESISTANCE, 0.15, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)));
 
-    public static final DeferredItem<Item> LOCKET_OF_ECHOES = ITEMS.register("locket_of_echoes",
+    public static final DeferredItem<Item> LOCKET_OF_ECHOES = items(Feature.ACCESSORIES).register("locket_of_echoes",
             () -> new PrismaticCurioItem("necklace", "tooltip.prismatic_anomaly.locket_of_echoes"));
 
-    public static final DeferredItem<Item> HYPERFOLD_BAND = ITEMS.register("hyperfold_band",
+    public static final DeferredItem<Item> HYPERFOLD_BAND = items(Feature.ACCESSORIES).register("hyperfold_band",
             () -> new PrismaticCurioItem("ring", "tooltip.prismatic_anomaly.hyperfold_band",
                     new AttributeContainer(ModAttributes.PRISMATIC_SPELL_POWER, 0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
                     new AttributeContainer(AttributeRegistry.CAST_TIME_REDUCTION, 0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)));
 
-    public static final DeferredItem<Item> HARDLIGHT_BAND = ITEMS.register("hardlight_band",
+    public static final DeferredItem<Item> HARDLIGHT_BAND = items(Feature.ACCESSORIES).register("hardlight_band",
             () -> new PrismaticCurioItem("ring", "tooltip.prismatic_anomaly.hardlight_band"));
 
     // --- 3 Prismatic Spellbook Tiers ---
@@ -238,40 +245,40 @@ public final class ModItems {
             ));
 
     // --- Astral Celebrant Regalia ---
-    public static final DeferredItem<Item> PRISM_CHAIN_WHIP = ITEMS.register("prism_chain_whip",
+    public static final DeferredItem<Item> PRISM_CHAIN_WHIP = items(Feature.WEAPONS).register("prism_chain_whip",
             () -> new PrismaticWhipItem(PrismaticWhipItem.Whip.PRISM_CHAIN, new Item.Properties().rarity(Rarity.EPIC).durability(850)));
-    public static final DeferredItem<Item> REFRACTED_SPEAR = ITEMS.register("refracted_spear",
+    public static final DeferredItem<Item> REFRACTED_SPEAR = items(Feature.WEAPONS).register("refracted_spear",
             () -> new RefractedSpearItem(new Item.Properties().rarity(Rarity.EPIC)));
-    public static final DeferredItem<ArmorItem> ASTRAL_CELEBRANT_COWL = ITEMS.register("astral_celebrant_cowl",
+    public static final DeferredItem<ArmorItem> ASTRAL_CELEBRANT_COWL = items(Feature.ARMOR).register("astral_celebrant_cowl",
             () -> new AstralCelebrantArmorItem(ArmorItem.Type.HELMET, new Item.Properties().rarity(Rarity.EPIC).durability(ArmorItem.Type.HELMET.getDurability(35))));
-    public static final DeferredItem<ArmorItem> ASTRAL_CELEBRANT_ROBES = ITEMS.register("astral_celebrant_robes",
+    public static final DeferredItem<ArmorItem> ASTRAL_CELEBRANT_ROBES = items(Feature.ARMOR).register("astral_celebrant_robes",
             () -> new AstralCelebrantArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties().rarity(Rarity.EPIC).durability(ArmorItem.Type.CHESTPLATE.getDurability(35))));
-    public static final DeferredItem<ArmorItem> ASTRAL_CELEBRANT_LEGGINGS = ITEMS.register("astral_celebrant_leggings",
+    public static final DeferredItem<ArmorItem> ASTRAL_CELEBRANT_LEGGINGS = items(Feature.ARMOR).register("astral_celebrant_leggings",
             () -> new AstralCelebrantArmorItem(ArmorItem.Type.LEGGINGS, new Item.Properties().rarity(Rarity.EPIC).durability(ArmorItem.Type.LEGGINGS.getDurability(35))));
-    public static final DeferredItem<ArmorItem> ASTRAL_CELEBRANT_SLIPPERS = ITEMS.register("astral_celebrant_slippers",
+    public static final DeferredItem<ArmorItem> ASTRAL_CELEBRANT_SLIPPERS = items(Feature.ARMOR).register("astral_celebrant_slippers",
             () -> new AstralCelebrantArmorItem(ArmorItem.Type.BOOTS, new Item.Properties().rarity(Rarity.EPIC).durability(ArmorItem.Type.BOOTS.getDurability(35))));
 
     // --- Boss Spawn Eggs ---
-    public static final DeferredItem<Item> THE_HYPERFOLD_SPAWN_EGG = ITEMS.register("the_hyperfold_spawn_egg",
+    public static final DeferredItem<Item> THE_HYPERFOLD_SPAWN_EGG = items(Feature.BOSSES).register("the_hyperfold_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.THE_HYPERFOLD, PrismaticPalette.ABYSSAL_VOID, PrismaticPalette.ELECTRIC_CYAN, new Item.Properties()));
 
-    public static final DeferredItem<Item> CHOIR_LASH_WHIP = ITEMS.register("choir_lash_whip",
+    public static final DeferredItem<Item> CHOIR_LASH_WHIP = items(Feature.WEAPONS).register("choir_lash_whip",
             () -> new PrismaticWhipItem(PrismaticWhipItem.Whip.CHOIR_LASH, new Item.Properties().rarity(Rarity.EPIC).durability(1700).fireResistant()));
-    public static final DeferredItem<ArmorItem> CHOIR_REGALIA_CROWN = ITEMS.register("choir_regalia_crown",
+    public static final DeferredItem<ArmorItem> CHOIR_REGALIA_CROWN = items(Feature.ARMOR).register("choir_regalia_crown",
             () -> new ChoirRegaliaArmorItem(ArmorItem.Type.HELMET, new Item.Properties().rarity(Rarity.EPIC)
                     .durability(ArmorItem.Type.HELMET.getDurability(42)).fireResistant()));
-    public static final DeferredItem<ArmorItem> CHOIR_REGALIA_VESTMENTS = ITEMS.register("choir_regalia_vestments",
+    public static final DeferredItem<ArmorItem> CHOIR_REGALIA_VESTMENTS = items(Feature.ARMOR).register("choir_regalia_vestments",
             () -> new ChoirRegaliaArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties().rarity(Rarity.EPIC)
                     .durability(ArmorItem.Type.CHESTPLATE.getDurability(42)).fireResistant()));
-    public static final DeferredItem<ArmorItem> CHOIR_REGALIA_LEGGINGS = ITEMS.register("choir_regalia_leggings",
+    public static final DeferredItem<ArmorItem> CHOIR_REGALIA_LEGGINGS = items(Feature.ARMOR).register("choir_regalia_leggings",
             () -> new ChoirRegaliaArmorItem(ArmorItem.Type.LEGGINGS, new Item.Properties().rarity(Rarity.EPIC)
                     .durability(ArmorItem.Type.LEGGINGS.getDurability(42)).fireResistant()));
-    public static final DeferredItem<ArmorItem> CHOIR_REGALIA_BOOTS = ITEMS.register("choir_regalia_boots",
+    public static final DeferredItem<ArmorItem> CHOIR_REGALIA_BOOTS = items(Feature.ARMOR).register("choir_regalia_boots",
             () -> new ChoirRegaliaArmorItem(ArmorItem.Type.BOOTS, new Item.Properties().rarity(Rarity.EPIC)
                     .durability(ArmorItem.Type.BOOTS.getDurability(42)).fireResistant()));
-    public static final DeferredItem<Item> CHOIR_OF_THE_RIFT_SPAWN_EGG = ITEMS.register("choir_of_the_rift_spawn_egg",
+    public static final DeferredItem<Item> CHOIR_OF_THE_RIFT_SPAWN_EGG = items(Feature.BOSSES).register("choir_of_the_rift_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.THE_CHOIR_OF_THE_RIFT, PrismaticPalette.ABYSSAL_VOID, PrismaticPalette.FESTIVAL_MAGENTA, new Item.Properties()));
-    public static final DeferredItem<Item> THE_THOUSAND_FACETS_SPAWN_EGG = ITEMS.register("the_thousand_facets_spawn_egg",
+    public static final DeferredItem<Item> THE_THOUSAND_FACETS_SPAWN_EGG = items(Feature.BOSSES).register("the_thousand_facets_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.THE_THOUSAND_FACETS, PrismaticPalette.ABYSSAL_VOID, PrismaticPalette.NEON_VIOLET, new Item.Properties()));
 
     public static void register(IEventBus bus) {

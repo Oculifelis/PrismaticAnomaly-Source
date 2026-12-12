@@ -1,5 +1,6 @@
 package com.oculifelis.prismaticanomaly.item;
 
+import com.oculifelis.prismaticanomaly.config.Feature;
 import com.oculifelis.prismaticanomaly.PrismaticAnomalyMod;
 import com.oculifelis.prismaticanomaly.datamap.PrismaticGearData;
 import com.oculifelis.prismaticanomaly.registry.ModItems;
@@ -19,7 +20,7 @@ public final class ChoirRegaliaSetBonus {
     private ChoirRegaliaSetBonus() {}
 
     public static boolean isWearingFullSet(LivingEntity wearer) {
-        return wearer.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.CHOIR_REGALIA_CROWN.get())
+        return Feature.ARMOR.on() && wearer.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.CHOIR_REGALIA_CROWN.get())
                 && wearer.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.CHOIR_REGALIA_VESTMENTS.get())
                 && wearer.getItemBySlot(EquipmentSlot.LEGS).is(ModItems.CHOIR_REGALIA_LEGGINGS.get())
                 && wearer.getItemBySlot(EquipmentSlot.FEET).is(ModItems.CHOIR_REGALIA_BOOTS.get());

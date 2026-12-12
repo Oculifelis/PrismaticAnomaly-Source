@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "prismatic_anomaly:feature",
+      "feature": "beasts"
+    }
+  ],
   "type": "minecraft:entity",
   "pools": [
     {

@@ -18,7 +18,7 @@ public final class RefractedSpearTrail {
     @SubscribeEvent
     public static void clientTick(ClientTickEvent.Post event) {
         var client = Minecraft.getInstance();
-        if (client.level == null || client.isPaused()) return;
+        if (client.level == null || client.isPaused() || !ModItems.REFRACTED_SPEAR.isBound()) return;
         for (var entity : client.level.entitiesForRendering()) {
             if (entity instanceof ThrownSpear spear && spear.getItem().is(ModItems.REFRACTED_SPEAR.get())
                     && spear.getDeltaMovement().lengthSqr() > 0.045) {

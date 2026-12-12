@@ -51,14 +51,50 @@
           "weight": 4
         },
         {
-          "type": "minecraft:item",
-          "name": "prismatic_anomaly:spectrum_longbow",
-          "weight": 4
+          "type": "minecraft:loot_table",
+          "weight": 4,
+          "value": {
+            "pools": [
+              {
+                "neoforge:conditions": [
+                  {
+                    "type": "prismatic_anomaly:feature",
+                    "feature": "weapons"
+                  }
+                ],
+                "rolls": 1,
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "name": "prismatic_anomaly:spectrum_longbow"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
-          "type": "minecraft:item",
-          "name": "prismatic_anomaly:refracted_greatsword",
-          "weight": 4
+          "type": "minecraft:loot_table",
+          "weight": 4,
+          "value": {
+            "pools": [
+              {
+                "neoforge:conditions": [
+                  {
+                    "type": "prismatic_anomaly:feature",
+                    "feature": "weapons"
+                  }
+                ],
+                "rolls": 1,
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "name": "prismatic_anomaly:refracted_greatsword"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "type": "minecraft:item",

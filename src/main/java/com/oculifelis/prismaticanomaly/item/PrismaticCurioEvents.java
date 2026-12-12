@@ -1,5 +1,6 @@
 package com.oculifelis.prismaticanomaly.item;
 
+import com.oculifelis.prismaticanomaly.config.Feature;
 import com.oculifelis.prismaticanomaly.datamap.EchoLocketData;
 import com.oculifelis.prismaticanomaly.datamap.HardlightBandData;
 import com.oculifelis.prismaticanomaly.registry.ModEffects;
@@ -76,6 +77,7 @@ public final class PrismaticCurioEvents {
     }
 
     private static void onLivingHurt(LivingEntity victim, DamageSource source) {
+        if (!Feature.ACCESSORIES.on()) return;
         if (!(victim.level() instanceof ServerLevel sl)) return;
         if (!(source.getEntity() instanceof LivingEntity attacker) || attacker == victim) return;
 
@@ -118,6 +120,7 @@ public final class PrismaticCurioEvents {
 
     @SubscribeEvent
     public static void onLocketHit(LivingDamageEvent.Post event) {
+        if (!Feature.ACCESSORIES.on()) return;
         if (!(event.getEntity() instanceof ServerPlayer wearer) || wearer instanceof FakePlayer
                 || event.getNewDamage() <= 0 || !wearer.isAlive()) return;
         var source = event.getSource();
@@ -139,6 +142,7 @@ public final class PrismaticCurioEvents {
 
     /** Hardlight Band: a hit taken while the ring is ready and no skin is up raises a short Hardlight Skin that soaks it. */
     private static void onBandHit(LivingEntity victim, DamageSource source, float amount) {
+        if (!Feature.ACCESSORIES.on()) return;
         if (!(victim instanceof ServerPlayer wearer) || wearer instanceof FakePlayer || !wearer.isAlive()
                 || amount <= 0 || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)
                 || wearer.hasEffect(ModEffects.HARDLIGHT_SKIN)) return;

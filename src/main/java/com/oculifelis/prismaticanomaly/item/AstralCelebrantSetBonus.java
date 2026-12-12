@@ -1,5 +1,6 @@
 package com.oculifelis.prismaticanomaly.item;
 
+import com.oculifelis.prismaticanomaly.config.Feature;
 import com.oculifelis.prismaticanomaly.PrismaticAnomalyMod;
 import com.oculifelis.prismaticanomaly.entity.spell.StarshardProjectile;
 import com.oculifelis.prismaticanomaly.registry.ModItems;
@@ -16,7 +17,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 @EventBusSubscriber(modid = PrismaticAnomalyMod.MOD_ID)
 public final class AstralCelebrantSetBonus {
     public static boolean isWearingFullSet(LivingEntity entity) {
-        return entity.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.ASTRAL_CELEBRANT_COWL.get())
+        return Feature.ARMOR.on() && entity.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.ASTRAL_CELEBRANT_COWL.get())
                 && entity.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.ASTRAL_CELEBRANT_ROBES.get())
                 && entity.getItemBySlot(EquipmentSlot.LEGS).is(ModItems.ASTRAL_CELEBRANT_LEGGINGS.get())
                 && entity.getItemBySlot(EquipmentSlot.FEET).is(ModItems.ASTRAL_CELEBRANT_SLIPPERS.get());

@@ -2,6 +2,7 @@ package com.oculifelis.prismaticanomaly.registry;
 
 import com.oculifelis.prismaticanomaly.entity.spell.tertiary.*;
 import com.oculifelis.prismaticanomaly.PrismaticAnomalyMod;
+import com.oculifelis.prismaticanomaly.config.Feature;
 import com.oculifelis.prismaticanomaly.entity.HyperfoldGeometry;
 import com.oculifelis.prismaticanomaly.entity.boss.PrismaticBossDeathBurstEntity;
 import com.oculifelis.prismaticanomaly.entity.boss.TheChoirOfTheRiftEntity;
@@ -54,6 +55,13 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class ModEntities {
     public static final DeferredRegister<EntityType<?>> ENTITIES =
             DeferredRegister.create(Registries.ENTITY_TYPE, PrismaticAnomalyMod.MOD_ID);
+    /** Entries of feature groups that are off land here. This register is never attached, so they never exist. */
+    private static final DeferredRegister<EntityType<?>> OFF = DeferredRegister.create(Registries.ENTITY_TYPE, PrismaticAnomalyMod.MOD_ID);
+
+    private static DeferredRegister<EntityType<?>> reg(Feature feature) {
+        return feature.on() ? ENTITIES : OFF;
+    }
+
 
     public static final DeferredHolder<EntityType<?>, EntityType<PrismaticBossDeathBurstEntity>> PRISMATIC_BOSS_DEATH_BURST =
             ENTITIES.register("prismatic_boss_death_burst", () -> EntityType.Builder.<PrismaticBossDeathBurstEntity>of(PrismaticBossDeathBurstEntity::new, MobCategory.MISC)
@@ -161,39 +169,39 @@ public final class ModEntities {
                     .build("prismatic_rift"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<RefractedSentinelEntity>> REFRACTED_SENTINEL =
-            ENTITIES.register("refracted_sentinel", () -> EntityType.Builder.<RefractedSentinelEntity>of(RefractedSentinelEntity::new, MobCategory.MONSTER)
+            reg(Feature.RIFT_CREATURES).register("refracted_sentinel", () -> EntityType.Builder.<RefractedSentinelEntity>of(RefractedSentinelEntity::new, MobCategory.MONSTER)
                     .sized(0.85F, 2.3F).clientTrackingRange(64).build("refracted_sentinel"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<LumenWispEntity>> LUMEN_WISP =
-            ENTITIES.register("lumen_wisp", () -> EntityType.Builder.<LumenWispEntity>of(LumenWispEntity::new, MobCategory.MONSTER)
+            reg(Feature.RIFT_CREATURES).register("lumen_wisp", () -> EntityType.Builder.<LumenWispEntity>of(LumenWispEntity::new, MobCategory.MONSTER)
                     .sized(0.55F, 0.75F).clientTrackingRange(64).build("lumen_wisp"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<PrismStagEntity>> PRISM_STAG =
-            ENTITIES.register("prism_stag", () -> EntityType.Builder.<PrismStagEntity>of(PrismStagEntity::new, MobCategory.MONSTER)
+            reg(Feature.BEASTS).register("prism_stag", () -> EntityType.Builder.<PrismStagEntity>of(PrismStagEntity::new, MobCategory.MONSTER)
                     .sized(1.0F, 1.9F).clientTrackingRange(64).build("prism_stag"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<LanternApeEntity>> LANTERN_APE =
-            ENTITIES.register("lantern_ape", () -> EntityType.Builder.<LanternApeEntity>of(LanternApeEntity::new, MobCategory.MONSTER)
+            reg(Feature.BEASTS).register("lantern_ape", () -> EntityType.Builder.<LanternApeEntity>of(LanternApeEntity::new, MobCategory.MONSTER)
                     .sized(1.1F, 1.75F).clientTrackingRange(64).build("lantern_ape"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<CrestRaptorEntity>> CREST_RAPTOR =
-            ENTITIES.register("crest_raptor", () -> EntityType.Builder.<CrestRaptorEntity>of(CrestRaptorEntity::new, MobCategory.MONSTER)
+            reg(Feature.BEASTS).register("crest_raptor", () -> EntityType.Builder.<CrestRaptorEntity>of(CrestRaptorEntity::new, MobCategory.MONSTER)
                     .sized(0.8F, 1.5F).clientTrackingRange(64).build("crest_raptor"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<PrismweaverAcolyteEntity>> PRISMWEAVER_ACOLYTE =
-            ENTITIES.register("prismweaver_acolyte", () -> EntityType.Builder.<PrismweaverAcolyteEntity>of(PrismweaverAcolyteEntity::new, MobCategory.MONSTER)
+            reg(Feature.RIFT_CREATURES).register("prismweaver_acolyte", () -> EntityType.Builder.<PrismweaverAcolyteEntity>of(PrismweaverAcolyteEntity::new, MobCategory.MONSTER)
                     .sized(0.6F, 1.95F).clientTrackingRange(64).build("prismweaver_acolyte"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<ChromaticMendingEntity>> CHROMATIC_MENDING =
-            ENTITIES.register("chromatic_mending", () -> EntityType.Builder.<ChromaticMendingEntity>of(ChromaticMendingEntity::new, MobCategory.MISC)
+            reg(Feature.DEFENSE_SPELLS).register("chromatic_mending", () -> EntityType.Builder.<ChromaticMendingEntity>of(ChromaticMendingEntity::new, MobCategory.MISC)
                     .sized(1.0F, 1.0F).clientTrackingRange(96).build("chromatic_mending"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<RefractionAegisEntity>> REFRACTION_AEGIS =
-            ENTITIES.register("refraction_aegis", () -> EntityType.Builder.<RefractionAegisEntity>of(RefractionAegisEntity::new, MobCategory.MISC)
+            reg(Feature.DEFENSE_SPELLS).register("refraction_aegis", () -> EntityType.Builder.<RefractionAegisEntity>of(RefractionAegisEntity::new, MobCategory.MISC)
                     .sized(2.5F, 3.0F).clientTrackingRange(96).build("refraction_aegis"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<HyperfoldBossEntity>> THE_HYPERFOLD =
-            ENTITIES.register("the_hyperfold", () -> EntityType.Builder.<HyperfoldBossEntity>of(HyperfoldBossEntity::new, MobCategory.MONSTER)
+            reg(Feature.BOSSES).register("the_hyperfold", () -> EntityType.Builder.<HyperfoldBossEntity>of(HyperfoldBossEntity::new, MobCategory.MONSTER)
                     .sized(HyperfoldGeometry.diameter(HyperfoldGeometry.BOSS_SCALE), HyperfoldGeometry.height(HyperfoldGeometry.BOSS_SCALE))
                     .clientTrackingRange(128).build("the_hyperfold"));
 
@@ -211,7 +219,7 @@ public final class ModEntities {
                     .sized(0.6F, 1.8F).clientTrackingRange(64).updateInterval(1).build("chromatic_echo"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<TheChoirOfTheRiftEntity>> THE_CHOIR_OF_THE_RIFT =
-            ENTITIES.register("the_choir_of_the_rift", () -> EntityType.Builder.<TheChoirOfTheRiftEntity>of(TheChoirOfTheRiftEntity::new, MobCategory.MONSTER)
+            reg(Feature.BOSSES).register("the_choir_of_the_rift", () -> EntityType.Builder.<TheChoirOfTheRiftEntity>of(TheChoirOfTheRiftEntity::new, MobCategory.MONSTER)
                     .sized(1.8F, 3.2F)
                     .fireImmune()
                     .clientTrackingRange(96)
@@ -219,7 +227,7 @@ public final class ModEntities {
 
     /** The third rift boss: a storm of glass shards around one heart gem, a giant in phase 3. The hitbox grows per phase. */
     public static final DeferredHolder<EntityType<?>, EntityType<TheThousandFacetsEntity>> THE_THOUSAND_FACETS =
-            ENTITIES.register("the_thousand_facets", () -> EntityType.Builder.<TheThousandFacetsEntity>of(TheThousandFacetsEntity::new, MobCategory.MONSTER)
+            reg(Feature.BOSSES).register("the_thousand_facets", () -> EntityType.Builder.<TheThousandFacetsEntity>of(TheThousandFacetsEntity::new, MobCategory.MONSTER)
                     .sized(3.0F, 3.0F)
                     .fireImmune()
                     .clientTrackingRange(128)
@@ -227,19 +235,19 @@ public final class ModEntities {
 
     // The Thousand Facets' attacks and drops.
     public static final DeferredHolder<EntityType<?>, EntityType<FacetShardProjectile>> FACET_SHARD =
-            ENTITIES.register("facet_shard", () -> EntityType.Builder.<FacetShardProjectile>of(FacetShardProjectile::new, MobCategory.MISC)
+            reg(Feature.BOSSES).register("facet_shard", () -> EntityType.Builder.<FacetShardProjectile>of(FacetShardProjectile::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F).clientTrackingRange(96).updateInterval(1).noSave().noSummon().build("facet_shard"));
     public static final DeferredHolder<EntityType<?>, EntityType<FacetGlassWallEntity>> FACET_GLASS_WALL =
-            ENTITIES.register("facet_glass_wall", () -> EntityType.Builder.<FacetGlassWallEntity>of(FacetGlassWallEntity::new, MobCategory.MISC)
+            reg(Feature.BOSSES).register("facet_glass_wall", () -> EntityType.Builder.<FacetGlassWallEntity>of(FacetGlassWallEntity::new, MobCategory.MISC)
                     .sized(1.0F, 3.0F).clientTrackingRange(96).updateInterval(20).noSave().noSummon().build("facet_glass_wall"));
     public static final DeferredHolder<EntityType<?>, EntityType<FacetShardWaveEntity>> FACET_SHARD_WAVE =
-            ENTITIES.register("facet_shard_wave", () -> EntityType.Builder.<FacetShardWaveEntity>of(FacetShardWaveEntity::new, MobCategory.MISC)
+            reg(Feature.BOSSES).register("facet_shard_wave", () -> EntityType.Builder.<FacetShardWaveEntity>of(FacetShardWaveEntity::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F).clientTrackingRange(96).updateInterval(1).noSave().noSummon().build("facet_shard_wave"));
     public static final DeferredHolder<EntityType<?>, EntityType<FacetShockwaveEntity>> FACET_SHOCKWAVE =
-            ENTITIES.register("facet_shockwave", () -> EntityType.Builder.<FacetShockwaveEntity>of(FacetShockwaveEntity::new, MobCategory.MISC)
+            reg(Feature.BOSSES).register("facet_shockwave", () -> EntityType.Builder.<FacetShockwaveEntity>of(FacetShockwaveEntity::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F).clientTrackingRange(96).updateInterval(1).noSave().noSummon().build("facet_shockwave"));
     public static final DeferredHolder<EntityType<?>, EntityType<FacetShardsThrownEntity>> FACET_SHARDS_THROWN =
-            ENTITIES.register("facet_shards", () -> EntityType.Builder.<FacetShardsThrownEntity>of(FacetShardsThrownEntity::new, MobCategory.MISC)
+            reg(Feature.WEAPONS).register("facet_shards", () -> EntityType.Builder.<FacetShardsThrownEntity>of(FacetShardsThrownEntity::new, MobCategory.MISC)
                     .sized(0.4F, 0.4F).clientTrackingRange(64).updateInterval(1).build("facet_shards"));
 
     /** Enemy-only shots (energy ball and burst bolts). */
@@ -250,34 +258,34 @@ public final class ModEntities {
 
     // Tertiary ring spell effects: client-tracked, never saved or summoned.
     public static final DeferredHolder<EntityType<?>, EntityType<SwordMeridianEntity>> SWORD_MERIDIAN =
-            ENTITIES.register("sword_meridian", () -> EntityType.Builder.<SwordMeridianEntity>of(SwordMeridianEntity::new, MobCategory.MISC)
+            reg(Feature.TERTIARY_SPELLS).register("sword_meridian", () -> EntityType.Builder.<SwordMeridianEntity>of(SwordMeridianEntity::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F).clientTrackingRange(128).updateInterval(1).noSave().noSummon().build("sword_meridian"));
     public static final DeferredHolder<EntityType<?>, EntityType<BlackSunApertureEntity>> BLACK_SUN_APERTURE =
-            ENTITIES.register("black_sun_aperture", () -> EntityType.Builder.<BlackSunApertureEntity>of(BlackSunApertureEntity::new, MobCategory.MISC)
+            reg(Feature.TERTIARY_SPELLS).register("black_sun_aperture", () -> EntityType.Builder.<BlackSunApertureEntity>of(BlackSunApertureEntity::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F).clientTrackingRange(128).updateInterval(1).noSave().noSummon().build("black_sun_aperture"));
     public static final DeferredHolder<EntityType<?>, EntityType<SpectralGyreEntity>> SPECTRAL_GYRE =
-            ENTITIES.register("spectral_gyre", () -> EntityType.Builder.<SpectralGyreEntity>of(SpectralGyreEntity::new, MobCategory.MISC)
+            reg(Feature.TERTIARY_SPELLS).register("spectral_gyre", () -> EntityType.Builder.<SpectralGyreEntity>of(SpectralGyreEntity::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F).clientTrackingRange(128).updateInterval(1).noSave().noSummon().build("spectral_gyre"));
     public static final DeferredHolder<EntityType<?>, EntityType<HardlightColossusEntity>> HARDLIGHT_COLOSSUS =
-            ENTITIES.register("hardlight_colossus", () -> EntityType.Builder.<HardlightColossusEntity>of(HardlightColossusEntity::new, MobCategory.MISC)
+            reg(Feature.TERTIARY_SPELLS).register("hardlight_colossus", () -> EntityType.Builder.<HardlightColossusEntity>of(HardlightColossusEntity::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F).clientTrackingRange(128).updateInterval(1).noSave().noSummon().build("hardlight_colossus"));
     public static final DeferredHolder<EntityType<?>, EntityType<GalleryMirrorEntity>> GALLERY_MIRROR =
-            ENTITIES.register("gallery_mirror", () -> EntityType.Builder.<GalleryMirrorEntity>of(GalleryMirrorEntity::new, MobCategory.MISC)
+            reg(Feature.TERTIARY_SPELLS).register("gallery_mirror", () -> EntityType.Builder.<GalleryMirrorEntity>of(GalleryMirrorEntity::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F).clientTrackingRange(128).updateInterval(1).noSave().noSummon().build("gallery_mirror"));
     public static final DeferredHolder<EntityType<?>, EntityType<RefractionLoomEntity>> REFRACTION_LOOM =
-            ENTITIES.register("refraction_loom", () -> EntityType.Builder.<RefractionLoomEntity>of(RefractionLoomEntity::new, MobCategory.MISC)
+            reg(Feature.TERTIARY_SPELLS).register("refraction_loom", () -> EntityType.Builder.<RefractionLoomEntity>of(RefractionLoomEntity::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F).clientTrackingRange(128).updateInterval(1).noSave().noSummon().build("refraction_loom"));
     public static final DeferredHolder<EntityType<?>, EntityType<SpireBloomEntity>> SPIRE_BLOOM =
-            ENTITIES.register("spire_bloom", () -> EntityType.Builder.<SpireBloomEntity>of(SpireBloomEntity::new, MobCategory.MISC)
+            reg(Feature.TERTIARY_SPELLS).register("spire_bloom", () -> EntityType.Builder.<SpireBloomEntity>of(SpireBloomEntity::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F).clientTrackingRange(128).updateInterval(1).noSave().noSummon().build("spire_bloom"));
     public static final DeferredHolder<EntityType<?>, EntityType<CometDiveEntity>> COMET_DIVE =
-            ENTITIES.register("comet_dive", () -> EntityType.Builder.<CometDiveEntity>of(CometDiveEntity::new, MobCategory.MISC)
+            reg(Feature.TERTIARY_SPELLS).register("comet_dive", () -> EntityType.Builder.<CometDiveEntity>of(CometDiveEntity::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F).clientTrackingRange(128).updateInterval(1).noSave().noSummon().build("comet_dive"));
     public static final DeferredHolder<EntityType<?>, EntityType<FieldOfEyesEntity>> FIELD_OF_EYES =
-            ENTITIES.register("field_of_eyes", () -> EntityType.Builder.<FieldOfEyesEntity>of(FieldOfEyesEntity::new, MobCategory.MISC)
+            reg(Feature.TERTIARY_SPELLS).register("field_of_eyes", () -> EntityType.Builder.<FieldOfEyesEntity>of(FieldOfEyesEntity::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F).clientTrackingRange(128).updateInterval(1).noSave().noSummon().build("field_of_eyes"));
     public static final DeferredHolder<EntityType<?>, EntityType<SanctumSigilEntity>> SANCTUM_SIGIL =
-            ENTITIES.register("sanctum_sigil", () -> EntityType.Builder.<SanctumSigilEntity>of(SanctumSigilEntity::new, MobCategory.MISC)
+            reg(Feature.DEFENSE_SPELLS).register("sanctum_sigil", () -> EntityType.Builder.<SanctumSigilEntity>of(SanctumSigilEntity::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F).clientTrackingRange(128).updateInterval(1).noSave().noSummon().build("sanctum_sigil"));
 
     public static void register(IEventBus bus) {

@@ -76,12 +76,12 @@ public final class FirstPersonArms {
     private static Map<Item, float[]> grips() {
         if (grips == null) {
             Map<Item, float[]> m = new IdentityHashMap<>();
-            m.put(ModItems.REFRACTED_GREATSWORD.get(), new float[]{8.0F, -7.5F, 8.0F});
+            if (ModItems.REFRACTED_GREATSWORD.isBound()) m.put(ModItems.REFRACTED_GREATSWORD.get(), new float[]{8.0F, -7.5F, 8.0F});
             m.put(ModItems.PRISM_ROD.get(), new float[]{8.0F, -3.0F, 8.0F});
             m.put(ModItems.SCEPTER_OF_THE_REFRACTED_SKY.get(), new float[]{8.0F, -5.0F, 8.0F});
-            m.put(ModItems.SPECTRUM_LONGBOW.get(), new float[]{4.13F, 8.76F, 8.0F}); // below the arrow rest
+            if (ModItems.SPECTRUM_LONGBOW.isBound()) m.put(ModItems.SPECTRUM_LONGBOW.get(), new float[]{4.13F, 8.76F, 8.0F}); // below the arrow rest
             m.put(ModItems.FOLDED_CORE.get(), new float[]{8.0F, 0.5F, 8.0F});
-            m.put(ModItems.TESSERACT_CATALYST.get(), new float[]{8.0F, 0.5F, 8.0F});
+            if (ModItems.TESSERACT_CATALYST.isBound()) m.put(ModItems.TESSERACT_CATALYST.get(), new float[]{8.0F, 0.5F, 8.0F});
             grips = m;
         }
         return grips;
@@ -121,7 +121,7 @@ public final class FirstPersonArms {
 
         PoseStack pose = event.getPoseStack();
         PlayerRenderer renderer = (PlayerRenderer) mc.getEntityRenderDispatcher().getRenderer(player);
-        if (stack.is(ModItems.SPECTRUM_LONGBOW.get())) {
+        if (ModItems.SPECTRUM_LONGBOW.isBound() && stack.is(ModItems.SPECTRUM_LONGBOW.get())) {
             renderBothArms(event, renderer, player, stack, grip, right, i, equip, using);
             return;
         }

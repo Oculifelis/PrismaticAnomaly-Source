@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "prismatic_anomaly:feature",
+      "feature": "bosses"
+    }
+  ],
   "type": "neoforge:add_spawns",
   "biomes": [],
   "spawners": {

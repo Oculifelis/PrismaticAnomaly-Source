@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "prismatic_anomaly:facet_gauntlets"
+    {
+      "id": "prismatic_anomaly:facet_gauntlets",
+      "required": false
+    }
   ]
 }

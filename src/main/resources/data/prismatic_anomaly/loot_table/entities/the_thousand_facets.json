@@ -1,29 +1,89 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "prismatic_anomaly:feature",
+      "feature": "bosses"
+    }
+  ],
   "type": "minecraft:entity",
   "pools": [
     {
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "prismatic_anomaly:facet_gauntlets"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "prismatic_anomaly:facet_shards",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 12,
-                "max": 16
+          "type": "minecraft:loot_table",
+          "value": {
+            "pools": [
+              {
+                "neoforge:conditions": [
+                  {
+                    "type": "prismatic_anomaly:feature",
+                    "feature": "weapons"
+                  }
+                ],
+                "rolls": 1,
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "name": "prismatic_anomaly:facet_gauntlets"
+                  }
+                ]
               }
-            }
-          ]
+            ]
+          }
         },
         {
-          "type": "minecraft:item",
-          "name": "prismatic_anomaly:heart_of_a_thousand_facets"
+          "type": "minecraft:loot_table",
+          "value": {
+            "pools": [
+              {
+                "neoforge:conditions": [
+                  {
+                    "type": "prismatic_anomaly:feature",
+                    "feature": "weapons"
+                  }
+                ],
+                "rolls": 1,
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "name": "prismatic_anomaly:facet_shards",
+                    "functions": [
+                      {
+                        "function": "minecraft:set_count",
+                        "count": {
+                          "min": 12,
+                          "max": 16
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": {
+            "pools": [
+              {
+                "neoforge:conditions": [
+                  {
+                    "type": "prismatic_anomaly:feature",
+                    "feature": "accessories"
+                  }
+                ],
+                "rolls": 1,
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "name": "prismatic_anomaly:heart_of_a_thousand_facets"
+                  }
+                ]
+              }
+            ]
+          }
         }
       ]
     },

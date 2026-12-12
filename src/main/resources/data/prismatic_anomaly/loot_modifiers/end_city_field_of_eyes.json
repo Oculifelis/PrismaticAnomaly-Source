@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "prismatic_anomaly:feature",
+      "feature": "tertiarySpells"
+    }
+  ],
   "type": "prismatic_anomaly:add_table",
   "conditions": [
     {

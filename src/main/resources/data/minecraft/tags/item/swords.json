@@ -1,6 +1,12 @@
 {
   "values": [
-    "prismatic_anomaly:refracted_greatsword",
-    "prismatic_anomaly:refracted_spear"
+    {
+      "id": "prismatic_anomaly:refracted_greatsword",
+      "required": false
+    },
+    {
+      "id": "prismatic_anomaly:refracted_spear",
+      "required": false
+    }
   ]
 }

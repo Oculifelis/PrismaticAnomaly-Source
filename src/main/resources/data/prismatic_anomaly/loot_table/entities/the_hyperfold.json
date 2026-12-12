@@ -1,7 +1,19 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "prismatic_anomaly:feature",
+      "feature": "bosses"
+    }
+  ],
   "type": "minecraft:entity",
   "pools": [
     {
+      "neoforge:conditions": [
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "accessories"
+        }
+      ],
       "rolls": 1,
       "entries": [
         {

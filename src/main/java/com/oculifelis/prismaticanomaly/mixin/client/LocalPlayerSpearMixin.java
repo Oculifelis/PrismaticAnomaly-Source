@@ -12,6 +12,7 @@ abstract class LocalPlayerSpearMixin {
     @WrapOperation(method = {"aiStep", "canStartSprinting"}, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/player/LocalPlayer;isUsingItem()Z"), require = 3)
     private boolean prismaticAnomaly$allowSpearChargeMovement(LocalPlayer player, Operation<Boolean> original) {
-        return original.call(player) && (player.isShiftKeyDown() || !player.getUseItem().is(ModItems.REFRACTED_SPEAR.get()));
+        return original.call(player) && (player.isShiftKeyDown() || !ModItems.REFRACTED_SPEAR.isBound()
+                || !player.getUseItem().is(ModItems.REFRACTED_SPEAR.get()));
     }
 }

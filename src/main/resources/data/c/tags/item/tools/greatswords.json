@@ -1,5 +1,8 @@
 {
   "values": [
-    "prismatic_anomaly:refracted_greatsword"
+    {
+      "id": "prismatic_anomaly:refracted_greatsword",
+      "required": false
+    }
   ]
 }

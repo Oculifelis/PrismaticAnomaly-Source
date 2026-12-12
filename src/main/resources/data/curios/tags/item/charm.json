@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "prismatic_anomaly:tesseract_catalyst"
+    {
+      "id": "prismatic_anomaly:tesseract_catalyst",
+      "required": false
+    }
   ]
 }
