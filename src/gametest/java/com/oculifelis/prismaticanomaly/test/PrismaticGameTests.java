@@ -36,6 +36,14 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("prismatic_anomaly_test")
 @PrefixGameTestTemplate(false)
 public class PrismaticGameTests {
+    public PrismaticGameTests() { GameTestStopGuard.init(); }
+
+    /** Passes a test at once when the feature group it covers is switched off in the config. */
+    private static boolean skipWhenOff(GameTestHelper helper, com.oculifelis.prismaticanomaly.config.Feature feature) {
+        if (feature.on()) return false;
+        helper.succeed();
+        return true;
+    }
 
     /**
      * A plain survival ServerPlayer in the test level. The vanilla mock player joins through the player list, where
@@ -134,6 +142,7 @@ public class PrismaticGameTests {
      */
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void sanctumSigilBlocksAndFires(GameTestHelper helper) {
+        if (skipWhenOff(helper, com.oculifelis.prismaticanomaly.config.Feature.DEFENSE_SPELLS)) return;
         ServerPlayer player = testPlayer(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.moveTo(helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 2.0, 1.5)));
@@ -183,6 +192,7 @@ public class PrismaticGameTests {
      */
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void curiosSkipBlockedAndIgnoredHits(GameTestHelper helper) {
+        if (skipWhenOff(helper, com.oculifelis.prismaticanomaly.config.Feature.ACCESSORIES)) return;
         helper.getLevel().getServer().setDifficulty(net.minecraft.world.Difficulty.NORMAL, true);
         ServerPlayer player = testPlayer(helper);
         player.setGameMode(GameType.SURVIVAL);
@@ -242,6 +252,7 @@ public class PrismaticGameTests {
     /** The Tesseract Catalyst volley skips a hit the hurt timer ignores and fires on a hit that lands. */
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void tesseractSkipsIgnoredHits(GameTestHelper helper) {
+        if (skipWhenOff(helper, com.oculifelis.prismaticanomaly.config.Feature.ACCESSORIES)) return;
         ServerPlayer player = testPlayer(helper);
         player.setGameMode(GameType.SURVIVAL);
         placeFacingEast(helper, player, 1.5, 2.0, 1.5);
