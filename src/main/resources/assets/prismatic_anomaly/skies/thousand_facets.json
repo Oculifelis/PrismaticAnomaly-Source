@@ -1,0 +1,12 @@
+{
+  "fade_seconds": 3.0,
+  "opacity": 0.95,
+  "facet_scale": 2.6,
+  "seams": 1.0,
+  "moons": 1.0,
+  "stars": 1.0,
+  "boss_range": 160.0,
+  "deep": "#0A0618",
+  "high": "#241044",
+  "fog_blend": 0.5
+}

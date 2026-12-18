@@ -14,8 +14,17 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-/** Prism Stag: charges with its antlers lowered and calls its three hovering shards down on a target at range. */
+/**
+ * Prism Stag: a night-black stag whose antlers are a gold chandelier. It charges with the chandelier lowered, and at range
+ * throws the three prisms that hover over its back at its target, one after another; they grow back before the next.
+ */
 public class PrismStagEntity extends WardenBeastEntity {
+    public static final int CHARGE_TICKS = 20, CAST_TICKS = 25;
+    /** Ticks of the cast where each of the three prisms is thrown, left, middle, right. */
+    public static final int[] SHARD_TICKS = {10, 13, 16};
+    /** Where the three prisms hover, in blocks from the feet: sideways (left positive), up, back. */
+    public static final double[][] SHARD_AT = {{0.375, 2.4, -0.06}, {0.0, 2.5, 0.12}, {-0.375, 2.4, -0.06}};
+
     private int chargeCooldown = 60;
     private int volleyCooldown = 100;
     private Vec3 chargeDir = Vec3.ZERO;
@@ -56,10 +65,10 @@ public class PrismStagEntity extends WardenBeastEntity {
             chargeDir = flatToward(target);
             chargeHit = false;
             chargeCooldown = 160;
-            startMove(SPECIAL, 20);
+            startMove(SPECIAL, CHARGE_TICKS);
         } else if (volleyCooldown <= 0 && sees && distSqr > 64 && distSqr < 400) {
             volleyCooldown = 180;
-            startMove(CAST, 25);
+            startMove(CAST, CAST_TICKS);
         }
     }
 
@@ -97,13 +106,20 @@ public class PrismStagEntity extends WardenBeastEntity {
             if (elapsed == 8) {
                 level.playSound(null, blockPosition(), SoundEvents.AMETHYST_CLUSTER_PLACE, SoundSource.HOSTILE, 1.0F, 1.3F);
             }
-            // 5 bolts, 3 ticks apart, from alternating antler tips
-            if (target != null && elapsed >= 10 && elapsed <= 22 && (elapsed - 10) % 3 == 0) {
-                Vec3 side = flatToward(target).cross(new Vec3(0, 1, 0));
-                double off = ((elapsed - 10) / 3 % 2 == 0 ? 1 : -1) * 0.6;
-                Vec3 from = new Vec3(getX() + side.x * off, getY() + 2.4, getZ() + side.z * off);
-                PrismaticMoteProjectile.fire(level, this, from, target, PrismaticMoteProjectile.BOLT, 3.0F);
+            for (int k = 0; k < 3; k++) {
+                if (target == null || elapsed != SHARD_TICKS[k]) continue;
+                PrismaticMoteProjectile.fire(level, this, shardPoint(k), target, PrismaticMoteProjectile.ORB, 0.0F);
+                level.playSound(null, blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.HOSTILE, 1.2F, 0.8F + 0.25F * k);
             }
         }
+    }
+
+    /** World position of hovering prism k, turned with the body. */
+    public Vec3 shardPoint(int k) {
+        double[] a = SHARD_AT[k];
+        float yaw = yBodyRot * ((float) Math.PI / 180F);
+        Vec3 fwd = new Vec3(-Math.sin(yaw), 0, Math.cos(yaw));
+        Vec3 left = new Vec3(fwd.z, 0, -fwd.x);
+        return position().add(left.scale(a[0])).add(0, a[1], 0).add(fwd.scale(-a[2]));
     }
 }

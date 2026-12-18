@@ -16,8 +16,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-/** Crest Raptor: the fast one. Pounces from a few blocks out, and flares its crest to slow players around it. */
+/**
+ * Crest Raptor: the fast one. Pounces from a few blocks out, and rears to open the fan of glass behind its skull into a
+ * rainbow disc whose light slows players around it.
+ */
 public class CrestRaptorEntity extends WardenBeastEntity {
+    public static final int POUNCE_TICKS = 20, FLARE_TICKS = 25, FLARE_HIT = 10;
+    public static final double FLARE_RANGE = 8.0;
     private int pounceCooldown = 40;
     private int flareCooldown = 140;
     private boolean pounceHit = false;
@@ -60,10 +65,10 @@ public class CrestRaptorEntity extends WardenBeastEntity {
         if (pounceCooldown <= 0 && onGround() && distSqr > 16 && distSqr < 100 && hasLineOfSight(target)) {
             pounceCooldown = 100;
             pounceHit = false;
-            startMove(SPECIAL, 20);
+            startMove(SPECIAL, POUNCE_TICKS);
         } else if (flareCooldown <= 0 && distSqr < 64) {
             flareCooldown = 280;
-            startMove(CAST, 25);
+            startMove(CAST, FLARE_TICKS);
         }
     }
 
@@ -95,12 +100,12 @@ public class CrestRaptorEntity extends WardenBeastEntity {
             if (elapsed > 8 && onGround()) setDeltaMovement(getDeltaMovement().multiply(0.4, 1, 0.4));
         } else if (action == CAST) {
             if (target != null) faceToward(flatToward(target));
-            if (elapsed == 10) {
+            if (elapsed == FLARE_HIT) {
                 level.playSound(null, blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 1.0F, 1.6F);
                 level.sendParticles(ModParticles.STAR_SPARK.get(), getX(), getY() + 1.8, getZ(), 28, 1.2, 0.5, 1.2, 0.12);
-                for (Player p : level.getEntitiesOfClass(Player.class, getBoundingBox().inflate(8.0),
+                for (Player p : level.getEntitiesOfClass(Player.class, getBoundingBox().inflate(FLARE_RANGE),
                         p -> p.isAlive() && !p.isSpectator() && !p.isCreative())) {
-                    if (p.distanceToSqr(this) > 64) continue;
+                    if (p.distanceToSqr(this) > FLARE_RANGE * FLARE_RANGE) continue;
                     p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1), this);
                     PrismaticSynergyHandler.applyRefraction(p, 120, 1);
                 }

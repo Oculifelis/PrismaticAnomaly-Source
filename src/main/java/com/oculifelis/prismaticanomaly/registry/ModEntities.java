@@ -15,6 +15,9 @@ import com.oculifelis.prismaticanomaly.entity.spell.FacetShardsThrownEntity;
 import com.oculifelis.prismaticanomaly.entity.spell.FacetShockwaveEntity;
 import com.oculifelis.prismaticanomaly.entity.mob.CrestRaptorEntity;
 import com.oculifelis.prismaticanomaly.entity.mob.LanternApeEntity;
+import com.oculifelis.prismaticanomaly.entity.mob.LanternChestApeEntity;
+import com.oculifelis.prismaticanomaly.entity.mob.LensCantorEntity;
+import com.oculifelis.prismaticanomaly.entity.mob.RiftTouchedAcolyteEntity;
 import com.oculifelis.prismaticanomaly.entity.mob.LumenWispEntity;
 import com.oculifelis.prismaticanomaly.entity.mob.PrismStagEntity;
 import com.oculifelis.prismaticanomaly.entity.mob.PrismweaverAcolyteEntity;
@@ -191,6 +194,10 @@ public final class ModEntities {
             reg(Feature.BEASTS).register("lantern_ape", () -> EntityType.Builder.<LanternApeEntity>of(LanternApeEntity::new, MobCategory.MONSTER)
                     .sized(1.1F, 1.75F).clientTrackingRange(64).build("lantern_ape"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<LanternChestApeEntity>> LANTERN_CHEST_APE =
+            reg(Feature.BEASTS).register("lantern_chest_ape", () -> EntityType.Builder.<LanternChestApeEntity>of(LanternChestApeEntity::new, MobCategory.MONSTER)
+                    .sized(1.3F, 3.5F).eyeHeight(3.0F).clientTrackingRange(64).build("lantern_chest_ape"));
+
     public static final DeferredHolder<EntityType<?>, EntityType<CrestRaptorEntity>> CREST_RAPTOR =
             reg(Feature.BEASTS).register("crest_raptor", () -> EntityType.Builder.<CrestRaptorEntity>of(CrestRaptorEntity::new, MobCategory.MONSTER)
                     .sized(0.8F, 1.5F).clientTrackingRange(64).build("crest_raptor"));
@@ -198,6 +205,14 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<PrismweaverAcolyteEntity>> PRISMWEAVER_ACOLYTE =
             reg(Feature.RIFT_CREATURES).register("prismweaver_acolyte", () -> EntityType.Builder.<PrismweaverAcolyteEntity>of(PrismweaverAcolyteEntity::new, MobCategory.MONSTER)
                     .sized(0.6F, 1.95F).clientTrackingRange(64).build("prismweaver_acolyte"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LensCantorEntity>> LENS_CANTOR =
+            reg(Feature.RIFT_CREATURES).register("lens_cantor", () -> EntityType.Builder.<LensCantorEntity>of(LensCantorEntity::new, MobCategory.MONSTER)
+                    .sized(0.7F, 2.4F).eyeHeight(2.0F).clientTrackingRange(64).build("lens_cantor"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<RiftTouchedAcolyteEntity>> RIFT_TOUCHED_ACOLYTE =
+            reg(Feature.RIFT_CREATURES).register("rift_touched_acolyte", () -> EntityType.Builder.<RiftTouchedAcolyteEntity>of(RiftTouchedAcolyteEntity::new, MobCategory.MONSTER)
+                    .sized(0.7F, 2.0F).clientTrackingRange(64).build("rift_touched_acolyte"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<ChromaticMendingEntity>> CHROMATIC_MENDING =
             reg(Feature.DEFENSE_SPELLS).register("chromatic_mending", () -> EntityType.Builder.<ChromaticMendingEntity>of(ChromaticMendingEntity::new, MobCategory.MISC)

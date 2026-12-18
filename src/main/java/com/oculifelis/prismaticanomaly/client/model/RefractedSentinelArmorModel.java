@@ -1,11 +1,13 @@
 package com.oculifelis.prismaticanomaly.client.model;
 
+import java.util.EnumSet;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.core.Direction;
 
 /** Refracted Sentinel's crystal-spiked plate. Built by tools/retexture/sentinel_armor.py; edit that, not this. */
 public final class RefractedSentinelArmorModel {
@@ -31,22 +33,22 @@ public final class RefractedSentinelArmorModel {
                 .texOffs(86, 0).addBox(-1.0F, -3.0F, -1.0F, 2.0F, 3.0F, 2.0F),
                 PartPose.offsetAndRotation(-5.6F, -5.6F, 0.0F, -0.0F, 0.0F, -0.6109F));
         head.addOrReplaceChild("horn1_9", CubeListBuilder.create()
-                .texOffs(94, 0).addBox(-1.0F, -3.0F, -1.0F, 2.0F, 3.0F, 2.0F, new CubeDeformation(-0.25F)),
+                .texOffs(94, 0).addBox(-1.0F, -3.0F, -1.0F, 2.0F, 4.0F, 2.0F, new CubeDeformation(-0.25F)),
                 PartPose.offsetAndRotation(7.3207F, -8.0575F, 0.0F, -0.0F, 0.0F, 0.2618F));
         head.addOrReplaceChild("horn1_10", CubeListBuilder.create()
-                .texOffs(94, 0).addBox(-1.0F, -3.0F, -1.0F, 2.0F, 3.0F, 2.0F, new CubeDeformation(-0.25F)),
+                .texOffs(94, 0).addBox(-1.0F, -3.0F, -1.0F, 2.0F, 4.0F, 2.0F, new CubeDeformation(-0.25F)),
                 PartPose.offsetAndRotation(-7.3207F, -8.0575F, 0.0F, -0.0F, 0.0F, -0.2618F));
         head.addOrReplaceChild("horn2_11", CubeListBuilder.create()
-                .texOffs(102, 0).addBox(-0.5F, -3.0F, -0.5F, 1.0F, 3.0F, 1.0F),
+                .texOffs(102, 0).addBox(-0.5F, -3.0F, -0.5F, 1.0F, 4.0F, 1.0F),
                 PartPose.offsetAndRotation(8.0972F, -10.9552F, 0.0F, -0.0F, 0.0F, -0.0873F));
         head.addOrReplaceChild("horn2_12", CubeListBuilder.create()
-                .texOffs(102, 0).addBox(-0.5F, -3.0F, -0.5F, 1.0F, 3.0F, 1.0F),
+                .texOffs(102, 0).addBox(-0.5F, -3.0F, -0.5F, 1.0F, 4.0F, 1.0F),
                 PartPose.offsetAndRotation(-8.0972F, -10.9552F, 0.0F, -0.0F, 0.0F, 0.0873F));
         head.addOrReplaceChild("horn3_13", CubeListBuilder.create()
-                .texOffs(106, 0).addBox(-0.5F, -2.0F, -0.5F, 1.0F, 2.0F, 1.0F, new CubeDeformation(-0.15F)),
+                .texOffs(106, 0).addBox(-0.5F, -2.0F, -0.5F, 1.0F, 3.0F, 1.0F, new CubeDeformation(-0.15F)),
                 PartPose.offsetAndRotation(7.8357F, -13.9438F, 0.0F, -0.0F, 0.0F, -0.4363F));
         head.addOrReplaceChild("horn3_14", CubeListBuilder.create()
-                .texOffs(106, 0).addBox(-0.5F, -2.0F, -0.5F, 1.0F, 2.0F, 1.0F, new CubeDeformation(-0.15F)),
+                .texOffs(106, 0).addBox(-0.5F, -2.0F, -0.5F, 1.0F, 3.0F, 1.0F, new CubeDeformation(-0.15F)),
                 PartPose.offsetAndRotation(-7.8357F, -13.9438F, 0.0F, -0.0F, 0.0F, 0.4363F));
         head.addOrReplaceChild("crown_15", CubeListBuilder.create()
                 .texOffs(110, 0).addBox(-1.0F, -3.0F, -1.0F, 2.0F, 3.0F, 2.0F),
@@ -71,12 +73,6 @@ public final class RefractedSentinelArmorModel {
         body.addOrReplaceChild("gem_21", CubeListBuilder.create()
                 .texOffs(82, 16).addBox(-1.0F, -1.0F, -0.5F, 2.0F, 2.0F, 1.0F),
                 PartPose.offsetAndRotation(0.0F, 2.9F, -4.4F, -0.0F, 0.0F, -0.7854F));
-        body.addOrReplaceChild("tasset_f_23", CubeListBuilder.create()
-                .texOffs(112, 16).addBox(-2.0F, -0.25F, -0.5F, 4.0F, 5.0F, 1.0F, new CubeDeformation(-0.25F)),
-                PartPose.offsetAndRotation(2.25F, 12.25F, -2.7F, -0.2094F, 0.0F, -0.0F));
-        body.addOrReplaceChild("tasset_f_24", CubeListBuilder.create()
-                .texOffs(112, 16).addBox(-2.0F, -0.25F, -0.5F, 4.0F, 5.0F, 1.0F, new CubeDeformation(-0.25F)),
-                PartPose.offsetAndRotation(-2.25F, 12.25F, -2.7F, -0.2094F, 0.0F, -0.0F));
         body.addOrReplaceChild("tasset_b_25", CubeListBuilder.create()
                 .texOffs(0, 32).addBox(-4.0F, -0.25F, -0.5F, 8.0F, 5.0F, 1.0F, new CubeDeformation(-0.25F)),
                 PartPose.offsetAndRotation(0.0F, 12.25F, 2.7F, 0.2094F, 0.0F, -0.0F));
@@ -99,7 +95,7 @@ public final class RefractedSentinelArmorModel {
                 .texOffs(60, 32).addBox(-3.0F, -2.0F, -2.0F, 4.0F, 7.0F, 4.0F, new CubeDeformation(0.45F))
                 .texOffs(70, 43).addBox(-3.0F, 5.0F, -2.0F, 4.0F, 5.0F, 4.0F, new CubeDeformation(0.6F))
                 .texOffs(86, 43).addBox(-4.0F, 4.0F, -3.0F, 6.0F, 1.0F, 6.0F)
-                .texOffs(110, 43).addBox(-6.4F, 4.5F, 0.0F, 3.0F, 6.0F, 0.0F),
+                .texOffs(110, 43).addBox(-6.4F, 4.5F, 0.0F, 3.0F, 6.0F, 0.0F, EnumSet.of(Direction.NORTH)),
                 PartPose.offset(-5.0F, 2.0F, 0.0F));
         right_arm.addOrReplaceChild("pauldron_35", CubeListBuilder.create()
                 .texOffs(76, 32).addBox(-6.0F, 0.0F, -3.5F, 6.0F, 3.0F, 7.0F),
@@ -117,7 +113,7 @@ public final class RefractedSentinelArmorModel {
                 .texOffs(50, 43).addBox(-1.0F, -3.0F, -1.0F, 2.0F, 3.0F, 2.0F),
                 PartPose.offsetAndRotation(-1.6F, -2.3F, -0.4F, -0.0F, 0.0F, -0.384F));
         right_arm.addOrReplaceChild("pspike1_45", CubeListBuilder.create()
-                .texOffs(58, 43).addBox(-0.5F, -2.0F, -0.5F, 1.0F, 2.0F, 1.0F),
+                .texOffs(58, 43).addBox(-0.5F, -2.0F, -0.5F, 1.0F, 3.0F, 1.0F),
                 PartPose.offsetAndRotation(-2.7238F, -5.0816F, -0.4F, -0.0F, 0.0F, -0.1396F));
         right_arm.addOrReplaceChild("pspike_b0_47", CubeListBuilder.create()
                 .texOffs(62, 43).addBox(-0.5F, -3.0F, -0.5F, 1.0F, 3.0F, 1.0F),
@@ -129,7 +125,7 @@ public final class RefractedSentinelArmorModel {
                 .texOffs(60, 32).addBox(-1.0F, -2.0F, -2.0F, 4.0F, 7.0F, 4.0F, new CubeDeformation(0.45F))
                 .texOffs(70, 43).addBox(-1.0F, 5.0F, -2.0F, 4.0F, 5.0F, 4.0F, new CubeDeformation(0.6F))
                 .texOffs(86, 43).addBox(-2.0F, 4.0F, -3.0F, 6.0F, 1.0F, 6.0F)
-                .texOffs(110, 43).addBox(3.4F, 4.5F, 0.0F, 3.0F, 6.0F, 0.0F),
+                .texOffs(110, 43).addBox(3.4F, 4.5F, 0.0F, 3.0F, 6.0F, 0.0F, EnumSet.of(Direction.NORTH)),
                 PartPose.offset(5.0F, 2.0F, 0.0F));
         left_arm.addOrReplaceChild("pauldron_34", CubeListBuilder.create()
                 .texOffs(76, 32).addBox(0.0F, 0.0F, -3.5F, 6.0F, 3.0F, 7.0F),
@@ -147,7 +143,7 @@ public final class RefractedSentinelArmorModel {
                 .texOffs(50, 43).addBox(-1.0F, -3.0F, -1.0F, 2.0F, 3.0F, 2.0F),
                 PartPose.offsetAndRotation(1.6F, -2.3F, -0.4F, -0.0F, 0.0F, 0.384F));
         left_arm.addOrReplaceChild("pspike1_44", CubeListBuilder.create()
-                .texOffs(58, 43).addBox(-0.5F, -2.0F, -0.5F, 1.0F, 2.0F, 1.0F),
+                .texOffs(58, 43).addBox(-0.5F, -2.0F, -0.5F, 1.0F, 3.0F, 1.0F),
                 PartPose.offsetAndRotation(2.7238F, -5.0816F, -0.4F, -0.0F, 0.0F, 0.1396F));
         left_arm.addOrReplaceChild("pspike_b0_46", CubeListBuilder.create()
                 .texOffs(62, 43).addBox(-0.5F, -3.0F, -0.5F, 1.0F, 3.0F, 1.0F),
@@ -160,12 +156,15 @@ public final class RefractedSentinelArmorModel {
                 .texOffs(16, 52).addBox(-2.0F, 6.0F, -2.0F, 4.0F, 6.0F, 4.0F, new CubeDeformation(0.59F))
                 .texOffs(32, 52).addBox(-3.0F, 4.95F, -3.0F, 6.0F, 1.0F, 6.0F, new CubeDeformation(-0.06F)),
                 PartPose.offset(-1.9F, 12.0F, 0.0F));
+        right_leg.addOrReplaceChild("tasset_f_24", CubeListBuilder.create()
+                .texOffs(112, 16).addBox(-2.0F, -1.25F, -0.5F, 4.0F, 5.0F, 1.0F, new CubeDeformation(-0.31F)),
+                PartPose.offsetAndRotation(-0.35F, 0.25F, -2.7F, -0.2094F, 0.0F, -0.0F));
         right_leg.addOrReplaceChild("knee_63", CubeListBuilder.create()
                 .texOffs(56, 52).addBox(-1.5F, -1.5F, -0.5F, 3.0F, 3.0F, 1.0F, new CubeDeformation(-0.06F)),
-                PartPose.offsetAndRotation(0.0F, 4.1F, -2.8F, 0.1745F, 0.0F, -0.0F));
+                PartPose.offsetAndRotation(0.0F, 6.1F, -3.15F, 0.1745F, 0.0F, -0.0F));
         right_leg.addOrReplaceChild("knee_gem_65", CubeListBuilder.create()
                 .texOffs(64, 52).addBox(-1.0F, -1.0F, -0.5F, 2.0F, 2.0F, 1.0F, new CubeDeformation(-0.16F)),
-                PartPose.offsetAndRotation(0.0F, 4.1F, -3.4F, -0.0F, 0.0F, 0.7854F));
+                PartPose.offsetAndRotation(0.0F, 6.1F, -3.75F, -0.0F, 0.0F, 0.7854F));
         right_leg.addOrReplaceChild("sabaton_67", CubeListBuilder.create()
                 .texOffs(70, 52).addBox(-2.0F, -2.0F, -0.5F, 4.0F, 2.0F, 1.0F, new CubeDeformation(-0.06F)),
                 PartPose.offsetAndRotation(0.0F, 12.6F, -3.2F, 0.1396F, 0.0F, -0.0F));
@@ -174,12 +173,15 @@ public final class RefractedSentinelArmorModel {
                 .texOffs(16, 52).addBox(-2.0F, 6.0F, -2.0F, 4.0F, 6.0F, 4.0F, new CubeDeformation(0.65F))
                 .texOffs(32, 52).addBox(-3.0F, 4.95F, -3.0F, 6.0F, 1.0F, 6.0F),
                 PartPose.offset(1.9F, 12.0F, 0.0F));
+        left_leg.addOrReplaceChild("tasset_f_23", CubeListBuilder.create()
+                .texOffs(112, 16).addBox(-2.0F, -1.25F, -0.5F, 4.0F, 5.0F, 1.0F, new CubeDeformation(-0.25F)),
+                PartPose.offsetAndRotation(0.35F, 0.25F, -2.7F, -0.2094F, 0.0F, -0.0F));
         left_leg.addOrReplaceChild("knee_62", CubeListBuilder.create()
                 .texOffs(56, 52).addBox(-1.5F, -1.5F, -0.5F, 3.0F, 3.0F, 1.0F),
-                PartPose.offsetAndRotation(0.0F, 4.1F, -2.8F, 0.1745F, 0.0F, -0.0F));
+                PartPose.offsetAndRotation(0.0F, 6.1F, -3.15F, 0.1745F, 0.0F, -0.0F));
         left_leg.addOrReplaceChild("knee_gem_64", CubeListBuilder.create()
                 .texOffs(64, 52).addBox(-1.0F, -1.0F, -0.5F, 2.0F, 2.0F, 1.0F, new CubeDeformation(-0.1F)),
-                PartPose.offsetAndRotation(0.0F, 4.1F, -3.4F, -0.0F, 0.0F, -0.7854F));
+                PartPose.offsetAndRotation(0.0F, 6.1F, -3.75F, -0.0F, 0.0F, -0.7854F));
         left_leg.addOrReplaceChild("sabaton_66", CubeListBuilder.create()
                 .texOffs(70, 52).addBox(-2.0F, -2.0F, -0.5F, 4.0F, 2.0F, 1.0F),
                 PartPose.offsetAndRotation(0.0F, 12.6F, -3.2F, 0.1396F, 0.0F, -0.0F));

@@ -120,6 +120,7 @@ dependencies {
     gametestImplementation "io.redspace:irons_spellbooks:${irons_spells_version}"
     gametestImplementation "top.theillusivec4.curios:curios-neoforge:${curios_version}"
     gametestImplementation "com.fundamentum:fundamentum-neoforge:${fundamentum_version}"
+    gametestImplementation "software.bernie.geckolib:geckolib-neoforge-1.21.1:${geckolib_version}"
 }
 
 tasks.withType(ProcessResources).configureEach {

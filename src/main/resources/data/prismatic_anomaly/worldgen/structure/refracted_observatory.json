@@ -11,6 +11,18 @@
           "weight": 25,
           "minCount": 1,
           "maxCount": 2
+        },
+        {
+          "type": "prismatic_anomaly:lens_cantor",
+          "weight": 10,
+          "minCount": 1,
+          "maxCount": 2
+        },
+        {
+          "type": "prismatic_anomaly:lantern_chest_ape",
+          "weight": 3,
+          "minCount": 1,
+          "maxCount": 1
         }
       ]
     }

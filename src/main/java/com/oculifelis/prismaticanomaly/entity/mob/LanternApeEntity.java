@@ -17,8 +17,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-/** Lantern Ape: slams both forearms into the ground around it, and flares its lantern to blind nearby players. */
+/**
+ * Lantern Ape: a low black knuckle-walking gorilla with crystal knuckles and a prism lantern hung in front of its face on a
+ * gold pole. It slams both fists into the ground around it, and swings the lantern up to flare it and blind nearby players.
+ */
 public class LanternApeEntity extends WardenBeastEntity {
+    public static final int SLAM_TICKS = 22, SLAM_HIT = 11, FLARE_TICKS = 25, FLARE_HIT = 10;
+    public static final double SLAM_RADIUS = 3.5, FLARE_RANGE = 10.0;
     private int slamCooldown = 40;
     private int flareCooldown = 120;
 
@@ -59,17 +64,17 @@ public class LanternApeEntity extends WardenBeastEntity {
     protected void chooseMove(ServerLevel level, LivingEntity target, double distSqr) {
         if (slamCooldown <= 0 && onGround() && distSqr < 3.5 * 3.5) {
             slamCooldown = 120;
-            startMove(SPECIAL, 22);
+            startMove(SPECIAL, SLAM_TICKS);
         } else if (flareCooldown <= 0 && distSqr < 100 && hasLineOfSight(target)) {
             flareCooldown = 240;
-            startMove(CAST, 25);
+            startMove(CAST, FLARE_TICKS);
         }
     }
 
     @Override
     protected void moveTick(ServerLevel level, int action, int elapsed, LivingEntity target) {
         if (target != null) faceToward(flatToward(target));
-        if (action == SPECIAL && elapsed == 11) {
+        if (action == SPECIAL && elapsed == SLAM_HIT) {
             level.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 0.6F, 1.4F);
             level.sendParticles(ParticleTypes.EXPLOSION, getX(), getY() + 0.2, getZ(), 2, 1.0, 0.1, 1.0, 0.0);
             level.sendParticles(ModParticles.STAR_SPARK.get(), getX(), getY() + 0.2, getZ(), 30, 2.0, 0.2, 2.0, 0.08);
@@ -82,7 +87,7 @@ public class LanternApeEntity extends WardenBeastEntity {
                 e.push(out.x, 0.6, out.z);
                 e.hurtMarked = true;
             }
-        } else if (action == CAST && elapsed == 10) {
+        } else if (action == CAST && elapsed == FLARE_HIT) {
             level.playSound(null, blockPosition(), SoundEvents.POLAR_BEAR_WARNING, SoundSource.HOSTILE, 1.0F, 0.8F);
             level.sendParticles(ParticleTypes.FLASH, getX(), getY() + 2.6, getZ(), 1, 0, 0, 0, 0);
             level.sendParticles(ModParticles.STAR_SPARK.get(), getX(), getY() + 2.6, getZ(), 24, 0.6, 0.6, 0.6, 0.1);

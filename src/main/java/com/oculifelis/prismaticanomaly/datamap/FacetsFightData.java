@@ -24,8 +24,27 @@ public record FacetsFightData(
         Wave shardWave,
         Pound groundPound,
         Rain shardRain,
-        Sweep sweep
+        Sweep sweep,
+        Forms forms
 ) {
+    /**
+     * The three forms and the changes between them: how long the crystals take to fall from the sky into the storm
+     * (phase 2) and how long the storm takes to pull together into the giant (phase 3), and the storm and giant reach.
+     */
+    public record Forms(int callTicks, int formTicks, float stormOrbitRadius, float stormFistRadius, float giantPoundReach,
+                        float giantPoundRadius, float stormHeartOpenHeight) {
+        static final Forms DEFAULT = new Forms(110, 90, 7.0F, 3.5F, 5.0F, 3.5F, 3.0F);
+        static final Codec<Forms> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.intRange(1, 1200).optionalFieldOf("call_ticks", DEFAULT.callTicks).forGetter(Forms::callTicks),
+                Codec.intRange(1, 1200).optionalFieldOf("form_ticks", DEFAULT.formTicks).forGetter(Forms::formTicks),
+                Codec.floatRange(0.5F, 32).optionalFieldOf("storm_orbit_radius", DEFAULT.stormOrbitRadius).forGetter(Forms::stormOrbitRadius),
+                Codec.floatRange(0.5F, 16).optionalFieldOf("storm_fist_radius", DEFAULT.stormFistRadius).forGetter(Forms::stormFistRadius),
+                Codec.floatRange(0, 16).optionalFieldOf("giant_pound_reach", DEFAULT.giantPoundReach).forGetter(Forms::giantPoundReach),
+                Codec.floatRange(0.5F, 16).optionalFieldOf("giant_pound_radius", DEFAULT.giantPoundRadius).forGetter(Forms::giantPoundRadius),
+                Codec.floatRange(1, 12).optionalFieldOf("storm_heart_open_height", DEFAULT.stormHeartOpenHeight).forGetter(Forms::stormHeartOpenHeight)
+        ).apply(i, Forms::new));
+    }
+
     public record Resistance(List<Float> startFraction, float maxResistance, float curve) {
         static final Resistance DEFAULT = new Resistance(List.of(0.80F, 0.50F), 0.9F, 2.0F);
         static final Codec<Resistance> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -119,7 +138,7 @@ public record FacetsFightData(
 
     public static final FacetsFightData DEFAULT = new FacetsFightData(1.0F, 1.5F, 60, 50, 3, 10,
             Resistance.DEFAULT, Spray.DEFAULT, Orbit.DEFAULT, Wall.DEFAULT, Fist.DEFAULT, Wave.DEFAULT,
-            Pound.DEFAULT, Rain.DEFAULT, Sweep.DEFAULT);
+            Pound.DEFAULT, Rain.DEFAULT, Sweep.DEFAULT, Forms.DEFAULT);
 
     public static final Codec<FacetsFightData> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.floatRange(0, 10).optionalFieldOf("heart_damage_multiplier", DEFAULT.heartDamageMultiplier).forGetter(FacetsFightData::heartDamageMultiplier),
@@ -136,6 +155,7 @@ public record FacetsFightData(
             Wave.CODEC.optionalFieldOf("shard_wave", DEFAULT.shardWave).forGetter(FacetsFightData::shardWave),
             Pound.CODEC.optionalFieldOf("ground_pound", DEFAULT.groundPound).forGetter(FacetsFightData::groundPound),
             Rain.CODEC.optionalFieldOf("shard_rain", DEFAULT.shardRain).forGetter(FacetsFightData::shardRain),
-            Sweep.CODEC.optionalFieldOf("sweep", DEFAULT.sweep).forGetter(FacetsFightData::sweep)
+            Sweep.CODEC.optionalFieldOf("sweep", DEFAULT.sweep).forGetter(FacetsFightData::sweep),
+            Forms.CODEC.optionalFieldOf("forms", DEFAULT.forms).forGetter(FacetsFightData::forms)
     ).apply(i, FacetsFightData::new));
 }

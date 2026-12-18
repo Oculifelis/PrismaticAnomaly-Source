@@ -426,4 +426,155 @@ public class PrismaticGameTests {
         player.discard();
         helper.succeed();
     }
+
+    /**
+     * The Thousand Facets changes form small, storm, giant: each change runs its full length with the right size and
+     * heart, and a save in the middle of a change brings the change back where it stopped.
+     */
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void facetsChangesFormAndSavesMidChange(GameTestHelper helper) {
+        if (skipWhenOff(helper, com.oculifelis.prismaticanomaly.config.Feature.BOSSES)) return;
+        var type = com.oculifelis.prismaticanomaly.registry.ModEntities.THE_THOUSAND_FACETS.get();
+        var boss = helper.spawn(type, new net.minecraft.world.phys.Vec3(2.5, 2.0, 2.5));
+        boss.setNoAi(true);
+        var forms = boss.fight().forms();
+        helper.assertTrue(boss.getPhase() == 1, "boss should start small");
+        helper.assertTrue(Math.abs(boss.getBbWidth() - com.oculifelis.prismaticanomaly.entity.boss.TheThousandFacetsEntity.SWARM_SIZE) < 0.01F,
+                "small form width " + boss.getBbWidth());
+        boss.forcePhase(2);
+        helper.assertTrue(boss.getPhase() == 2 && boss.isReforming(), "storm change did not start");
+        helper.assertTrue(boss.reformTicksLeft() == forms.callTicks(), "storm change length " + boss.reformTicksLeft());
+        helper.assertTrue(boss.getBbHeight() > 8.0F, "storm form too small: " + boss.getBbHeight());
+        // save in the middle of the change and load it into a fresh boss
+        net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+        boss.saveWithoutId(tag);
+        helper.assertTrue(tag.getInt("Reform") == forms.callTicks() && tag.getInt("Phase") == 2, "save lost the change: " + tag);
+        var copy = type.create(helper.getLevel());
+        copy.load(tag);
+        helper.assertTrue(copy.getPhase() == 2 && copy.reformTicksLeft() == forms.callTicks(), "load lost the change");
+        helper.assertTrue(Math.abs(copy.getBbHeight() - boss.getBbHeight()) < 0.01F, "loaded boss has the wrong size");
+        boss.forcePhase(3);
+        helper.assertTrue(boss.getPhase() == 3 && boss.reformTicksLeft() == forms.formTicks(), "giant change did not start");
+        helper.assertTrue(boss.getBbHeight() >= 14.0F, "giant too small: " + boss.getBbHeight());
+        helper.assertTrue(boss.getParts().length > 0 && boss.getParts()[0].getBbHeight() > 0, "giant has no hit parts");
+        boss.forcePhase(2);
+        helper.assertTrue(boss.getPhase() == 3, "form went backwards");
+        helper.runAfterDelay(5, () -> {
+            helper.assertTrue(boss.reformTicksLeft() < forms.formTicks(), "giant change does not run");
+            boss.discard();
+            helper.succeed();
+        });
+    }
+
+    /**
+     * The lantern-chest ape grabs a mob in reach and hauls it in, then opens the cage and blinds it. A husk stands in for
+     * the player: a test player's own movement is driven by its client, so it would not show the pull.
+     */
+    @GameTest(template = "empty", timeoutTicks = 120)
+    public static void lanternChestApeGrabsThenBlinds(GameTestHelper helper) {
+        if (skipWhenOff(helper, com.oculifelis.prismaticanomaly.config.Feature.BEASTS)) return;
+        helper.assertTrue(com.oculifelis.prismaticanomaly.registry.ModItems.LANTERN_CHEST_APE_SPAWN_EGG.get() != null, "no spawn egg");
+        var ape = helper.spawnWithNoFreeWill(com.oculifelis.prismaticanomaly.registry.ModEntities.LANTERN_CHEST_APE.get(),
+                new net.minecraft.world.phys.Vec3(2.5, 2.0, 1.5));
+        Husk husk = helper.spawnWithNoFreeWill(EntityType.HUSK, new net.minecraft.world.phys.Vec3(2.5, 2.0, 4.6));
+        ape.setTarget(husk);
+        double start = husk.distanceTo(ape);
+        double[] closest = {start};
+        helper.onEachTick(() -> closest[0] = Math.min(closest[0], husk.distanceTo(ape)));
+        helper.runAfterDelay(100, () -> {
+            helper.assertTrue(closest[0] < start - 0.8, "target was not pulled in: " + start + " -> " + closest[0]);
+            helper.assertTrue(husk.hasEffect(MobEffects.BLINDNESS), "the cage light did not blind the target");
+            ape.discard();
+            husk.discard();
+            helper.succeed();
+        });
+    }
+
+    /** The Prism Stag throws the three prisms from over its back at a target out of charging range. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void prismStagThrowsThreePrisms(GameTestHelper helper) {
+        if (skipWhenOff(helper, com.oculifelis.prismaticanomaly.config.Feature.BEASTS)) return;
+        var stag = helper.spawnWithNoFreeWill(com.oculifelis.prismaticanomaly.registry.ModEntities.PRISM_STAG.get(),
+                new net.minecraft.world.phys.Vec3(0.6, 2.0, 0.6));
+        Husk husk = helper.spawnWithNoFreeWill(EntityType.HUSK, new net.minecraft.world.phys.Vec3(11.4, 2.0, 11.4));
+        stag.setTarget(husk);
+        java.util.Set<java.util.UUID> thrown = new java.util.HashSet<>();
+        helper.onEachTick(() -> helper.getLevel().getEntitiesOfClass(com.oculifelis.prismaticanomaly.entity.spell.PrismaticMoteProjectile.class,
+                stag.getBoundingBox().inflate(24.0), m -> m.getOwner() == stag).forEach(m -> thrown.add(m.getUUID())));
+        helper.runAfterDelay(160, () -> {
+            helper.assertTrue(thrown.size() == 3, "expected the three prisms thrown, saw " + thrown.size());
+            stag.discard();
+            husk.discard();
+            helper.succeed();
+        });
+    }
+
+    /** The Lens Cantor locks on for two seconds, then the beam burns the target it can see. */
+    @GameTest(template = "empty", timeoutTicks = 160)
+    public static void lensCantorBurnsAfterLock(GameTestHelper helper) {
+        if (skipWhenOff(helper, com.oculifelis.prismaticanomaly.config.Feature.RIFT_CREATURES)) return;
+        helper.assertTrue(com.oculifelis.prismaticanomaly.registry.ModItems.LENS_CANTOR_SPAWN_EGG.get() != null, "no spawn egg");
+        var cantor = helper.spawnWithNoFreeWill(com.oculifelis.prismaticanomaly.registry.ModEntities.LENS_CANTOR.get(),
+                new net.minecraft.world.phys.Vec3(6.0, 2.0, 1.5));
+        Husk husk = helper.spawnWithNoFreeWill(EntityType.HUSK, new net.minecraft.world.phys.Vec3(6.0, 2.0, 10.5));
+        cantor.setTarget(husk);
+        float full = husk.getHealth();
+        boolean[] lockedUnhurt = {false};
+        helper.runAfterDelay(65, () -> lockedUnhurt[0] = cantor.isBeaming() && husk.getHealth() >= full);
+        helper.runAfterDelay(120, () -> {
+            helper.assertTrue(lockedUnhurt[0], "the beam should lock on without hurting first");
+            helper.assertTrue(husk.getHealth() < full, "the beam did not burn after the lock");
+            cantor.discard();
+            husk.discard();
+            helper.succeed();
+        });
+    }
+
+    /** A wall between the Lens Cantor and its target: no lock, no burn. */
+    @GameTest(template = "empty", timeoutTicks = 160)
+    public static void lensCantorNeedsLineOfSight(GameTestHelper helper) {
+        if (skipWhenOff(helper, com.oculifelis.prismaticanomaly.config.Feature.RIFT_CREATURES)) return;
+        for (int x = 0; x < 12; x++) for (int y = 0; y < 6; y++) helper.setBlock(x, y, 6, net.minecraft.world.level.block.Blocks.STONE);
+        var cantor = helper.spawnWithNoFreeWill(com.oculifelis.prismaticanomaly.registry.ModEntities.LENS_CANTOR.get(),
+                new net.minecraft.world.phys.Vec3(6.0, 2.0, 1.5));
+        Husk husk = helper.spawnWithNoFreeWill(EntityType.HUSK, new net.minecraft.world.phys.Vec3(6.0, 2.0, 10.5));
+        cantor.setTarget(husk);
+        float full = husk.getHealth();
+        helper.runAfterDelay(120, () -> {
+            helper.assertTrue(!cantor.isBeaming() && husk.getHealth() >= full, "the beam locked or burned through a wall");
+            cantor.discard();
+            husk.discard();
+            helper.succeed();
+        });
+    }
+
+    /** The Rift-Touched Acolyte's staff sweep hits what is in front; at half health it bursts and hits all round it. */
+    @GameTest(template = "empty", timeoutTicks = 80)
+    public static void riftTouchedSweepsThenBursts(GameTestHelper helper) {
+        if (skipWhenOff(helper, com.oculifelis.prismaticanomaly.config.Feature.RIFT_CREATURES)) return;
+        helper.assertTrue(com.oculifelis.prismaticanomaly.registry.ModItems.RIFT_TOUCHED_ACOLYTE_SPAWN_EGG.get() != null, "no spawn egg");
+        var acolyte = helper.spawnWithNoFreeWill(com.oculifelis.prismaticanomaly.registry.ModEntities.RIFT_TOUCHED_ACOLYTE.get(),
+                new net.minecraft.world.phys.Vec3(6.0, 2.0, 5.5));
+        Husk front = helper.spawnWithNoFreeWill(EntityType.HUSK, new net.minecraft.world.phys.Vec3(6.0, 2.0, 7.2));
+        Husk behind = helper.spawnWithNoFreeWill(EntityType.HUSK, new net.minecraft.world.phys.Vec3(6.0, 2.0, 3.0));
+        acolyte.moveTo(acolyte.getX(), acolyte.getY(), acolyte.getZ(), 0.0F, 0.0F);
+        acolyte.yBodyRot = 0;
+        acolyte.yHeadRot = 0;
+        acolyte.setTarget(front);
+        float full = front.getHealth();
+        acolyte.doHurtTarget(front);
+        helper.runAfterDelay(14, () -> {
+            helper.assertTrue(front.getHealth() < full, "the staff sweep missed the target in front");
+            helper.assertTrue(behind.getHealth() >= full, "the staff sweep hit behind it");
+            acolyte.hurt(helper.getLevel().damageSources().generic(), acolyte.getMaxHealth() * 0.55F);
+        });
+        helper.runAfterDelay(44, () -> {
+            helper.assertTrue(acolyte.hasBurst(), "no burst at half health");
+            helper.assertTrue(behind.getHealth() < full, "the burst did not reach behind it");
+            acolyte.discard();
+            front.discard();
+            behind.discard();
+            helper.succeed();
+        });
+    }
 }

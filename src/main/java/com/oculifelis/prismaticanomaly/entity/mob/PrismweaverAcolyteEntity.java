@@ -101,6 +101,30 @@ public class PrismweaverAcolyteEntity extends Monster {
         }
     }
 
+    /** Chance that an acolyte spawned in the world brings a Lens Cantor along. */
+    public static final float CANTOR_ESCORT_CHANCE = 0.12F;
+
+    @Override
+    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor level,
+            net.minecraft.world.DifficultyInstance difficulty, net.minecraft.world.entity.MobSpawnType spawnType,
+            @javax.annotation.Nullable net.minecraft.world.entity.SpawnGroupData data) {
+        net.minecraft.world.entity.SpawnGroupData out = super.finalizeSpawn(level, difficulty, spawnType, data);
+        if ((spawnType == net.minecraft.world.entity.MobSpawnType.NATURAL || spawnType == net.minecraft.world.entity.MobSpawnType.STRUCTURE)
+                && com.oculifelis.prismaticanomaly.registry.ModEntities.LENS_CANTOR.isBound()
+                && level.getRandom().nextFloat() < CANTOR_ESCORT_CHANCE) {
+            LensCantorEntity cantor = com.oculifelis.prismaticanomaly.registry.ModEntities.LENS_CANTOR.get().create(level.getLevel());
+            if (cantor != null) {
+                double a = level.getRandom().nextDouble() * Math.PI * 2;
+                cantor.moveTo(getX() + Math.cos(a) * 2.5, getY(), getZ() + Math.sin(a) * 2.5, getYRot(), 0);
+                if (level.noCollision(cantor)) {
+                    cantor.finalizeSpawn(level, difficulty, net.minecraft.world.entity.MobSpawnType.REINFORCEMENT, null);
+                    level.addFreshEntityWithPassengers(cantor);
+                }
+            }
+        }
+        return out;
+    }
+
     private Vec3 handPoint() {
         Vec3 look = getViewVector(1.0F);
         return new Vec3(getX() + look.x * 0.6, getEyeY() - 0.2, getZ() + look.z * 0.6);

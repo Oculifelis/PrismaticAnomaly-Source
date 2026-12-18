@@ -53,6 +53,32 @@
         }
       ]
     },
+    "prismatic_anomaly:lantern_chest_ape": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "beasts"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 3
+        }
+      ]
+    },
     "prismatic_anomaly:lumen_wisp": {
       "neoforge:conditions": [
         {
@@ -244,6 +270,58 @@
         {
           "aspect": "thaumaturge:permutatio",
           "amount": 10
+        }
+      ]
+    },
+    "prismatic_anomaly:lens_cantor": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "riftCreatures"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:humanus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 4
+        }
+      ]
+    },
+    "prismatic_anomaly:rift_touched_acolyte": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "riftCreatures"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:humanus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 4
         }
       ]
     }

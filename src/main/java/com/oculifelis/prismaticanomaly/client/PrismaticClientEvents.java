@@ -52,7 +52,6 @@ import com.oculifelis.prismaticanomaly.client.renderer.RiftJavelinRenderer;
 import com.oculifelis.prismaticanomaly.client.renderer.StarlightCanopyRenderer;
 import com.oculifelis.prismaticanomaly.client.renderer.StarshardRenderer;
 import com.oculifelis.prismaticanomaly.client.renderer.SupernovaRiftRenderer;
-import com.oculifelis.prismaticanomaly.client.renderer.WardenBeastRenderer;
 import com.oculifelis.prismaticanomaly.client.shader.PrismaticShaders;
 import com.oculifelis.prismaticanomaly.registry.ModEntities;
 import com.oculifelis.prismaticanomaly.registry.ModParticles;
@@ -127,12 +126,18 @@ public final class PrismaticClientEvents {
                 new ShaderInstance(event.getResourceProvider(), PrismaticAnomalyMod.id("prismatic_sky"), DefaultVertexFormat.POSITION),
                 PrismaticRiftSky::setShader
         );
+        event.registerShader(
+                new ShaderInstance(event.getResourceProvider(), PrismaticAnomalyMod.id("prismatic_facets_sky"), DefaultVertexFormat.POSITION),
+                FacetsSky::setShader
+        );
     }
 
     /** The rift night sky and the boss bars read their looks from client resources, so resource packs can retune them. */
     @SubscribeEvent
     public static void onRegisterReloadListeners(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener((ResourceManagerReloadListener) PrismaticRiftSky::reload);
+        event.registerReloadListener((ResourceManagerReloadListener) FacetsSky::reload);
+        event.registerReloadListener((ResourceManagerReloadListener) com.oculifelis.prismaticanomaly.client.model.KitModel::clear);
         event.registerReloadListener((ResourceManagerReloadListener) com.oculifelis.prismaticanomaly.client.gui.PrismaticBossBars::load);
         event.registerReloadListener((ResourceManagerReloadListener) com.oculifelis.prismaticanomaly.client.circle.SpellCircleCatalogue::load);
     }
@@ -219,9 +224,12 @@ public final class PrismaticClientEvents {
         entity(event, ModEntities.PRISMWEAVER_ACOLYTE, PrismweaverAcolyteRenderer::new);
         entity(event, ModEntities.REFRACTED_SENTINEL, RefractedSentinelRenderer::new);
         entity(event, ModEntities.LUMEN_WISP, LumenWispRenderer::new);
-        entity(event, ModEntities.PRISM_STAG, ctx -> new WardenBeastRenderer<>(ctx, 0.6F));
-        entity(event, ModEntities.LANTERN_APE, ctx -> new WardenBeastRenderer<>(ctx, 0.7F));
-        entity(event, ModEntities.CREST_RAPTOR, ctx -> new WardenBeastRenderer<>(ctx, 0.5F));
+        entity(event, ModEntities.LENS_CANTOR, com.oculifelis.prismaticanomaly.client.renderer.LensCantorRenderer::new);
+        entity(event, ModEntities.RIFT_TOUCHED_ACOLYTE, com.oculifelis.prismaticanomaly.client.renderer.RiftTouchedAcolyteRenderer::new);
+        entity(event, ModEntities.PRISM_STAG, com.oculifelis.prismaticanomaly.client.renderer.PrismStagRenderer::new);
+        entity(event, ModEntities.LANTERN_APE, com.oculifelis.prismaticanomaly.client.renderer.LanternApeRenderer::new);
+        entity(event, ModEntities.LANTERN_CHEST_APE, com.oculifelis.prismaticanomaly.client.renderer.LanternChestApeRenderer::new);
+        entity(event, ModEntities.CREST_RAPTOR, com.oculifelis.prismaticanomaly.client.renderer.CrestRaptorRenderer::new);
         entity(event, ModEntities.CHROMATIC_MENDING, ChromaticMendingRenderer::new);
         entity(event, ModEntities.REFRACTION_AEGIS, RefractionAegisRenderer::new);
         entity(event, ModEntities.THE_HYPERFOLD, HyperfoldBossRenderer::new);

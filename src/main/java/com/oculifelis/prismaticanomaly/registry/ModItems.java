@@ -173,12 +173,18 @@ public final class ModItems {
 
     public static final DeferredItem<Item> REFRACTED_SENTINEL_SPAWN_EGG = items(Feature.RIFT_CREATURES).register("refracted_sentinel_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.REFRACTED_SENTINEL, PrismaticPalette.ABYSSAL_VOID, PrismaticPalette.NEON_VIOLET, new Item.Properties()));
+    public static final DeferredItem<Item> LENS_CANTOR_SPAWN_EGG = items(Feature.RIFT_CREATURES).register("lens_cantor_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.LENS_CANTOR, 0x161B36, 0xE6A640, new Item.Properties()));
+    public static final DeferredItem<Item> RIFT_TOUCHED_ACOLYTE_SPAWN_EGG = items(Feature.RIFT_CREATURES).register("rift_touched_acolyte_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.RIFT_TOUCHED_ACOLYTE, 0x2A1A48, 0xF063B4, new Item.Properties()));
     public static final DeferredItem<Item> LUMEN_WISP_SPAWN_EGG = items(Feature.RIFT_CREATURES).register("lumen_wisp_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.LUMEN_WISP, PrismaticPalette.ELECTRIC_CYAN, PrismaticPalette.ASTRAL_GOLD, new Item.Properties()));
     public static final DeferredItem<Item> PRISM_STAG_SPAWN_EGG = items(Feature.BEASTS).register("prism_stag_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.PRISM_STAG, PrismaticPalette.ABYSSAL_VOID, PrismaticPalette.ELECTRIC_CYAN, new Item.Properties()));
     public static final DeferredItem<Item> LANTERN_APE_SPAWN_EGG = items(Feature.BEASTS).register("lantern_ape_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.LANTERN_APE, PrismaticPalette.ABYSSAL_VOID, PrismaticPalette.ASTRAL_GOLD, new Item.Properties()));
+    public static final DeferredItem<Item> LANTERN_CHEST_APE_SPAWN_EGG = items(Feature.BEASTS).register("lantern_chest_ape_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.LANTERN_CHEST_APE, 0xA39BAE, 0xE6A640, new Item.Properties()));
     public static final DeferredItem<Item> CREST_RAPTOR_SPAWN_EGG = items(Feature.BEASTS).register("crest_raptor_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.CREST_RAPTOR, PrismaticPalette.ABYSSAL_VOID, PrismaticPalette.FESTIVAL_MAGENTA, new Item.Properties()));
 

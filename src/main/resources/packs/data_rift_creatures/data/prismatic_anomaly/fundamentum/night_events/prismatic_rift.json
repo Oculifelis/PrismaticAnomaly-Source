@@ -14,9 +14,9 @@
     "spawn_radius": 20,
     "waves": [
       {"spawns": [{"entity": "prismatic_anomaly:lumen_wisp", "count": 4, "height": 6}]},
-      {"spawns": [{"entity": "prismatic_anomaly:lumen_wisp", "count": 3, "height": 6}, {"entity": "prismatic_anomaly:prismweaver_acolyte", "count": 2}]},
+      {"spawns": [{"entity": "prismatic_anomaly:lumen_wisp", "count": 3, "height": 6}, {"entity": "prismatic_anomaly:prismweaver_acolyte", "count": 2}, {"entity": "prismatic_anomaly:rift_touched_acolyte", "count": 1}]},
       {"spawns": [{"entity": "prismatic_anomaly:prismweaver_acolyte", "count": 3}, {"entity": "prismatic_anomaly:refracted_sentinel", "count": 1}]},
-      {"spawns": [{"entity": "prismatic_anomaly:lumen_wisp", "count": 4, "height": 6}, {"entity": "prismatic_anomaly:prismweaver_acolyte", "count": 2}, {"entity": "prismatic_anomaly:refracted_sentinel", "count": 2}]},
+      {"spawns": [{"entity": "prismatic_anomaly:lumen_wisp", "count": 4, "height": 6}, {"entity": "prismatic_anomaly:prismweaver_acolyte", "count": 2}, {"entity": "prismatic_anomaly:rift_touched_acolyte", "count": 1}, {"entity": "prismatic_anomaly:refracted_sentinel", "count": 2}]},
       {"spawns": [{"entity": "prismatic_anomaly:prismweaver_acolyte", "count": 3}, {"entity": "prismatic_anomaly:refracted_sentinel", "count": 3}]}
     ],
     "boss": {"entity": "prismatic_anomaly:the_choir_of_the_rift", "chance": 0.35, "height": 6},

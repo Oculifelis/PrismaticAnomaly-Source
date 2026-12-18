@@ -102,10 +102,13 @@ public class PrismaticAnomalyMod {
             event.put(ModEntities.PRISMWEAVER_ACOLYTE.get(), PrismweaverAcolyteEntity.createAttributes().build());
             event.put(ModEntities.REFRACTED_SENTINEL.get(), RefractedSentinelEntity.createAttributes().build());
             event.put(ModEntities.LUMEN_WISP.get(), LumenWispEntity.createAttributes().build());
+            event.put(ModEntities.LENS_CANTOR.get(), com.oculifelis.prismaticanomaly.entity.mob.LensCantorEntity.createAttributes().build());
+            event.put(ModEntities.RIFT_TOUCHED_ACOLYTE.get(), com.oculifelis.prismaticanomaly.entity.mob.RiftTouchedAcolyteEntity.createAttributes().build());
         }
         if (Feature.BEASTS.on()) {
             event.put(ModEntities.PRISM_STAG.get(), PrismStagEntity.createAttributes().build());
             event.put(ModEntities.LANTERN_APE.get(), LanternApeEntity.createAttributes().build());
+            event.put(ModEntities.LANTERN_CHEST_APE.get(), com.oculifelis.prismaticanomaly.entity.mob.LanternChestApeEntity.createAttributes().build());
             event.put(ModEntities.CREST_RAPTOR.get(), CrestRaptorEntity.createAttributes().build());
         }
     }
@@ -116,6 +119,8 @@ public class PrismaticAnomalyMod {
         event.register(ModEntities.LUMEN_WISP.get(), SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(ModEntities.PRISMWEAVER_ACOLYTE.get(), SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(ModEntities.LENS_CANTOR.get(), SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 

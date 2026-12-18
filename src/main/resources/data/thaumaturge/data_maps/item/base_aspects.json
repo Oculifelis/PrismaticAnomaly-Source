@@ -733,6 +733,32 @@
         }
       ]
     },
+    "prismatic_anomaly:lantern_chest_ape_spawn_egg": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "beasts"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 1
+        }
+      ]
+    },
     "prismatic_anomaly:locket_of_echoes": {
       "neoforge:conditions": [
         {
@@ -1704,6 +1730,58 @@
         {
           "aspect": "thaumaturge:alienis",
           "amount": 4
+        }
+      ]
+    },
+    "prismatic_anomaly:lens_cantor_spawn_egg": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "riftCreatures"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:humanus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 2
+        }
+      ]
+    },
+    "prismatic_anomaly:rift_touched_acolyte_spawn_egg": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        },
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "riftCreatures"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:humanus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 2
         }
       ]
     }

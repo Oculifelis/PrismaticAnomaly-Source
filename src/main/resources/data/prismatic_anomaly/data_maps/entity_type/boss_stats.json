@@ -94,6 +94,15 @@
             "arc_degrees": 200,
             "reach": 7,
             "windup_ticks": 25
+          },
+          "forms": {
+            "call_ticks": 110,
+            "form_ticks": 90,
+            "storm_orbit_radius": 7.0,
+            "storm_fist_radius": 3.5,
+            "giant_pound_reach": 5.0,
+            "giant_pound_radius": 3.5,
+            "storm_heart_open_height": 3.0
           }
         }
       }

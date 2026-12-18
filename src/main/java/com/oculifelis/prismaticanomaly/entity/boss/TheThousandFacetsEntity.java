@@ -50,23 +50,18 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.entity.PartEntity;
 import org.joml.Vector3f;
-import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimatableManager;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.PlayState;
-import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The Thousand Facets: a loose storm of glass shards around one heart gem. Phase 1 is the swarm, phase 2 adds shard
- * fists and waves, phase 3 is a giant built from the storm. Phases move on heart hits, not health lines. Every number
- * comes from the boss stats data map.
+ * The Thousand Facets: a heart gem in a storm of cut glass. Phase 1 is the small swarm. At phase 2 it calls crystals
+ * down from the sky and they gather into the storm, eleven blocks across, with two shard fists. At phase 3 the storm
+ * pulls together into a giant eighteen blocks tall. Each change runs for a set time (saved, so a reload or an unloaded
+ * chunk resumes it) while the boss is invulnerable. Phases move on heart hits, not health lines. Every number comes from
+ * the boss stats data map.
  */
-public class TheThousandFacetsEntity extends PrismaticBossEntity implements GeoEntity {
+public class TheThousandFacetsEntity extends PrismaticBossEntity {
     private static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(TheThousandFacetsEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> SUMMON = SynchedEntityData.defineId(TheThousandFacetsEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Byte> ATTACK = SynchedEntityData.defineId(TheThousandFacetsEntity.class, EntityDataSerializers.BYTE);
@@ -78,26 +73,15 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity implements GeoE
     private static final EntityDataAccessor<Integer> HEART_HITS = SynchedEntityData.defineId(TheThousandFacetsEntity.class, EntityDataSerializers.INT);
 
     public static final int SUMMON_TICKS = 90;
-    public static final int REFORM_TICKS = 40;
 
     public static final int NONE = 0, SPRAY = 1, ORBIT = 2, WALL = 3, FIST = 4, WAVE = 5, HEART_OPEN = 6,
             POUND = 7, RAIN = 8, SWEEP = 9;
     private static final int[][] POOLS = {{SPRAY, ORBIT, WALL}, {SPRAY, ORBIT, WALL, FIST, WAVE, HEART_OPEN}, {POUND, RAIN, SWEEP}};
 
-    private static final float SWARM_SIZE = 3.0F;
-    private static final float GIANT_WIDTH = 4.0F, GIANT_HEIGHT = 7.5F, GIANT_HEART_Y = 5.0F;
-
-    private static final RawAnimation IDLE_SWARM = RawAnimation.begin().thenLoop("animation.the_thousand_facets.idle_swarm");
-    private static final RawAnimation IDLE_FISTS = RawAnimation.begin().thenLoop("animation.the_thousand_facets.idle_fists");
-    private static final RawAnimation IDLE_GIANT = RawAnimation.begin().thenLoop("animation.the_thousand_facets.idle_giant");
-    private static final RawAnimation FORM_GIANT = RawAnimation.begin().thenPlayAndHold("animation.the_thousand_facets.form_giant");
-    private static final RawAnimation HEART_OPEN_ANIM = RawAnimation.begin().thenLoop("animation.the_thousand_facets.heart_open");
-    private static final RawAnimation POUND_ANIM = RawAnimation.begin().thenPlay("animation.the_thousand_facets.ground_pound");
-    private static final RawAnimation SWEEP_ANIM = RawAnimation.begin().thenPlay("animation.the_thousand_facets.sweep");
-    private static final RawAnimation RAIN_ANIM = RawAnimation.begin().thenPlay("animation.the_thousand_facets.shard_rain");
-    private static final RawAnimation DEATH_ANIM = RawAnimation.begin().thenPlayAndHold("animation.the_thousand_facets.death");
-
-    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+    /** Hit boxes and heart heights of the three forms, in blocks, matched to their models. */
+    public static final float SWARM_SIZE = 3.0F, SWARM_HEART_Y = 1.5F;
+    public static final float STORM_WIDTH = 6.0F, STORM_HEIGHT = 9.0F, STORM_HEART_Y = 5.0F, STORM_SHELL = 9.0F;
+    public static final float GIANT_WIDTH = 7.0F, GIANT_HEIGHT = 15.0F, GIANT_HEART_Y = 4.5F;
     private final ServerBossEvent bossEvent = new ServerBossEvent(
             Component.translatable("entity.prismatic_anomaly.the_thousand_facets"),
             BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_6);
@@ -110,6 +94,8 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity implements GeoE
     private int cooldown = 40;
     private int lastAttack = NONE;
     private int attacksSinceWindow;
+    /** An attack queued to come next (NONE for a free pick); kept in saves, and settable with /data for tests. */
+    private int nextAttack = NONE;
     private int heartTicks;
     private long lastHeartHit = Long.MIN_VALUE;
     private final List<Entity> struck = new ArrayList<>();
@@ -117,7 +103,7 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity implements GeoE
     public TheThousandFacetsEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
         this.shell = new FacetsHeartPart(this, false, SWARM_SIZE, SWARM_SIZE);
-        this.heart = new FacetsHeartPart(this, true, 1.4F, 1.4F);
+        this.heart = new FacetsHeartPart(this, true, heartSize(1), heartSize(1));
         this.parts = new FacetsHeartPart[]{shell, heart};
         // the parts take the ids right after the boss, so both sides agree on them
         setId(ENTITY_COUNTER.getAndAdd(parts.length + 1) + 1);
@@ -201,7 +187,19 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity implements GeoE
     /** 0 when a reform starts, 1 when it is done (or none is running). */
     public float reformProgress(float partialTick) {
         int left = entityData.get(REFORM);
-        return left <= 0 ? 1.0F : Math.min(1.0F, (REFORM_TICKS - left + partialTick) / REFORM_TICKS);
+        int length = reformLength(getPhase());
+        return left <= 0 ? 1.0F : Mth.clamp((length - left + partialTick) / length, 0.0F, 1.0F);
+    }
+
+    /** Ticks the change into this phase runs: the sky call for the storm, the gathering for the giant. */
+    public int reformLength(int phase) {
+        FacetsFightData.Forms forms = fight().forms();
+        return phase >= 3 ? forms.formTicks() : phase == 2 ? forms.callTicks() : 40;
+    }
+
+    /** Ticks left in the current change of form (0 when none is running). */
+    public int reformTicksLeft() {
+        return entityData.get(REFORM);
     }
 
     public float summonProgress(float partialTick) {
@@ -214,7 +212,16 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity implements GeoE
     }
 
     public Vec3 heartPosition() {
-        return getPhase() >= 3 ? position().add(0, GIANT_HEART_Y, 0) : position().add(0, getBbHeight() * 0.5, 0);
+        return position().add(0, heartHeight(getPhase()), 0);
+    }
+
+    /** Heart height above the boss's feet in each form, blocks. */
+    public static float heartHeight(int phase) {
+        return phase >= 3 ? GIANT_HEART_Y : phase == 2 ? STORM_HEART_Y : SWARM_HEART_Y;
+    }
+
+    private static float heartSize(int phase) {
+        return phase >= 3 ? 2.2F : phase == 2 ? 2.4F : 1.4F;
     }
 
     @Override
@@ -293,16 +300,29 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity implements GeoE
 
     @Override
     protected EntityDimensions getDefaultDimensions(Pose pose) {
-        if (getPhase() >= 3) return EntityDimensions.scalable(GIANT_WIDTH, GIANT_HEIGHT);
+        int phase = getPhase();
+        if (phase >= 3) return EntityDimensions.scalable(GIANT_WIDTH, GIANT_HEIGHT);
+        if (phase == 2) return EntityDimensions.scalable(STORM_WIDTH, STORM_HEIGHT);
         return super.getDefaultDimensions(pose);
     }
 
     private void moveParts() {
-        boolean giant = getPhase() >= 3;
-        shell.resize(giant ? GIANT_WIDTH : SWARM_SIZE, giant ? GIANT_HEIGHT : SWARM_SIZE);
+        int phase = getPhase();
         Vec3 h = heartPosition();
-        placePart(shell, getX(), getY(), getZ());
-        placePart(heart, h.x, h.y - 0.7, h.z);
+        float hs = heartSize(phase);
+        heart.resize(hs, hs);
+        if (phase >= 3) {
+            shell.resize(GIANT_WIDTH, GIANT_HEIGHT);
+            placePart(shell, getX(), getY(), getZ());
+        } else if (phase == 2) {
+            // the storm's hit box sits round the heart, wider than the box it moves with
+            shell.resize(STORM_SHELL, STORM_SHELL);
+            placePart(shell, h.x, h.y - STORM_SHELL * 0.5, h.z);
+        } else {
+            shell.resize(SWARM_SIZE, SWARM_SIZE);
+            placePart(shell, getX(), getY(), getZ());
+        }
+        placePart(heart, h.x, h.y - hs * 0.5, h.z);
     }
 
     private static void placePart(FacetsHeartPart part, double x, double y, double z) {
@@ -411,6 +431,7 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity implements GeoE
         applyDataMapStatsIfNeeded();
         setNoGravity(true);
 
+        if (level().isClientSide) clientFx();
         if (isSummoning()) {
             setDeltaMovement(Vec3.ZERO);
             if (!level().isClientSide) {
@@ -428,7 +449,7 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity implements GeoE
             setDeltaMovement(getDeltaMovement().scale(0.6));
             int left = entityData.get(REFORM) - 1;
             entityData.set(REFORM, left);
-            if (left % 4 == 0) sl.sendParticles(ModParticles.STAR_SPARK.get(), getX(), getY() + getBbHeight() * 0.5, getZ(), 10, 2.0, 2.0, 2.0, 0.05);
+            tickReform(sl, getPhase(), reformLength(getPhase()) - left, left);
             return;
         }
 
@@ -460,10 +481,15 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity implements GeoE
         if (phase > getPhase()) setPhase(sl, phase);
     }
 
+    /** Moves the fight on to a later form at once, with its change of form; for commands and tests. */
+    public void forcePhase(int phase) {
+        if (level() instanceof ServerLevel sl && phase > getPhase() && phase <= 3) setPhase(sl, phase);
+    }
+
     private void setPhase(ServerLevel sl, int phase) {
         entityData.set(PHASE, phase);
         entityData.set(HEART_HITS, 0);
-        entityData.set(REFORM, REFORM_TICKS);
+        entityData.set(REFORM, reformLength(phase));
         entityData.set(ATTACK, (byte) NONE);
         closeHeart();
         struck.clear();
@@ -480,6 +506,66 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity implements GeoE
             // the giant stands on the floor
             double floor = groundY(sl, getX(), getY() + 1, getZ());
             setPos(getX(), floor, getZ());
+        } else if (phase == 2) {
+            // the storm's heart rises to its own height, so the small form's heart stays where it was
+            setPos(getX(), getY() + SWARM_HEART_Y - STORM_HEART_Y + 1.5, getZ());
+        }
+        moveParts();
+    }
+
+    /**
+     * One tick of a change of form. Phase 2: the sky is called down; shards streak in from above and land in the
+     * storm, thickest at the middle of the call. Phase 3: the storm folds in on the heart and the giant stands up,
+     * shaking the ground when its feet land.
+     */
+    private void tickReform(ServerLevel sl, int phase, int age, int left) {
+        Vec3 h = heartPosition();
+        int length = reformLength(phase);
+        if (phase == 2) {
+            float t = age / (float) length;
+            int count = (int) (2 + 10 * Math.sin(Math.PI * Mth.clamp(t, 0, 1)));
+            for (int i = 0; i < count; i++) {
+                double a = random.nextDouble() * Math.PI * 2;
+                double r = 2 + random.nextDouble() * 6;
+                double x = h.x + Math.cos(a) * r, z = h.z + Math.sin(a) * r;
+                sl.sendParticles(ModParticles.STAR_SPARK.get(), x, h.y + 6 + random.nextDouble() * 18, z, 0, 0, -1.6, 0, 1.0);
+            }
+            if (age % 6 == 0) sl.sendParticles(ModParticles.NEON_RUNE.get(), h.x, h.y, h.z, 6, 3.5, 3.5, 3.5, 0.05);
+            if (age == length / 3 || age == length * 2 / 3) cue(sl, h, SoundEvents.AMETHYST_CLUSTER_BREAK, 2.4F, 0.6F + age / (float) length);
+            if (left == 0) {
+                cue(sl, h, SoundEvents.GLASS_BREAK, 2.4F, 0.5F);
+                sl.sendParticles(ModParticles.STAR_SPARK.get(), h.x, h.y, h.z, 90, 4.0, 4.0, 4.0, 0.35);
+            }
+        } else if (phase >= 3) {
+            if (age % 3 == 0) sl.sendParticles(ModParticles.STAR_SPARK.get(), h.x, h.y + 3, h.z, 14, 5.0, 5.0, 5.0, 0.12);
+            if (age == length * 2 / 3) {
+                cue(sl, position(), SoundEvents.GENERIC_EXPLODE.value(), 1.6F, 0.6F);
+                cue(sl, position(), SoundEvents.AMETHYST_BLOCK_BREAK, 2.4F, 0.5F);
+                sl.sendParticles(ModParticles.STAR_SPARK.get(), getX(), getY() + 0.2, getZ(), 80, 4.0, 0.2, 4.0, 0.3);
+            }
+        } else if (left % 4 == 0) {
+            sl.sendParticles(ModParticles.STAR_SPARK.get(), h.x, h.y, h.z, 10, 2.0, 2.0, 2.0, 0.05);
+        }
+    }
+
+    /** Glints and grit round the glass, on the client only (no packets): the storm and giant shed light as they move. */
+    private void clientFx() {
+        if (isDeadOrDying() || isSummoning()) return;
+        int phase = getPhase();
+        Vec3 h = heartPosition();
+        float spread = phase >= 3 ? 5.0F : phase == 2 ? 5.5F : 1.8F;
+        int n = phase == 1 ? 1 : 3;
+        for (int i = 0; i < n; i++) {
+            double x = h.x + (random.nextDouble() - 0.5) * 2 * spread;
+            double y = (phase >= 3 ? getY() + random.nextDouble() * GIANT_HEIGHT : h.y + (random.nextDouble() - 0.5) * 2 * spread * 0.8);
+            double z = h.z + (random.nextDouble() - 0.5) * 2 * spread;
+            level().addParticle(ModParticles.STAR_SPARK.get(), x, y, z, 0, -0.02, 0);
+        }
+        if (phase >= 2 && tickCount % 2 == 0) {
+            // grit drifting down off the glass
+            double x = h.x + (random.nextDouble() - 0.5) * 2 * spread;
+            double z = h.z + (random.nextDouble() - 0.5) * 2 * spread;
+            level().addParticle(ModParticles.NEON_RUNE.get(), x, h.y + (random.nextDouble() - 0.3) * spread, z, 0, -0.06, 0);
         }
     }
 
@@ -498,12 +584,14 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity implements GeoE
             faceTowards(target.position());
             return;
         }
-        double dist = distanceTo(target);
-        Vec3 desired = target.position().add(0, 3.5, 0);
+        boolean storm = getPhase() == 2;
+        double dist = storm ? horizontal(target.position(), position()) : distanceTo(target);
+        // the small swarm hangs over the target; the storm hangs low so its heart sits six blocks up
+        Vec3 desired = target.position().add(0, storm ? 1.0 : 3.5, 0);
         Vec3 delta = desired.subtract(position());
-        if (dist > 13.0) {
+        if (dist > (storm ? 18.0 : 13.0)) {
             setDeltaMovement(getDeltaMovement().lerp(delta.normalize().scale(0.3), 0.1));
-        } else if (dist < 5.0) {
+        } else if (dist < (storm ? 8.0 : 5.0)) {
             setDeltaMovement(getDeltaMovement().lerp(delta.normalize().scale(-0.2).add(0, 0.08, 0), 0.1));
         } else {
             double orbit = tickCount * 0.035;
@@ -525,13 +613,18 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity implements GeoE
         int phase = getPhase();
         int[] pool = POOLS[phase - 1];
         int pick;
-        if (phase == 2 && attacksSinceWindow >= 4 && lastAttack != HEART_OPEN) {
+        boolean queued = false;
+        for (int a : pool) queued |= a == nextAttack;
+        if (queued) {
+            pick = nextAttack;
+        } else if (phase == 2 && attacksSinceWindow >= 4 && lastAttack != HEART_OPEN) {
             // Heart Open is the only way in during phase 2, so it never stays away long
             pick = HEART_OPEN;
         } else {
             do pick = pool[random.nextInt(pool.length)]; while (pick == lastAttack && pool.length > 1);
         }
         lastAttack = pick;
+        nextAttack = NONE;
         struck.clear();
         Vec3 aim = target.position();
         if (pick == RAIN || pick == FIST || pick == WALL) aim = new Vec3(aim.x, groundY(sl, aim.x, aim.y + 0.5, aim.z), aim.z);
@@ -587,7 +680,12 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity implements GeoE
         FacetsFightData f = fight();
         Vec3 pos = attackPos();
         boolean holdStill = attack == HEART_OPEN || attack == POUND || attack == SWEEP || attack == RAIN || attack == FIST;
-        if (holdStill || target == null) setDeltaMovement(getDeltaMovement().scale(0.7));
+        if (attack == HEART_OPEN && getPhase() == 2) {
+            // the storm sinks so its bared heart comes down to reach
+            double floor = groundY(sl, getX(), getY() + STORM_HEART_Y, getZ());
+            double want = floor + f.forms().stormHeartOpenHeight() - STORM_HEART_Y;
+            setDeltaMovement(getDeltaMovement().scale(0.5).add(0, (want - getY()) * 0.08, 0));
+        } else if (holdStill || target == null) setDeltaMovement(getDeltaMovement().scale(0.7));
         else moveAround(target);
         if (getPhase() >= 3) faceTowards(pos);
 
@@ -597,15 +695,17 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity implements GeoE
             }
             case ORBIT -> {
                 FacetsFightData.Orbit orbit = f.orbitGrind();
-                // the swarm tightens around the target as it grinds
+                boolean storm = getPhase() == 2;
+                float radius = storm ? f.forms().stormOrbitRadius() : orbit.radius();
+                // the swarm tightens around the target as it grinds; the storm drifts over it
                 if (target != null) {
-                    Vec3 to = target.position().add(0, 0.5, 0).subtract(position());
-                    if (to.length() > 1.0) setDeltaMovement(getDeltaMovement().lerp(to.normalize().scale(0.22), 0.15));
+                    Vec3 to = target.position().add(0, storm ? 1.0 : 0.5, 0).subtract(position());
+                    if (to.length() > 1.0) setDeltaMovement(getDeltaMovement().lerp(to.normalize().scale(storm ? 0.14 : 0.22), 0.15));
                 }
                 if (age > 0 && age % orbit.intervalTicks() == 0) {
-                    Vec3 c = position().add(0, getBbHeight() * 0.5, 0);
-                    for (LivingEntity e : victims(new AABB(c, c).inflate(orbit.radius()))) {
-                        if (e.distanceToSqr(c) <= orbit.radius() * orbit.radius()) strike(e, orbit.damage());
+                    Vec3 c = heartPosition();
+                    for (LivingEntity e : victims(new AABB(c, c).inflate(radius))) {
+                        if (e.getBoundingBox().getCenter().distanceToSqr(c) <= radius * radius) strike(e, orbit.damage());
                     }
                     cue(sl, c, SoundEvents.AMETHYST_CLUSTER_HIT, 1.6F, 0.9F + random.nextFloat() * 0.3F);
                 }
@@ -615,15 +715,16 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity implements GeoE
             }
             case FIST -> {
                 FacetsFightData.Fist fist = f.facetFist();
+                float radius = fistRadius();
                 if (age < fist.windupTicks() && age % 5 == 0) {
-                    sl.sendParticles(ModParticles.STAR_SPARK.get(), pos.x, pos.y + 0.2, pos.z, 6, fist.radius() * 0.5, 0.05, fist.radius() * 0.5, 0.0);
+                    sl.sendParticles(ModParticles.STAR_SPARK.get(), pos.x, pos.y + 0.2, pos.z, 6, radius * 0.5, 0.05, radius * 0.5, 0.0);
                 }
                 if (age == fist.windupTicks()) {
                     cue(sl, pos, SoundEvents.GLASS_BREAK, 2.2F, 0.55F);
                     cue(sl, pos, SoundEvents.AMETHYST_BLOCK_BREAK, 2.2F, 0.6F);
-                    sl.sendParticles(ModParticles.STAR_SPARK.get(), pos.x, pos.y + 0.4, pos.z, 40, fist.radius() * 0.5, 0.3, fist.radius() * 0.5, 0.2);
-                    for (LivingEntity e : victims(new AABB(pos, pos).inflate(fist.radius(), 2.5, fist.radius()))) {
-                        if (horizontal(e.position(), pos) <= fist.radius() && e.getY() - pos.y < 2.5) strike(e, fist.damage());
+                    sl.sendParticles(ModParticles.STAR_SPARK.get(), pos.x, pos.y + 0.4, pos.z, 40, radius * 0.5, 0.3, radius * 0.5, 0.2);
+                    for (LivingEntity e : victims(new AABB(pos, pos).inflate(radius, 2.5, radius))) {
+                        if (horizontal(e.position(), pos) <= radius && e.getY() - pos.y < 2.5) strike(e, fist.damage());
                     }
                 }
             }
@@ -648,14 +749,13 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity implements GeoE
             case POUND -> {
                 FacetsFightData.Pound pound = f.groundPound();
                 if (age == 20) {
-                    Vec3 forward = Vec3.directionFromRotation(0, getYRot());
-                    Vec3 slam = position().add(forward.scale(3.0));
-                    slam = new Vec3(slam.x, groundY(sl, slam.x, getY() + 1, slam.z), slam.z);
+                    Vec3 slam = poundPoint();
+                    float radius = f.forms().giantPoundRadius();
                     cue(sl, slam, SoundEvents.GLASS_BREAK, 2.6F, 0.45F);
                     cue(sl, slam, ModSounds.SUPERNOVA_DETONATE.get(), 1.4F, 1.4F);
-                    sl.sendParticles(ModParticles.STAR_SPARK.get(), slam.x, slam.y + 0.3, slam.z, 50, 1.5, 0.2, 1.5, 0.3);
-                    for (LivingEntity e : victims(new AABB(slam, slam).inflate(3.0, 2.5, 3.0))) {
-                        if (horizontal(e.position(), slam) <= 3.0) strike(e, pound.damage());
+                    sl.sendParticles(ModParticles.STAR_SPARK.get(), slam.x, slam.y + 0.3, slam.z, 60, radius * 0.5, 0.2, radius * 0.5, 0.3);
+                    for (LivingEntity e : victims(new AABB(slam, slam).inflate(radius, 2.5, radius))) {
+                        if (horizontal(e.position(), slam) <= radius) strike(e, pound.damage());
                     }
                     sl.addFreshEntity(new FacetShockwaveEntity(sl, this, slam, pound.ringDamage(), pound.ringRadius(), pound.ringSpeed()));
                 }
@@ -693,6 +793,18 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity implements GeoE
             }
             default -> {}
         }
+    }
+
+    /** The fist slam's reach: wider for the storm's big fists. */
+    public float fistRadius() {
+        return getPhase() == 2 ? fight().forms().stormFistRadius() : fight().facetFist().radius();
+    }
+
+    /** Where the giant's fists land in a ground pound, on the floor in front of it. */
+    public Vec3 poundPoint() {
+        Vec3 forward = Vec3.directionFromRotation(0, getYRot());
+        Vec3 slam = position().add(forward.scale(fight().forms().giantPoundReach()));
+        return new Vec3(slam.x, groundY(level(), slam.x, getY() + 1, slam.z), slam.z);
     }
 
     private void spray(ServerLevel sl, LivingEntity target, FacetsFightData.Spray spray) {
@@ -794,6 +906,8 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity implements GeoE
         tag.putInt("Summon", entityData.get(SUMMON));
         tag.putInt("HeartHits", heartHits());
         tag.putInt("AttacksSinceWindow", attacksSinceWindow);
+        tag.putInt("Reform", entityData.get(REFORM));
+        if (nextAttack != NONE) tag.putInt("NextAttack", nextAttack);
     }
 
     @Override
@@ -806,35 +920,11 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity implements GeoE
         entityData.set(SUMMON, Mth.clamp(tag.getInt("Summon"), 0, SUMMON_TICKS));
         entityData.set(HEART_HITS, Math.max(0, tag.getInt("HeartHits")));
         attacksSinceWindow = Math.max(0, tag.getInt("AttacksSinceWindow"));
+        // a change of form cut off by a save or an unloaded chunk picks up where it stopped
+        entityData.set(REFORM, Mth.clamp(tag.getInt("Reform"), 0, reformLength(phase)));
+        nextAttack = Mth.clamp(tag.getInt("NextAttack"), NONE, SWEEP);
+        refreshDimensions();
+        moveParts();
         if (hasCustomName()) bossEvent.setName(getDisplayName());
-    }
-
-    // ---------------------------------------------------------------- animation
-
-    @Override
-    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "main_controller", 4, state -> {
-            if (isDeadOrDying()) return PlayState.STOP;
-            int phase = getPhase();
-            if (isReforming() && phase >= 3) return state.setAndContinue(FORM_GIANT);
-            if (heartState() == 2) return state.setAndContinue(HEART_OPEN_ANIM);
-            if (phase >= 3) {
-                return switch (attack()) {
-                    case POUND -> state.setAndContinue(POUND_ANIM);
-                    case SWEEP -> state.setAndContinue(SWEEP_ANIM);
-                    case RAIN -> state.setAndContinue(RAIN_ANIM);
-                    default -> state.setAndContinue(IDLE_GIANT);
-                };
-            }
-            return state.setAndContinue(phase == 2 ? IDLE_FISTS : IDLE_SWARM);
-        }));
-        controllers.add(new AnimationController<>(this, "death_controller", 0, state ->
-                isDeadOrDying() ? state.setAndContinue(DEATH_ANIM) : PlayState.STOP)
-                .setAnimationSpeedHandler(boss -> 90.0 / blastTick()));
-    }
-
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
     }
 }
