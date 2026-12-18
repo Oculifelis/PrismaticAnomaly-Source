@@ -323,4 +323,107 @@ public class PrismaticGameTests {
         player.discard();
         helper.succeed();
     }
+
+    /**
+     * Entity types that two groups share exist while either group is on: the Refraction Aegis a Refracted Sentinel
+     * raises, and the shard fist the Facet Gauntlets throw. Builds one of each, which threw with only one group on.
+     */
+    @GameTest(template = "empty", timeoutTicks = 20)
+    public static void sharedEntityTypesExist(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        Husk husk = helper.spawnWithNoFreeWill(EntityType.HUSK, new net.minecraft.world.phys.Vec3(2.5, 2.0, 2.5));
+        if (com.oculifelis.prismaticanomaly.config.Feature.RIFT_CREATURES.on() || com.oculifelis.prismaticanomaly.config.Feature.DEFENSE_SPELLS.on()) {
+            helper.assertTrue(com.oculifelis.prismaticanomaly.registry.ModEntities.REFRACTION_AEGIS.isBound(), "Refraction Aegis type missing");
+            new com.oculifelis.prismaticanomaly.entity.spell.RefractionAegisEntity(level, husk, 0.0F).discard();
+        }
+        if (com.oculifelis.prismaticanomaly.config.Feature.WEAPONS.on() || com.oculifelis.prismaticanomaly.config.Feature.BOSSES.on()) {
+            helper.assertTrue(com.oculifelis.prismaticanomaly.registry.ModEntities.FACET_SHARD.isBound(), "facet shard type missing");
+            new com.oculifelis.prismaticanomaly.entity.spell.FacetShardProjectile(level, husk, 2.0F, true, 10).discard();
+        }
+        husk.discard();
+        helper.succeed();
+    }
+
+    /** Prismatic Blink down a two-block tunnel lands with the whole body in the air, and aimed at the floor lands on it. */
+    @GameTest(template = "empty", timeoutTicks = 20)
+    public static void blinkLandsWithRoomForTheBody(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        for (int x = 0; x <= 9; x++) {
+            for (int z = 1; z <= 3; z++) {
+                helper.setBlock(new net.minecraft.core.BlockPos(x, 1, z), net.minecraft.world.level.block.Blocks.STONE);
+                helper.setBlock(new net.minecraft.core.BlockPos(x, 4, z), net.minecraft.world.level.block.Blocks.STONE);
+            }
+        }
+        Husk husk = helper.spawnWithNoFreeWill(EntityType.HUSK, new net.minecraft.world.phys.Vec3(1.5, 2.0, 2.5));
+        net.minecraft.world.phys.Vec3 eye = husk.getEyePosition();
+        net.minecraft.world.phys.Vec3 ahead = com.oculifelis.prismaticanomaly.spell.PrismaticBlinkSpell.landing(level, husk, eye, eye.add(5.0, 0.0, 0.0));
+        helper.assertTrue(level.noCollision(husk, husk.getDimensions(husk.getPose()).makeBoundingBox(ahead)), "tunnel blink lands inside a block at " + ahead);
+        helper.assertTrue(Math.abs(ahead.y - husk.getY()) < 0.01, "tunnel blink changed height: " + ahead.y + " from " + husk.getY());
+        net.minecraft.world.phys.Vec3 floor = helper.absoluteVec(new net.minecraft.world.phys.Vec3(5.5, 2.05, 2.5));
+        net.minecraft.world.phys.Vec3 down = com.oculifelis.prismaticanomaly.spell.PrismaticBlinkSpell.landing(level, husk, eye, floor);
+        helper.assertTrue(level.noCollision(husk, husk.getDimensions(husk.getPose()).makeBoundingBox(down)), "floor blink lands inside a block at " + down);
+        helper.assertTrue(down.y >= husk.getY() - 0.01, "floor blink sank into the floor: " + down.y);
+        husk.discard();
+        helper.succeed();
+    }
+
+    /** Every Thousand Facets bag holds exactly one unique reward while weapons or accessories are on. */
+    @GameTest(template = "empty", timeoutTicks = 20)
+    public static void facetsBagAlwaysHoldsOneUnique(GameTestHelper helper) {
+        if (skipWhenOff(helper, com.oculifelis.prismaticanomaly.config.Feature.BOSSES)) return;
+        if (!com.oculifelis.prismaticanomaly.config.Feature.WEAPONS.on() && !com.oculifelis.prismaticanomaly.config.Feature.ACCESSORIES.on()) {
+            helper.succeed();
+            return;
+        }
+        ServerLevel level = helper.getLevel();
+        net.minecraft.world.level.storage.loot.LootTable table = level.getServer().reloadableRegistries().getLootTable(
+                net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE,
+                        com.oculifelis.prismaticanomaly.PrismaticAnomalyMod.id("entities/the_thousand_facets")));
+        java.util.Set<String> uniques = java.util.Set.of("facet_gauntlets", "facet_shards", "heart_of_a_thousand_facets");
+        for (int roll = 0; roll < 60; roll++) {
+            net.minecraft.world.level.storage.loot.LootParams params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                    .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.EMPTY);
+            long found = table.getRandomItems(params).stream()
+                    .map(st -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItem()))
+                    .filter(id -> id.getNamespace().equals("prismatic_anomaly") && uniques.contains(id.getPath()))
+                    .count();
+            helper.assertTrue(found == 1, "roll " + roll + " gave " + found + " unique rewards");
+        }
+        helper.succeed();
+    }
+
+    /** A rift creature left when the rift closes goes back to normal despawning and stops counting as a rift mob. */
+    @GameTest(template = "empty", timeoutTicks = 20)
+    public static void riftCreaturesReleasedAfterRift(GameTestHelper helper) {
+        Husk husk = helper.spawnWithNoFreeWill(EntityType.HUSK, new net.minecraft.world.phys.Vec3(2.5, 2.0, 2.5));
+        husk.setPersistenceRequired();
+        husk.addTag(com.oculifelis.prismaticanomaly.rift.PrismaticRift.TAG);
+        com.oculifelis.prismaticanomaly.rift.PrismaticRift.release(husk);
+        helper.assertFalse(husk.isPersistenceRequired(), "rift creature still kept forever");
+        helper.assertFalse(husk.getTags().contains(com.oculifelis.prismaticanomaly.rift.PrismaticRift.TAG), "rift tag left on");
+        husk.discard();
+        helper.succeed();
+    }
+
+    /** Drinking one of a stack with a full inventory drops the empty bottle instead of losing it. */
+    @GameTest(template = "empty", timeoutTicks = 20)
+    public static void drinkDropsBottleWhenFull(GameTestHelper helper) {
+        ServerPlayer player = testPlayer(helper);
+        player.setGameMode(GameType.SURVIVAL);
+        player.moveTo(helper.absoluteVec(new net.minecraft.world.phys.Vec3(2.5, 2.0, 2.5)));
+        net.minecraft.world.entity.player.Inventory inv = player.getInventory();
+        for (int i = 0; i < inv.items.size(); i++) {
+            inv.items.set(i, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIRT, 64));
+        }
+        net.minecraft.world.item.ItemStack drink = new net.minecraft.world.item.ItemStack(com.oculifelis.prismaticanomaly.registry.ModItems.ELIXIR_OF_REFRACTION.get(), 2);
+        inv.items.set(inv.selected, drink);
+        net.minecraft.world.item.ItemStack left = drink.getItem().finishUsingItem(drink, helper.getLevel(), player);
+        helper.assertTrue(left.getCount() == 1, "expected one drink left, got " + left.getCount());
+        var bottles = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                player.getBoundingBox().inflate(4.0), e -> e.getItem().is(net.minecraft.world.item.Items.GLASS_BOTTLE));
+        helper.assertTrue(bottles.size() == 1, "expected one dropped bottle, found " + bottles.size());
+        bottles.forEach(net.minecraft.world.entity.Entity::discard);
+        player.discard();
+        helper.succeed();
+    }
 }

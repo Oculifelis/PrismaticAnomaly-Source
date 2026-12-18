@@ -11,6 +11,11 @@ import net.minecraft.server.packs.repository.PackSource;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
@@ -37,6 +42,30 @@ public record FeatureCondition(Feature feature) implements ICondition {
         CONDITIONS.register("feature", () -> CODEC);
     }
 
+    private static final DeferredRegister<LootItemConditionType> LOOT_CONDITIONS =
+            DeferredRegister.create(Registries.LOOT_CONDITION_TYPE, PrismaticAnomalyMod.MOD_ID);
+
+    /**
+     * The same check as a loot condition, {@code {"condition": "prismatic_anomaly:feature", "feature": "weapons"}}, for
+     * pool entries: an entry whose group is off is left out of the pick, so the roll lands on one that is on.
+     */
+    public record Loot(Feature feature) implements LootItemCondition {
+        public static final MapCodec<Loot> CODEC = FEATURE_CODEC.fieldOf("feature").xmap(Loot::new, Loot::feature);
+
+        @Override
+        public boolean test(LootContext context) {
+            return this.feature.on();
+        }
+
+        @Override
+        public LootItemConditionType getType() {
+            return LOOT_TYPE.get();
+        }
+    }
+
+    public static final DeferredHolder<LootItemConditionType, LootItemConditionType> LOOT_TYPE =
+            LOOT_CONDITIONS.register("feature", () -> new LootItemConditionType(Loot.CODEC));
+
     @Override
     public boolean test(IContext context) {
         return this.feature.on();
@@ -49,6 +78,7 @@ public record FeatureCondition(Feature feature) implements ICondition {
 
     public static void register(IEventBus modBus) {
         CONDITIONS.register(modBus);
+        LOOT_CONDITIONS.register(modBus);
         modBus.addListener(FeatureCondition::addPacks);
     }
 

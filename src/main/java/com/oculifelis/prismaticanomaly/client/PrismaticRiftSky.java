@@ -188,8 +188,13 @@ public final class PrismaticRiftSky {
             flash = 0;
             return;
         }
-        if (mc.level.getGameTime() % 5 == 0 || !wanted) {
-            wanted = PrismaticClientConfig.SKY_TINT_ENABLED.get() && (riftNight() || bossNearby(mc));
+        // the rift night is checked every tick; the boss search walks every loaded entity, so only every fifth tick
+        if (!PrismaticClientConfig.SKY_TINT_ENABLED.get()) {
+            wanted = false;
+        } else if (riftNight()) {
+            wanted = true;
+        } else if (mc.level.getGameTime() % 5 == 0) {
+            wanted = bossNearby(mc);
         }
         // eased both ways over fade_seconds, a little per tick, so the sky never pops in
         float step = 1.0F / (20.0F * settings.fadeSeconds());

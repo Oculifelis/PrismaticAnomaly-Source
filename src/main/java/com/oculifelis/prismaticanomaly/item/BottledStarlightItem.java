@@ -44,7 +44,10 @@ public class BottledStarlightItem extends Item {
         if (entity instanceof Player player && !player.getAbilities().instabuild) {
             stack.shrink(1);
             if (stack.isEmpty()) return new ItemStack(Items.GLASS_BOTTLE);
-            player.getInventory().add(new ItemStack(Items.GLASS_BOTTLE));
+            ItemStack bottle = new ItemStack(Items.GLASS_BOTTLE);
+            if (!player.getInventory().add(bottle) && !level.isClientSide) {
+                player.drop(bottle, false);
+            }
         }
         return stack;
     }

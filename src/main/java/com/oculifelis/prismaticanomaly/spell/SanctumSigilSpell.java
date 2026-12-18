@@ -80,7 +80,7 @@ public class SanctumSigilSpell extends AbstractPrismaticSpell {
     }
 
     private float getScaledDamage(int spellLevel, LivingEntity caster) {
-        return getSpellPower(spellLevel, caster);
+        return getScaledDamage(spellLevel, caster, 1.0F);
     }
 
     @Override

@@ -1,13 +1,18 @@
 package com.oculifelis.prismaticanomaly.rift;
 
+import com.fundamentum.moon.Moons;
 import com.fundamentum.moon.NightEvent;
 import com.fundamentum.moon.NightEvents;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.oculifelis.prismaticanomaly.entity.boss.PrismaticBossEntity;
 import com.oculifelis.prismaticanomaly.entity.spell.PrismaticRiftEntity;
+import com.oculifelis.prismaticanomaly.mixin.MobAccessor;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,11 +25,14 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.phys.AABB;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.List;
 
 /**
  * The Prismatic Rift night event ({@code fundamentum/night_events/prismatic_rift.json}). While it runs, a rift hangs over
@@ -38,17 +46,59 @@ public final class PrismaticRift implements NightEvents.Listener {
 
     private record State(int waves, long next) {}
 
-    private static final Map<String, State> STATE = new ConcurrentHashMap<>();
+    /**
+     * Wave progress, saved with the level so a restart mid-event carries on from the next wave. {@code run} names the
+     * event run it belongs to (its end time, or the night for one that lasts until dawn), so a later run starts fresh.
+     */
+    static final class WaveData extends SavedData {
+        static final String NAME = "prismatic_anomaly_rift";
+        static final SavedData.Factory<WaveData> FACTORY = new SavedData.Factory<>(WaveData::new, WaveData::load, null);
+
+        String run = "";
+        State state;
+
+        static WaveData load(CompoundTag tag, HolderLookup.Provider registries) {
+            WaveData d = new WaveData();
+            d.run = tag.getString("run");
+            if (tag.contains("waves")) {
+                d.state = new State(tag.getInt("waves"), tag.getLong("next"));
+            }
+            return d;
+        }
+
+        @Override
+        public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+            tag.putString("run", this.run);
+            if (this.state != null) {
+                tag.putInt("waves", this.state.waves());
+                tag.putLong("next", this.state.next());
+            }
+            return tag;
+        }
+
+        void set(String run, State state) {
+            this.run = run;
+            this.state = state;
+            setDirty();
+        }
+    }
 
     private PrismaticRift() {
     }
 
     public static void init() {
         NightEvents.addListener(new PrismaticRift());
+        NeoForge.EVENT_BUS.addListener(PrismaticRift::onJoin);
     }
 
-    private static String key(ServerLevel level) {
-        return level.dimension().location().toString();
+    private static WaveData data(ServerLevel level) {
+        return level.getDataStorage().computeIfAbsent(WaveData.FACTORY, WaveData.NAME);
+    }
+
+    /** Which run of the event is up: its end time when timed, else tonight's night number. */
+    private static String run(ServerLevel level) {
+        long left = NightEvents.ticksLeft(level);
+        return left >= 0 ? "t" + (level.getServer().overworld().getGameTime() + left) : "n" + Moons.tonight(level);
     }
 
     public static boolean isActive(ServerLevel level) {
@@ -57,7 +107,7 @@ public final class PrismaticRift implements NightEvents.Listener {
 
     /** Waves spawned so far on this level. */
     public static int wave(ServerLevel level) {
-        State s = STATE.get(key(level));
+        State s = data(level).state;
         return s == null ? 0 : s.waves();
     }
 
@@ -84,7 +134,12 @@ public final class PrismaticRift implements NightEvents.Listener {
         if (!event.id().equals(EVENT)) {
             return;
         }
-        STATE.put(key(level), new State(0, level.getGameTime() + intOr(rift(event), "first_wave_delay", 200)));
+        WaveData data = data(level);
+        String run = run(level);
+        // Fundamentum tells listeners again after a restart; the same run keeps its saved waves.
+        if (data.state == null || !run.equals(data.run)) {
+            data.set(run, new State(0, level.getGameTime() + intOr(rift(event), "first_wave_delay", 200)));
+        }
         for (ServerPlayer p : level.players()) {
             ensureRift(level, p);
         }
@@ -94,13 +149,16 @@ public final class PrismaticRift implements NightEvents.Listener {
         if (p.isSpectator()) {
             return;
         }
-        AABB box = p.getBoundingBox().inflate(96.0, 128.0, 96.0);
-        for (PrismaticRiftEntity e : level.getEntitiesOfClass(PrismaticRiftEntity.class, box)) {
-            if (p.getUUID().equals(e.getAnchor())) {
-                return;
-            }
+        // Every loaded rift of this player, wherever it is: keep one, close any extra.
+        List<? extends PrismaticRiftEntity> mine = level.getEntities(EntityTypeTest.forClass(PrismaticRiftEntity.class),
+                e -> !e.isClosing() && p.getUUID().equals(e.getAnchor()));
+        if (mine.isEmpty()) {
+            level.addFreshEntity(new PrismaticRiftEntity(level, p));
+            return;
         }
-        level.addFreshEntity(new PrismaticRiftEntity(level, p));
+        for (int i = 1; i < mine.size(); i++) {
+            mine.get(i).close();
+        }
     }
 
     @Override
@@ -113,7 +171,12 @@ public final class PrismaticRift implements NightEvents.Listener {
         }
         JsonObject rift = rift(event);
         JsonArray waves = rift.has("waves") ? rift.getAsJsonArray("waves") : new JsonArray();
-        State state = STATE.computeIfAbsent(key(level), k -> new State(0, level.getGameTime()));
+        WaveData data = data(level);
+        String run = run(level);
+        if (data.state == null || !run.equals(data.run)) {
+            data.set(run, new State(0, level.getGameTime()));
+        }
+        State state = data.state;
         if (state.waves() >= waves.size() || level.getGameTime() < state.next()) {
             return;
         }
@@ -146,7 +209,7 @@ public final class PrismaticRift implements NightEvents.Listener {
             }
         }
         if (eligiblePlayer && (spawned || !attemptedSpawn)) {
-            STATE.put(key(level), new State(state.waves() + 1, level.getGameTime() + intOr(rift, "wave_ticks", 600)));
+            data.set(run, new State(state.waves() + 1, level.getGameTime() + intOr(rift, "wave_ticks", 600)));
         }
     }
 
@@ -210,7 +273,27 @@ public final class PrismaticRift implements NightEvents.Listener {
     @Override
     public void onEnd(ServerLevel level, NightEvent event, String outcome) {
         if (event.id().equals(EVENT)) {
-            STATE.remove(key(level));
+            data(level).set("", null);
+            // The rift is closed: its creatures become ordinary mobs that may despawn, so they do not pile up.
+            for (Mob mob : level.getEntities(EntityTypeTest.forClass(Mob.class), m -> m.getTags().contains(TAG))) {
+                release(mob);
+            }
         }
+    }
+
+    /** A rift creature saved during an event and loaded again after it ended is let go the same way. */
+    private static void onJoin(EntityJoinLevelEvent event) {
+        if (event.loadedFromDisk() && event.getEntity() instanceof Mob mob && mob.getTags().contains(TAG)
+                && event.getLevel() instanceof ServerLevel level && !isActive(level)) {
+            release(mob);
+        }
+    }
+
+    public static void release(Mob mob) {
+        mob.removeTag(TAG);
+        if (mob instanceof PrismaticBossEntity || mob.getType().is(Tags.EntityTypes.BOSSES)) {
+            return;
+        }
+        ((MobAccessor) mob).prismatic_anomaly$setPersistenceRequired(false);
     }
 }

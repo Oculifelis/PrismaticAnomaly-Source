@@ -22,6 +22,12 @@
         },
         {
           "type": "minecraft:loot_table",
+          "conditions": [
+            {
+              "condition": "prismatic_anomaly:feature",
+              "feature": "bosses"
+            }
+          ],
           "weight": 1,
           "value": {
             "pools": [

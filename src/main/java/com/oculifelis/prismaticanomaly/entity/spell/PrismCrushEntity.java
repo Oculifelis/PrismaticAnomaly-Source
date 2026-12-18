@@ -9,7 +9,11 @@ import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerEntity;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -213,13 +217,27 @@ public class PrismCrushEntity extends Entity {
 
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
+        if (tag.contains("Age")) tickCount = tag.getInt("Age");
         if (tag.contains("Damage")) damage = tag.getFloat("Damage");
         if (tag.hasUUID("Owner")) ownerUuid = tag.getUUID("Owner");
     }
 
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
+        tag.putInt("Age", tickCount);
         tag.putFloat("Damage", damage);
         if (ownerUuid != null) tag.putUUID("Owner", ownerUuid);
+    }
+
+    /** The crush's age rides in the spawn packet, so a client that starts seeing it late joins the same moment. */
+    @Override
+    public Packet<ClientGamePacketListener> getAddEntityPacket(ServerEntity serverEntity) {
+        return new ClientboundAddEntityPacket(this, serverEntity, tickCount);
+    }
+
+    @Override
+    public void recreateFromPacket(ClientboundAddEntityPacket packet) {
+        super.recreateFromPacket(packet);
+        tickCount = Math.max(0, packet.getData());
     }
 }

@@ -45,6 +45,17 @@ public class PrismaticRiftEntity extends Entity {
         return this.anchor;
     }
 
+    /** Starts the fade-out now, for a second rift found over the same player. */
+    public void close() {
+        if (this.entityData.get(FADE) <= 0) {
+            this.entityData.set(FADE, 1);
+        }
+    }
+
+    public boolean isClosing() {
+        return this.entityData.get(FADE) > 0;
+    }
+
     public int getWave() {
         return this.entityData.get(WAVE);
     }
@@ -84,6 +95,12 @@ public class PrismaticRiftEntity extends Entity {
         Player p = this.anchor == null ? null : server.getPlayerByUUID(this.anchor);
         if (p != null) {
             double ty = Math.max(p.getY(), server.getSeaLevel()) + HEIGHT_ABOVE;
+            double dx = p.getX() - this.getX(), dz = p.getZ() - this.getZ();
+            if (dx * dx + dz * dz > 96.0 * 96.0) {
+                // After a long teleport the rift jumps over the player instead of trailing behind for minutes.
+                this.setPos(p.getX(), ty, p.getZ());
+                return;
+            }
             this.setPos(this.getX() + (p.getX() - this.getX()) * 0.02, this.getY() + (ty - this.getY()) * 0.02,
                     this.getZ() + (p.getZ() - this.getZ()) * 0.02);
         }

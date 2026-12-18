@@ -13,6 +13,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
@@ -29,6 +30,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.Set;
@@ -84,6 +86,31 @@ public class HardlightSkinEffect extends MobEffect {
 
     private static void sync(LivingEntity entity, boolean intact) {
         PacketDistributor.sendToPlayersTrackingEntityAndSelf(entity, new HardlightSkinStatePayload(entity.getId(), intact));
+    }
+
+    /** True while the entity wears a skin whose pool is spent and waiting to grow back. */
+    public static boolean isBroken(LivingEntity entity) {
+        return entity.hasEffect(ModEffects.HARDLIGHT_SKIN) && getPool(entity) <= 0.05F;
+    }
+
+    /**
+     * A player who starts seeing an entity that wears a skin learns whether it holds (the state is otherwise sent only
+     * on change), so a skin that broke and grew back while the viewer was away is drawn again.
+     */
+    @SubscribeEvent
+    public static void onStartTracking(PlayerEvent.StartTracking event) {
+        if (event.getEntity() instanceof ServerPlayer viewer && event.getTarget() instanceof LivingEntity target
+                && target.hasEffect(ModEffects.HARDLIGHT_SKIN)) {
+            PacketDistributor.sendToPlayer(viewer, new HardlightSkinStatePayload(target.getId(), !isBroken(target)));
+        }
+    }
+
+    /** A player who logs in with a broken skin sees it broken on their own body too. */
+    @SubscribeEvent
+    public static void onLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player && isBroken(player)) {
+            PacketDistributor.sendToPlayer(player, new HardlightSkinStatePayload(player.getId(), false));
+        }
     }
 
     @Override

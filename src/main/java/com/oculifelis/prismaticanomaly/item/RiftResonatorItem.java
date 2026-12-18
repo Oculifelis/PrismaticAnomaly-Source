@@ -40,7 +40,9 @@ public class RiftResonatorItem extends Item {
         }
         boss.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, level.random.nextFloat() * 360.0F, 0.0F);
         boss.beginSummoning();
-        serverLevel.addFreshEntity(boss);
+        if (!serverLevel.addFreshEntity(boss)) {
+            return InteractionResult.FAIL;
+        }
         serverLevel.playSound(null, pos, ModSounds.CHOIR_PHASE.get(), SoundSource.HOSTILE, 2.0F, 0.85F);
         serverLevel.sendParticles(ModParticles.PRISMATIC_EYE.get(), pos.getX() + 0.5, pos.getY() + 1.5, pos.getZ() + 0.5, 35, 1.2, 1.2, 1.2, 0.15);
         serverLevel.sendParticles(ModParticles.STAR_SPARK.get(), pos.getX() + 0.5, pos.getY() + 1.5, pos.getZ() + 0.5, 60, 1.5, 1.5, 1.5, 0.25);

@@ -31,6 +31,9 @@ public final class ModTags {
                 TagKey.create(Registries.ITEM, PrismaticAnomalyMod.id("prismatic_focus"));
         public static final TagKey<Item> PRISMATIC_SPELLBOOKS = TagKey.create(
                 Registries.ITEM, PrismaticAnomalyMod.id("prismatic_spellbooks"));
+        /** Items Chromatic Echo copies never use, for other mods' loot bags and event starters. */
+        public static final TagKey<Item> ECHO_NEVER_COPIED = TagKey.create(
+                Registries.ITEM, PrismaticAnomalyMod.id("echo_never_copied"));
     }
 
     private ModTags() {}

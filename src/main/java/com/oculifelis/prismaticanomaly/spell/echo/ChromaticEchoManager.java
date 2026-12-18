@@ -327,6 +327,10 @@ public final class ChromaticEchoManager {
                 || item instanceof WrittenBookItem
                 || Equipable.get(stack) != null
                 || stack.has(DataComponents.FOOD)
+                // Loot and event starters: a copy would roll real rewards or start the real event.
+                || item instanceof com.fundamentum.bossbag.BossBagItem
+                || item instanceof com.oculifelis.prismaticanomaly.item.RiftResonatorItem
+                || stack.is(com.oculifelis.prismaticanomaly.registry.ModTags.Items.ECHO_NEVER_COPIED)
                 || isSpellbookItem(stack);
     }
 

@@ -158,7 +158,7 @@ public class SanctumSigilEntity extends TertiarySpellEntity {
                     l -> l.isAlive() && inside(l))) {
                 if (CompassSpells.isWardAlly(owner, e)) {
                     e.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 25, resistance, true, true, true), owner);
-                } else if (isEnemy(e, owner)) {
+                } else if (canHit(e, owner)) {
                     e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 25, slow, true, true, true), owner);
                 }
             }

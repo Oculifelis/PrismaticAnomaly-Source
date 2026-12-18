@@ -47,13 +47,14 @@ public class RiftSummoningAltarBlock extends Block {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (level instanceof ServerLevel sl) {
-            if (!player.getAbilities().instabuild) stack.shrink(1);
+            // The offering is spent only once the boss is really in the world (another mod may cancel the spawn).
             if (isIchor) {
                 TheChoirOfTheRiftEntity boss = ModEntities.THE_CHOIR_OF_THE_RIFT.get().create(sl);
                 if (boss != null) {
                     boss.setPos(pos.getX() + 0.5, pos.getY() + 3.0, pos.getZ() + 0.5);
                     boss.beginSummoning();
-                    sl.addFreshEntity(boss);
+                    if (!sl.addFreshEntity(boss)) return ItemInteractionResult.FAIL;
+                    spend(stack, player);
                     sl.playSound(null, pos, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 3.0F, 0.7F);
                     sl.sendParticles(ModParticles.PRISMATIC_EYE.get(), pos.getX() + 0.5, pos.getY() + 2.0, pos.getZ() + 0.5, 45, 1.5, 1.5, 1.5, 0.15);
                     player.displayClientMessage(Component.translatable("message.prismatic_anomaly.altar_awakened").withStyle(ChatFormatting.LIGHT_PURPLE), true);
@@ -63,7 +64,8 @@ public class RiftSummoningAltarBlock extends Block {
                 if (facets != null) {
                     facets.setPos(pos.getX() + 0.5, pos.getY() + 3.0, pos.getZ() + 0.5);
                     facets.beginSummoning();
-                    sl.addFreshEntity(facets);
+                    if (!sl.addFreshEntity(facets)) return ItemInteractionResult.FAIL;
+                    spend(stack, player);
                     sl.playSound(null, pos, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 3.5F, 0.9F);
                     sl.playSound(null, pos, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.HOSTILE, 3.0F, 0.6F);
                     sl.playSound(null, pos, SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 2.5F, 0.7F);
@@ -74,7 +76,8 @@ public class RiftSummoningAltarBlock extends Block {
                 HyperfoldBossEntity hyperfold = ModEntities.THE_HYPERFOLD.get().create(sl);
                 if (hyperfold != null) {
                     hyperfold.setPos(pos.getX() + 0.5, pos.getY() + 4.0, pos.getZ() + 0.5);
-                    sl.addFreshEntity(hyperfold);
+                    if (!sl.addFreshEntity(hyperfold)) return ItemInteractionResult.FAIL;
+                    spend(stack, player);
                     sl.playSound(null, pos, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 4.0F, 0.45F);
                     sl.playSound(null, pos, SoundEvents.END_PORTAL_SPAWN, SoundSource.HOSTILE, 3.5F, 0.6F);
                     sl.sendParticles(ModParticles.NEON_RUNE.get(), pos.getX() + 0.5, pos.getY() + 2.5, pos.getZ() + 0.5, 75, 2.2, 2.2, 2.2, 0.22);
@@ -83,5 +86,9 @@ public class RiftSummoningAltarBlock extends Block {
             }
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    private static void spend(ItemStack stack, Player player) {
+        if (!player.getAbilities().instabuild) stack.shrink(1);
     }
 }

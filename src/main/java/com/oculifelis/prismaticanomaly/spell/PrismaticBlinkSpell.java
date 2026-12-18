@@ -78,7 +78,7 @@ public class PrismaticBlinkSpell extends AbstractPrismaticSpell {
         Vec3 eye = entity.getEyePosition();
         Vec3 end = eye.add(entity.getLookAngle().scale(getDistance(spellLevel)));
         HitResult clip = level.clip(new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, entity));
-        Vec3 dest = clip.getLocation().subtract(entity.getLookAngle().scale(0.6));
+        Vec3 dest = landing(level, entity, eye, clip.getLocation().subtract(entity.getLookAngle().scale(0.6)));
 
         BlinkAfterimageEntity originFx = new BlinkAfterimageEntity(level);
         originFx.setPos(start.x, start.y, start.z);
@@ -98,5 +98,36 @@ public class PrismaticBlinkSpell extends AbstractPrismaticSpell {
             sl.sendParticles(ModParticles.STAR_SPARK.get(), dest.x, dest.y + 1.0, dest.z, 20, 0.4, 0.6, 0.4, 0.12);
         }
         super.onCast(level, spellLevel, entity, castSource, playerMagicData);
+    }
+
+    /**
+     * Where the caster's feet go so its whole body fits. The aimed point is where its eyes should land; when that body
+     * would sit in a block (a floor, a low ceiling) the feet try each block and slab top up to the aimed point, then the
+     * search steps back toward the caster. Nothing fits at all: the caster stays put.
+     */
+    public static Vec3 landing(Level level, LivingEntity entity, Vec3 eye, Vec3 aimed) {
+        double eyeHeight = entity.getEyeHeight();
+        Vec3 back = eye.subtract(aimed);
+        double length = back.length();
+        Vec3 step = length > 1.0E-4 ? back.scale(0.5 / length) : Vec3.ZERO;
+        int steps = (int) Math.ceil(length / 0.5);
+        for (int i = 0; i <= steps; i++) {
+            Vec3 point = i == steps ? eye : aimed.add(step.scale(i));
+            double base = point.y - eyeHeight;
+            if (fits(level, entity, point.x, base, point.z)) {
+                return new Vec3(point.x, base, point.z);
+            }
+            // then standing on a block or slab top below the aimed point, lowest first
+            for (double y = Math.ceil(base * 2.0) / 2.0; y <= point.y + 1.0E-4; y += 0.5) {
+                if (fits(level, entity, point.x, y, point.z)) {
+                    return new Vec3(point.x, y, point.z);
+                }
+            }
+        }
+        return entity.position();
+    }
+
+    private static boolean fits(Level level, LivingEntity entity, double x, double y, double z) {
+        return level.noCollision(entity, entity.getDimensions(entity.getPose()).makeBoundingBox(new Vec3(x, y, z)));
     }
 }

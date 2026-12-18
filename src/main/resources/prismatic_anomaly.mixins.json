@@ -3,6 +3,9 @@
   "minVersion": "0.8",
   "package": "com.oculifelis.prismaticanomaly.mixin",
   "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "MobAccessor"
+  ],
   "client": [
     "client.BossHealthOverlayMixin",
     "client.LocalPlayerSpearMixin"

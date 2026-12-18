@@ -19,6 +19,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
+import java.util.UUID;
+import javax.annotation.Nullable;
 
 /**
  * Shared base for the fourth-ring spell effects: an unsaved, untouchable marker entity that knows its caster, when it
@@ -30,6 +32,9 @@ public abstract class TertiarySpellEntity extends Entity {
     private static final EntityDataAccessor<Long> START = SynchedEntityData.defineId(TertiarySpellEntity.class, EntityDataSerializers.LONG);
 
     protected float power;
+    /** Who cast it and their team, kept so allies stay safe after the caster dies, logs out or leaves the dimension. */
+    @Nullable private UUID ownerUuid;
+    @Nullable private String ownerTeam;
 
     protected TertiarySpellEntity(EntityType<?> type, Level level) {
         super(type, level);
@@ -39,6 +44,8 @@ public abstract class TertiarySpellEntity extends Entity {
 
     protected void begin(LivingEntity owner, int duration, float power) {
         entityData.set(OWNER, owner.getId());
+        this.ownerUuid = owner.getUUID();
+        this.ownerTeam = owner.getTeam() == null ? null : owner.getTeam().getName();
         entityData.set(DURATION, duration);
         entityData.set(START, level().getGameTime());
         this.power = power;
@@ -79,7 +86,20 @@ public abstract class TertiarySpellEntity extends Entity {
 
     /** Living things in {@code box} that the caster may hurt: not the caster, its allies, its pets or spectators. */
     public List<LivingEntity> enemies(AABB box, LivingEntity caster) {
-        return level().getEntitiesOfClass(LivingEntity.class, box, e -> isEnemy(e, caster));
+        return level().getEntitiesOfClass(LivingEntity.class, box, e -> canHit(e, caster));
+    }
+
+    /**
+     * {@link #isEnemy} for this spell. With the caster gone it still spares the caster's team, its pets and creative
+     * players instead of hitting everything.
+     */
+    public boolean canHit(LivingEntity e, @Nullable LivingEntity caster) {
+        if (caster != null || ownerUuid == null) return isEnemy(e, caster);
+        if (!e.isAlive() || e.isSpectator() || e instanceof ArmorStand) return false;
+        if (ownerUuid.equals(e.getUUID())) return false;
+        if (ownerTeam != null && e.getTeam() != null && ownerTeam.equals(e.getTeam().getName())) return false;
+        if (e instanceof OwnableEntity pet && ownerUuid.equals(pet.getOwnerUUID())) return false;
+        return !(e instanceof Player p && p.isCreative());
     }
 
     public static boolean isEnemy(LivingEntity e, LivingEntity caster) {

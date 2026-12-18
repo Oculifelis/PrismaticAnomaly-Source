@@ -62,6 +62,13 @@ public final class ModEntities {
         return feature.on() ? ENTITIES : OFF;
     }
 
+    /** For types that more than one group spawns: registered while any of those groups is on. */
+    private static DeferredRegister<EntityType<?>> reg(Feature first, Feature... more) {
+        if (first.on()) return ENTITIES;
+        for (Feature f : more) if (f.on()) return ENTITIES;
+        return OFF;
+    }
+
 
     public static final DeferredHolder<EntityType<?>, EntityType<PrismaticBossDeathBurstEntity>> PRISMATIC_BOSS_DEATH_BURST =
             ENTITIES.register("prismatic_boss_death_burst", () -> EntityType.Builder.<PrismaticBossDeathBurstEntity>of(PrismaticBossDeathBurstEntity::new, MobCategory.MISC)
@@ -197,7 +204,8 @@ public final class ModEntities {
                     .sized(1.0F, 1.0F).clientTrackingRange(96).build("chromatic_mending"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<RefractionAegisEntity>> REFRACTION_AEGIS =
-            reg(Feature.DEFENSE_SPELLS).register("refraction_aegis", () -> EntityType.Builder.<RefractionAegisEntity>of(RefractionAegisEntity::new, MobCategory.MISC)
+            // Refracted Sentinels (rift creatures) raise the same barrier.
+            reg(Feature.DEFENSE_SPELLS, Feature.RIFT_CREATURES).register("refraction_aegis", () -> EntityType.Builder.<RefractionAegisEntity>of(RefractionAegisEntity::new, MobCategory.MISC)
                     .sized(2.5F, 3.0F).clientTrackingRange(96).build("refraction_aegis"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<HyperfoldBossEntity>> THE_HYPERFOLD =
@@ -235,7 +243,8 @@ public final class ModEntities {
 
     // The Thousand Facets' attacks and drops.
     public static final DeferredHolder<EntityType<?>, EntityType<FacetShardProjectile>> FACET_SHARD =
-            reg(Feature.BOSSES).register("facet_shard", () -> EntityType.Builder.<FacetShardProjectile>of(FacetShardProjectile::new, MobCategory.MISC)
+            // Also the Facet Gauntlets' finishing punch (weapons).
+            reg(Feature.BOSSES, Feature.WEAPONS).register("facet_shard", () -> EntityType.Builder.<FacetShardProjectile>of(FacetShardProjectile::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F).clientTrackingRange(96).updateInterval(1).noSave().noSummon().build("facet_shard"));
     public static final DeferredHolder<EntityType<?>, EntityType<FacetGlassWallEntity>> FACET_GLASS_WALL =
             reg(Feature.BOSSES).register("facet_glass_wall", () -> EntityType.Builder.<FacetGlassWallEntity>of(FacetGlassWallEntity::new, MobCategory.MISC)

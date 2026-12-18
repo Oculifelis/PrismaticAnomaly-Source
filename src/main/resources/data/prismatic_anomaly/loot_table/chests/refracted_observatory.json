@@ -52,6 +52,12 @@
         },
         {
           "type": "minecraft:loot_table",
+          "conditions": [
+            {
+              "condition": "prismatic_anomaly:feature",
+              "feature": "accessories"
+            }
+          ],
           "weight": 3,
           "value": {
             "pools": [
@@ -75,6 +81,12 @@
         },
         {
           "type": "minecraft:loot_table",
+          "conditions": [
+            {
+              "condition": "prismatic_anomaly:feature",
+              "feature": "accessories"
+            }
+          ],
           "weight": 3,
           "value": {
             "pools": [

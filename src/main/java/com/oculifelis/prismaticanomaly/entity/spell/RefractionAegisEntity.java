@@ -6,9 +6,13 @@ import com.oculifelis.prismaticanomaly.registry.ModParticles;
 import com.oculifelis.prismaticanomaly.registry.ModTags;
 import com.oculifelis.prismaticanomaly.spell.PrismaticSynergyHandler;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerEntity;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -249,6 +253,7 @@ public class RefractionAegisEntity extends Entity {
         if (tag.hasUUID("Owner")) ownerUuid = tag.getUUID("Owner");
         if (tag.contains("MaxHealth")) maxHealth = tag.getFloat("MaxHealth");
         if (tag.contains("Health")) health = tag.getFloat("Health");
+        if (tag.contains("Age")) tickCount = tag.getInt("Age");
         entityData.set(HEALTH_FRACTION, Math.max(0.0F, health / maxHealth));
     }
 
@@ -257,5 +262,18 @@ public class RefractionAegisEntity extends Entity {
         if (ownerUuid != null) tag.putUUID("Owner", ownerUuid);
         tag.putFloat("MaxHealth", maxHealth);
         tag.putFloat("Health", health);
+        tag.putInt("Age", tickCount);
+    }
+
+    /** The wall's age rides in the spawn packet, so a client that starts seeing it late fades it out on time. */
+    @Override
+    public Packet<ClientGamePacketListener> getAddEntityPacket(ServerEntity serverEntity) {
+        return new ClientboundAddEntityPacket(this, serverEntity, tickCount);
+    }
+
+    @Override
+    public void recreateFromPacket(ClientboundAddEntityPacket packet) {
+        super.recreateFromPacket(packet);
+        tickCount = Math.max(0, packet.getData());
     }
 }
