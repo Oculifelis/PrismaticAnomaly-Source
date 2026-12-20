@@ -28,6 +28,41 @@ public class PrismweaverAcolyteEntity extends Monster {
     private int burstLeft = 0;
     private int burstTimer = 0;
 
+    /** The cast the client shows ({@link #CAST_ORB} or {@link #CAST_BURST}) and the game tick it began. */
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Byte> CAST_KIND =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(PrismweaverAcolyteEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BYTE);
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Long> CAST_AT =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(PrismweaverAcolyteEntity.class, net.minecraft.network.syncher.EntityDataSerializers.LONG);
+    public static final int CAST_ORB = 1, CAST_BURST = 2;
+    /** The orb leaves the hand this many ticks after the arm starts to draw back; the burst's first bolt likewise. */
+    public static final int ORB_RELEASE = 8, BURST_RELEASE = 8;
+    /** ticks until the pending orb leaves the hand, or -1 */
+    private int orbTimer = -1;
+
+    /**
+     * The acolyte's look. All three share the casts; spawns roll the weights in the {@code acolyte_variants} data map
+     * (datapack: data_maps/entity_type/acolyte_variants.json). Names are working names.
+     */
+    public enum Variant {
+        SPECTRUM("spectrum"), HOLLOW("hollow"), GEMHEAD("gemhead");
+
+        public final String id;
+
+        Variant(String id) {
+            this.id = id;
+        }
+
+        public static Variant byId(String id) {
+            for (Variant v : values()) if (v.id.equals(id)) return v;
+            return null;
+        }
+    }
+
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Byte> VARIANT =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(PrismweaverAcolyteEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BYTE);
+    /** Set once a look has been rolled or loaded, so a reload never rerolls it. */
+    private boolean variantSet = false;
+
     public static final int ORB_COOLDOWN = 50;
     public static final int BURST_SIZE = 6, BURST_GAP = 3, BURST_COOLDOWN = 95;
 
@@ -46,6 +81,76 @@ public class PrismweaverAcolyteEntity extends Monster {
     }
 
     @Override
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(CAST_KIND, (byte) 0);
+        builder.define(CAST_AT, -1000L);
+        builder.define(VARIANT, (byte) 0);
+    }
+
+    public Variant variant() {
+        Variant[] all = Variant.values();
+        return all[Math.floorMod(entityData.get(VARIANT), all.length)];
+    }
+
+    public void setVariant(Variant v) {
+        entityData.set(VARIANT, (byte) v.ordinal());
+        variantSet = true;
+    }
+
+    /** Rolls a look from the data map weights (the built-in defaults when no pack gives any). */
+    public static Variant rollVariant(net.minecraft.util.RandomSource random) {
+        com.oculifelis.prismaticanomaly.datamap.AcolyteVariantsData data = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE
+                .wrapAsHolder(com.oculifelis.prismaticanomaly.registry.ModEntities.PRISMWEAVER_ACOLYTE.get())
+                .getData(com.oculifelis.prismaticanomaly.datamap.PrismaticDataMaps.ACOLYTE_VARIANTS);
+        java.util.Map<String, Integer> w = (data != null ? data : com.oculifelis.prismaticanomaly.datamap.AcolyteVariantsData.DEFAULT).weights();
+        int total = 0;
+        for (Variant v : Variant.values()) total += Math.max(0, w.getOrDefault(v.id, 0));
+        if (total <= 0) return Variant.SPECTRUM;
+        int r = random.nextInt(total);
+        for (Variant v : Variant.values()) {
+            r -= Math.max(0, w.getOrDefault(v.id, 0));
+            if (r < 0) return v;
+        }
+        return Variant.SPECTRUM;
+    }
+
+    @Override
+    public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putString("Variant", variant().id);
+    }
+
+    @Override
+    public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        Variant v = tag.contains("Variant") ? Variant.byId(tag.getString("Variant")) : null;
+        // acolytes saved before the looks existed take one from their id, so each keeps the same look from then on
+        setVariant(v != null ? v : Variant.values()[Math.floorMod(getUUID().hashCode(), Variant.values().length)]);
+    }
+
+    /** Each look shows its own name, from entity.prismatic_anomaly.prismweaver_acolyte.<look id>. */
+    @Override
+    protected net.minecraft.network.chat.Component getTypeName() {
+        return net.minecraft.network.chat.Component.translatable(getType().getDescriptionId() + "." + variant().id);
+    }
+
+    /** The cast shown: 0 none, {@link #CAST_ORB} or {@link #CAST_BURST}. */
+    public int castKind() {
+        return entityData.get(CAST_KIND);
+    }
+
+    /** Ticks since the shown cast began, with the partial tick. */
+    public float castAge(float partialTick) {
+        return level().getGameTime() - entityData.get(CAST_AT) + partialTick;
+    }
+
+    private void showCast(int kind) {
+        entityData.set(CAST_KIND, (byte) kind);
+        entityData.set(CAST_AT, level().getGameTime());
+    }
+
+    @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(3, new WaterAvoidingRandomStrollGoal(this, 0.8D));
@@ -60,7 +165,10 @@ public class PrismweaverAcolyteEntity extends Monster {
         super.tick();
         if (!(level() instanceof ServerLevel sl)) return;
         LivingEntity target = getTarget();
-        if (target == null || !target.isAlive()) return;
+        if (target == null || !target.isAlive()) {
+            orbTimer = -1;
+            return;
+        }
 
         double distSqr = distanceToSqr(target);
         if (distSqr > 28.0 * 28.0) return;
@@ -77,6 +185,13 @@ public class PrismweaverAcolyteEntity extends Monster {
             blinkCooldown = 110;
         }
 
+        if (orbTimer >= 0) {
+            if (orbTimer-- == 0 && hasLineOfSight(target)) {
+                PrismaticMoteProjectile.fire(sl, this, handPoint(), target, PrismaticMoteProjectile.ORB, 0.0F);
+            }
+            return;
+        }
+
         if (burstLeft > 0) {
             if (--burstTimer <= 0) {
                 PrismaticMoteProjectile.fire(sl, this, handPoint(), target, PrismaticMoteProjectile.BOLT, 3.0F);
@@ -88,14 +203,16 @@ public class PrismweaverAcolyteEntity extends Monster {
 
         if (--castCooldown <= 0 && hasLineOfSight(target)) {
             if (sl.random.nextBoolean()) {
-                // slow energy ball
-                PrismaticMoteProjectile.fire(sl, this, handPoint(), target, PrismaticMoteProjectile.ORB, 0.0F);
+                // slow energy ball, gathered in the raised hand and thrown on ORB_RELEASE
+                orbTimer = ORB_RELEASE;
+                showCast(CAST_ORB);
                 castCooldown = ORB_COOLDOWN;
             } else {
                 // short rapid burst of bolts
                 sl.playSound(null, blockPosition(), SoundEvents.EVOKER_CAST_SPELL, SoundSource.HOSTILE, 1.0F, 1.6F);
                 burstLeft = BURST_SIZE;
-                burstTimer = 8;
+                burstTimer = BURST_RELEASE;
+                showCast(CAST_BURST);
                 castCooldown = BURST_COOLDOWN;
             }
         }
@@ -109,6 +226,7 @@ public class PrismweaverAcolyteEntity extends Monster {
             net.minecraft.world.DifficultyInstance difficulty, net.minecraft.world.entity.MobSpawnType spawnType,
             @javax.annotation.Nullable net.minecraft.world.entity.SpawnGroupData data) {
         net.minecraft.world.entity.SpawnGroupData out = super.finalizeSpawn(level, difficulty, spawnType, data);
+        if (!variantSet) setVariant(rollVariant(level.getRandom()));
         if ((spawnType == net.minecraft.world.entity.MobSpawnType.NATURAL || spawnType == net.minecraft.world.entity.MobSpawnType.STRUCTURE)
                 && com.oculifelis.prismaticanomaly.registry.ModEntities.LENS_CANTOR.isBound()
                 && level.getRandom().nextFloat() < CANTOR_ESCORT_CHANCE) {

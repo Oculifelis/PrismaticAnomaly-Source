@@ -121,6 +121,25 @@ public final class SpellCircleRenderer {
         return true;
     }
 
+    /**
+     * Draws the first ring the catalogue lists for an effect with full {@link Look} settings (flash, spin, unfold).
+     * Returns false when the effect has none, so a pack can turn it off with an empty list.
+     */
+    public static boolean drawEffect(PoseStack pose, MultiBufferSource buf, String effectId, Look look) {
+        java.util.List<ResourceLocation> list = SpellCircleCatalogue.effect(effectId);
+        if (list.isEmpty()) return false;
+        SpellCircleCatalogue.RingStyle ring = SpellCircleCatalogue.ring(list.get(0));
+        if (ring == null) return false;
+        Style px = ring.pixel() == null ? null : SpellCircleCatalogue.style(ring.pixel());
+        if (px != null) {
+            draw(pose, buf, px, look);
+            return true;
+        }
+        int rgb = look.whiten > 0 ? mix(look.color, 0xFFFFFF, look.whiten) : look.color;
+        SpellRingFx.draw(pose, buf, ring, look.radius, look.time * look.spinBoost, rgb, look.alpha, look.open);
+        return true;
+    }
+
     private static void flatQuad(PoseStack.Pose last, VertexConsumer vc, float r, int rgb, float alpha) {
         Matrix4f m = last.pose();
         float k = Math.min(1.0F, alpha);

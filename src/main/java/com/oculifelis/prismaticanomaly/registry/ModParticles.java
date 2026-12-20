@@ -18,6 +18,8 @@ public final class ModParticles {
             PARTICLES.register("rainbow_spark", () -> new SimpleParticleType(true));
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> NEON_RUNE =
             PARTICLES.register("neon_rune", () -> new SimpleParticleType(true));
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> LASH_RUNE =
+            PARTICLES.register("lash_rune", () -> new SimpleParticleType(true));
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> PRISMATIC_EYE =
             PARTICLES.register("prismatic_eye", () -> new SimpleParticleType(true));
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> VOID_WISP =

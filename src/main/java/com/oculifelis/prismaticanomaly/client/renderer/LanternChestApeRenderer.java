@@ -24,6 +24,10 @@ public class LanternChestApeRenderer extends EntityRenderer<LanternChestApeEntit
     private static final String MODEL = "lantern_chest_ape";
     private static final ResourceLocation TEXTURE = PrismaticAnomalyMod.id("textures/entity/lantern_chest_ape.png");
     private static final ResourceLocation GLOW = PrismaticAnomalyMod.id("textures/entity/lantern_chest_ape_glow.png");
+    private static final ResourceLocation TEXTURE_VIOLET = PrismaticAnomalyMod.id("textures/entity/lantern_chest_ape_violet.png");
+    private static final ResourceLocation GLOW_VIOLET = PrismaticAnomalyMod.id("textures/entity/lantern_chest_ape_violet_glow.png");
+    /** Height of the lantern's prism above the feet, in blocks. */
+    private static final double LANTERN_Y = 2.37;
     private static final int AMBER = 0xFFB040, PALE_GOLD = 0xFFE6A6;
 
     public LanternChestApeRenderer(EntityRendererProvider.Context context) {
@@ -33,7 +37,14 @@ public class LanternChestApeRenderer extends EntityRenderer<LanternChestApeEntit
 
     @Override
     public ResourceLocation getTextureLocation(LanternChestApeEntity entity) {
-        return TEXTURE;
+        return violet() ? TEXTURE_VIOLET : TEXTURE;
+    }
+
+    /** The coat picked in the client config (both coats share the one model). */
+    private static boolean violet() {
+        return !com.oculifelis.prismaticanomaly.config.PrismaticClientConfig.SPEC.isLoaded()
+                || com.oculifelis.prismaticanomaly.config.PrismaticClientConfig.LANTERN_CHEST_APE_COAT.get()
+                == com.oculifelis.prismaticanomaly.config.PrismaticClientConfig.ApeCoat.VIOLET;
     }
 
     @Override
@@ -62,8 +73,8 @@ public class LanternChestApeRenderer extends EntityRenderer<LanternChestApeEntit
                 flashOpen = Mth.clamp(fa / 7.0F, 0, 1) * (1 - Mth.clamp((fa - 20) / 8.0F, 0, 1));
             }
         } else {
-            float swing = ape.getAttackAnim(pt);
-            if (swing > 0) m.apply("attack", swing * m.clipLength("attack"), 1);
+            float strike = ape.meleeAge(pt);
+            if (strike >= 0 && strike < ape.meleeLength()) m.apply("attack", strike / 20.0F, 1);
         }
         int h = m.part("head");
         if (h >= 0 && move == 0) {
@@ -82,8 +93,9 @@ public class LanternChestApeRenderer extends EntityRenderer<LanternChestApeEntit
         int overlay = LivingEntityRenderer.getOverlayCoords(ape, 0);
         boolean visible = !ape.isInvisible();
         if (visible) {
-            m.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)), light, overlay, -1, KitModel.Layer.ALL);
-            m.render(pose, buffers.getBuffer(RenderType.eyes(GLOW)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1,
+            boolean v = violet();
+            m.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(v ? TEXTURE_VIOLET : TEXTURE)), light, overlay, -1, KitModel.Layer.ALL);
+            m.render(pose, buffers.getBuffer(RenderType.eyes(v ? GLOW_VIOLET : GLOW)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1,
                     KitModel.Layer.GLOWING);
         }
         pose.popPose();
@@ -97,7 +109,7 @@ public class LanternChestApeRenderer extends EntityRenderer<LanternChestApeEntit
     private void renderChestGlow(LanternChestApeEntity ape, float pt, PoseStack pose, MultiBufferSource buffers, float open) {
         float t = ape.tickCount + pt;
         pose.pushPose();
-        pose.translate(0, 2.25, 0);
+        pose.translate(0, LANTERN_Y, 0);
         pose.mulPose(entityRenderDispatcher.cameraOrientation());
         float flicker = 0.85F + 0.15F * Mth.sin(t * 0.7F) * Mth.sin(t * 0.23F);
         PrismaticLightGeometry.glow(pose, buffers, (0.55F + 1.4F * open) * flicker, AMBER, 0.35F + 0.45F * open);
@@ -111,7 +123,7 @@ public class LanternChestApeRenderer extends EntityRenderer<LanternChestApeEntit
         double yaw = Math.toRadians(body);
         Vec3 fwd = new Vec3(-Math.sin(yaw), 0, Math.cos(yaw));
         Vec3 side = new Vec3(fwd.z, 0, -fwd.x);
-        Vec3 chest = new Vec3(0, 2.25, 0).add(fwd.scale(0.35));
+        Vec3 chest = new Vec3(0, LANTERN_Y, 0).add(fwd.scale(0.5));
         double reach = LanternChestApeEntity.FLASH_RANGE * (0.35 + 0.65 * open);
         double spread = Math.tan(Math.toRadians(LanternChestApeEntity.FLASH_HALF_ANGLE));
         float t = ape.tickCount + pt;

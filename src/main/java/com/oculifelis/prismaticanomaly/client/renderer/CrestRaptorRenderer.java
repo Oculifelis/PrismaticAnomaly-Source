@@ -1,18 +1,17 @@
 package com.oculifelis.prismaticanomaly.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.oculifelis.prismaticanomaly.client.circle.SpellCircleRenderer;
 import com.oculifelis.prismaticanomaly.client.model.KitModel;
 import com.oculifelis.prismaticanomaly.entity.mob.CrestRaptorEntity;
 import com.oculifelis.prismaticanomaly.entity.mob.WardenBeastEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.util.Mth;
-import net.minecraft.world.phys.Vec3;
 
 /**
  * The Crest Raptor: the crouch, spring and landing of the pounce, and the flare where it rears and opens the fan of glass
- * behind its skull into a rainbow disc. While the disc is open each pane throws its own colour of light, and a ring of
- * rainbow light runs out over the ground as far as the slow reaches.
+ * behind its skull into a rainbow disc. A spell circle unfolds on the ground under it as far as the slow reaches.
  */
 public class CrestRaptorRenderer extends KitMobRenderer<CrestRaptorEntity> {
     public CrestRaptorRenderer(EntityRendererProvider.Context context) {
@@ -31,36 +30,41 @@ public class CrestRaptorRenderer extends KitMobRenderer<CrestRaptorEntity> {
             m.apply("flare", age / 20.0F, 1);
             return false;
         }
-        float swing = raptor.getAttackAnim(pt);
-        if (swing > 0) m.apply("attack", swing * m.clipLength("attack"), 1);
+        float strike = raptor.meleeAge(pt);
+        if (strike >= 0 && strike < raptor.meleeLength()) m.apply("attack", strike / 20.0F, 1);
         return true;
     }
 
     @Override
     protected void effects(CrestRaptorEntity raptor, KitModel m, float body, float pt, PoseStack pose, MultiBufferSource buffers) {
         if (raptor.shownMove() != WardenBeastEntity.CAST_MOVE) return;
-        float age = raptor.shownAge(pt);
-        float open = Mth.clamp(age / 9.0F, 0, 1) * (1 - Mth.clamp((age - 20) / 5.0F, 0, 1));
-        if (open <= 0) return;
-        Vec3 c = at(m, "crest", body);
-        double yaw = Math.toRadians(body);
-        Vec3 side = new Vec3(Math.cos(yaw), 0, Math.sin(yaw));
-        int[] spec = PrismaticLightGeometry.SPECTRUM;
-        for (int k = 0; k < 7; k++) {
-            double a = (k / 6.0 - 0.5) * Math.PI * 1.6;
-            double r = 0.55 * open;
-            Vec3 p = c.add(side.scale(Math.sin(a) * r)).add(0, Math.cos(a) * r, 0);
-            glowAt(p, pose, buffers, 0.35F + 0.25F * open, spec[k], 0.55F * open);
-        }
-        glowAt(c, pose, buffers, 0.9F * open, 0xFFFFFF, 0.35F * open);
-        float ring = age - CrestRaptorEntity.FLARE_HIT;
-        if (ring > 0 && ring < 12) {
-            float f = ring / 12.0F;
-            var out = PrismaticLightGeometry.light(buffers);
-            for (int k = 0; k < 3; k++) {
-                double rad = CrestRaptorEntity.FLARE_RANGE * Math.min(1, f + k * 0.08);
-                PrismaticLightGeometry.halo(pose, out, rad, 0.35, 0.08 + 0.02 * k, 48, spec[(k * 2 + (int) ring) % 7], 0.45F * (1 - f));
-            }
-        }
+        flareCircle(raptor.shownAge(pt), raptor.tickCount + pt, pose, buffers);
     }
+
+    /**
+     * The flare's reach, drawn with the mod's own spell circle: the circle unfolds on the ground while the crest opens,
+     * flashes white and spins up when the flare goes off, then folds away as the crest closes.
+     */
+    static void flareCircle(float age, float t, PoseStack pose, MultiBufferSource buffers) {
+        float hit = CrestRaptorEntity.FLARE_HIT;
+        float open = Mth.clamp(age / hit, 0, 1);
+        float fade = 1 - Mth.clamp((age - 18) / 7.0F, 0, 1);
+        if (open <= 0 || fade <= 0) return;
+        float flash = age < hit ? 0 : 1 - Mth.clamp((age - hit) / 6.0F, 0, 1);
+        SpellCircleRenderer.Look look = new SpellCircleRenderer.Look();
+        look.radius = (float) CrestRaptorEntity.FLARE_RANGE;
+        look.time = t;
+        look.color = PrismaticFxHelper.rainbowRgb(t * 0.02F);
+        look.alpha = (0.45F + 0.4F * open + 0.15F * flash) * fade;
+        look.open = open;
+        look.whiten = 0.7F * flash;
+        look.spinBoost = 1 + 3 * flash;
+        pose.pushPose();
+        pose.translate(0, 0.05, 0);
+        SpellCircleRenderer.drawEffect(pose, buffers, FLARE_EFFECT, look);
+        pose.popPose();
+    }
+
+    /** The catalogue effect id of the flare circle (assets/prismatic_anomaly/spell_circles/effects). */
+    static final String FLARE_EFFECT = "prismatic_anomaly:crest_raptor_flare";
 }

@@ -34,8 +34,8 @@ public class PrismStagRenderer extends KitMobRenderer<PrismStagEntity> {
             m.apply("cast", age / 20.0F, 1);
             return false;
         }
-        float swing = stag.getAttackAnim(pt);
-        if (swing > 0) m.apply("attack", swing * m.clipLength("attack"), 1);
+        float strike = stag.meleeAge(pt);
+        if (strike >= 0 && strike < stag.meleeLength()) m.apply("attack", strike / 20.0F, 1);
         return true;
     }
 

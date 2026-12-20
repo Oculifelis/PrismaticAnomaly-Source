@@ -44,6 +44,11 @@ public class CrestRaptorEntity extends WardenBeastEntity {
     }
 
     @Override
+    protected double meleeStandoff() {
+        return 1.85D;
+    }
+
+    @Override
     public String beastId() {
         return "crest_raptor";
     }

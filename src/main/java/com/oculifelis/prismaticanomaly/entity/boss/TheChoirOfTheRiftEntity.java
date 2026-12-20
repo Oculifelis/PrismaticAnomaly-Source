@@ -67,6 +67,12 @@ public class TheChoirOfTheRiftEntity extends PrismaticBossEntity implements GeoE
 
     private int castCooldown = 40;
     private int castAnimTicks = 0;
+    /** Cast length and the tick the spell leaves, matched to the strike frame of the cast animation (0.65 s). */
+    public static final int CAST_TICKS = 32;
+    public static final int CAST_RELEASE = 13;
+    private int pendingSpell = -1;
+    private int pendingTicks = 0;
+    private Vec3 lashAt = Vec3.ZERO;
     private boolean statsApplied = false;
     private boolean supernovaUsedInPhaseThree = false;
 
@@ -171,7 +177,7 @@ public class TheChoirOfTheRiftEntity extends PrismaticBossEntity implements GeoE
     @Override
     public void handleEntityEvent(byte id) {
         if (id == CAST_EVENT) {
-            castAnimTicks = 25;
+            castAnimTicks = CAST_TICKS;
         } else {
             super.handleEntityEvent(id);
         }
@@ -205,9 +211,17 @@ public class TheChoirOfTheRiftEntity extends PrismaticBossEntity implements GeoE
             LivingEntity target = getTarget();
             if (target != null && target.isAlive()) {
                 hoverAroundTarget(target);
-                if (--castCooldown <= 0) {
+                if (pendingSpell >= 0) {
+                    if (--pendingTicks <= 0) {
+                        int spell = pendingSpell;
+                        pendingSpell = -1;
+                        releaseSpell(sl, target, spell);
+                    }
+                } else if (--castCooldown <= 0) {
                     performSpellAttack(sl, target);
                 }
+            } else {
+                pendingSpell = -1;
             }
         }
     }
@@ -239,26 +253,57 @@ public class TheChoirOfTheRiftEntity extends PrismaticBossEntity implements GeoE
         }
     }
 
+    /** The client's cast clock: ticks since the cast began, or -1 when it is not casting. */
+    public float castAge(float partialTick) {
+        return castAnimTicks > 0 ? CAST_TICKS - castAnimTicks + partialTick : -1.0F;
+    }
+
+    private static final int SPELL_SUPERNOVA = 0, SPELL_VOLLEY = 1, SPELL_LASH = 2, SPELL_CAROUSEL = 3;
+
+    /** Starts the cast: the wings draw back now, the spell leaves on the strike frame. */
     private void performSpellAttack(ServerLevel sl, LivingEntity target) {
         BossStatsData stats = getBossStats();
-        float mult = (float) stats.spellPowerMultiplier();
         int phase = getPhase();
-        castAnimTicks = 25;
+        castAnimTicks = CAST_TICKS;
         // the cast animation runs on the client, so tell it
         sl.broadcastEntityEvent(this, CAST_EVENT);
 
+        int spell;
         if (phase == 3 && !supernovaUsedInPhaseThree) {
             supernovaUsedInPhaseThree = true;
+            spell = SPELL_SUPERNOVA;
             sl.playSound(null, blockPosition(), ModSounds.SUPERNOVA_CHARGE.get(), SoundSource.HOSTILE, 2.5F, 0.9F);
+            castCooldown = stats.baseCastIntervalTicks() + 30 - CAST_RELEASE;
+        } else {
+            int roll = random.nextInt(phase == 1 ? 2 : 3);
+            spell = roll == 0 ? SPELL_VOLLEY : roll == 1 ? SPELL_LASH : SPELL_CAROUSEL;
+            // the wind-up is part of the old interval, so casts come just as often as before
+            castCooldown = Math.max(25, stats.baseCastIntervalTicks() - (phase - 1) * 10) - CAST_RELEASE;
+        }
+        if (spell == SPELL_LASH) {
+            // the lash lands where the target stood when the wings drew back: a ring of runes marks it
+            lashAt = target.position();
+            // the same ring of 24 runes, now held still on the ring until the lash lands, with a fainter rune between each
+            for (int i = 0; i < 48; i++) {
+                double a = i * (Math.PI * 2.0 / 48.0);
+                double r = i % 2 == 0 ? 3.5 : 3.2;
+                sl.sendParticles(ModParticles.LASH_RUNE.get(), lashAt.x + Math.cos(a) * r, lashAt.y + (i % 2 == 0 ? 0.25 : 0.15),
+                        lashAt.z + Math.sin(a) * r, 1, 0, 0, 0, 0);
+            }
+        }
+        pendingSpell = spell;
+        pendingTicks = CAST_RELEASE;
+    }
+
+    private void releaseSpell(ServerLevel sl, LivingEntity target, int spell) {
+        BossStatsData stats = getBossStats();
+        float mult = (float) stats.spellPowerMultiplier();
+        int phase = getPhase();
+        if (spell == SPELL_SUPERNOVA) {
             SupernovaRiftEntity rift = new SupernovaRiftEntity(sl, this, 28.0F * mult, 13.0F);
             rift.setPos(target.getX(), target.getY() + 0.1, target.getZ());
             sl.addFreshEntity(rift);
-            castCooldown = stats.baseCastIntervalTicks() + 30;
-            return;
-        }
-
-        int roll = random.nextInt(phase == 1 ? 2 : 3);
-        if (roll == 0) {
+        } else if (spell == SPELL_VOLLEY) {
             // Starshard Volley fan
             sl.playSound(null, blockPosition(), ModSounds.STARSHARD_CAST.get(), SoundSource.HOSTILE, 1.6F, 1.0F);
             Vec3 dir = target.getBoundingBox().getCenter().subtract(getEyePosition()).normalize();
@@ -280,11 +325,22 @@ public class TheChoirOfTheRiftEntity extends PrismaticBossEntity implements GeoE
                 prism.setPos(getX(), getY() + 3.2, getZ());
                 sl.addFreshEntity(prism);
             }
-        } else if (roll == 1) {
-            // Lash of the Choir close-mid burst
+        } else if (spell == SPELL_LASH) {
+            // Lash of the Choir close-mid burst, on the marked ring
             sl.playSound(null, blockPosition(), ModSounds.LASH_WHIP.get(), SoundSource.HOSTILE, 1.8F, 0.95F);
-            AABB box = target.getBoundingBox().inflate(3.5);
-            sl.sendParticles(ModParticles.VOID_WISP.get(), target.getX(), target.getY() + 1.0, target.getZ(), 28, 1.4, 0.8, 1.4, 0.1);
+            AABB box = new AABB(lashAt, lashAt).inflate(3.5 + target.getBbWidth() * 0.5, 0, 3.5 + target.getBbWidth() * 0.5)
+                    .expandTowards(0, target.getBbHeight(), 0).inflate(0, 3.5, 0);
+            // the ring lands: sparks of split light thrown up and in from every rune, and a few stars at the middle
+            for (int i = 0; i < 24; i++) {
+                double a = i * (Math.PI * 2.0 / 24.0);
+                double cx = Math.cos(a), cz = Math.sin(a);
+                for (int k = 0; k < 2; k++) {
+                    double up = 0.22 + 0.12 * k + sl.random.nextDouble() * 0.05;
+                    sl.sendParticles(ModParticles.LASH_RUNE.get(), lashAt.x + cx * 3.5, lashAt.y + 0.3, lashAt.z + cz * 3.5,
+                            0, -cx * (0.05 + 0.04 * k), up, -cz * (0.05 + 0.04 * k), 1.0);
+                }
+            }
+            sl.sendParticles(ModParticles.STAR_SPARK.get(), lashAt.x, lashAt.y + 1.0, lashAt.z, 10, 1.2, 0.6, 1.2, 0.02);
             for (LivingEntity hit : sl.getEntitiesOfClass(LivingEntity.class, box, e -> e != this && e.isAlive())) {
                 hit.hurt(ModDamageTypes.refraction(level(), this), 10.0F * mult);
             }
@@ -295,7 +351,6 @@ public class TheChoirOfTheRiftEntity extends PrismaticBossEntity implements GeoE
             carousel.setPos(target.getX(), target.getY() + 0.5, target.getZ());
             sl.addFreshEntity(carousel);
         }
-        castCooldown = Math.max(25, stats.baseCastIntervalTicks() - (phase - 1) * 10);
     }
 
     @Override

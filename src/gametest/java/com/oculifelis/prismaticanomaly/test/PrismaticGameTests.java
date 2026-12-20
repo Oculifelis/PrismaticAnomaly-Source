@@ -405,6 +405,45 @@ public class PrismaticGameTests {
         helper.succeed();
     }
 
+    /**
+     * Acolytes come in three looks, rolled from the acolyte_variants data map: the pack's weights are loaded, every look
+     * turns up, a save keeps the look, and an acolyte saved before the looks existed gets one that stays the same.
+     */
+    @GameTest(template = "empty", timeoutTicks = 20)
+    public static void acolyteLooksFollowTheDataMap(GameTestHelper helper) {
+        if (skipWhenOff(helper, com.oculifelis.prismaticanomaly.config.Feature.RIFT_CREATURES)) return;
+        var type = com.oculifelis.prismaticanomaly.registry.ModEntities.PRISMWEAVER_ACOLYTE.get();
+        var data = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(type)
+                .getData(com.oculifelis.prismaticanomaly.datamap.PrismaticDataMaps.ACOLYTE_VARIANTS);
+        helper.assertTrue(data != null && data.weights().size() == 3, "acolyte_variants data map not loaded: " + data);
+        java.util.EnumMap<com.oculifelis.prismaticanomaly.entity.mob.PrismweaverAcolyteEntity.Variant, Integer> seen =
+                new java.util.EnumMap<>(com.oculifelis.prismaticanomaly.entity.mob.PrismweaverAcolyteEntity.Variant.class);
+        net.minecraft.util.RandomSource rnd = net.minecraft.util.RandomSource.create(7);
+        for (int i = 0; i < 600; i++) {
+            seen.merge(com.oculifelis.prismaticanomaly.entity.mob.PrismweaverAcolyteEntity.rollVariant(rnd), 1, Integer::sum);
+        }
+        helper.assertTrue(seen.size() == 3, "not every look rolled: " + seen);
+        var a = helper.spawn(type, new net.minecraft.world.phys.Vec3(2.5, 2.0, 2.5));
+        a.setNoAi(true);
+        a.setVariant(com.oculifelis.prismaticanomaly.entity.mob.PrismweaverAcolyteEntity.Variant.HOLLOW);
+        net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+        a.saveWithoutId(tag);
+        helper.assertTrue("hollow".equals(tag.getString("Variant")), "look not saved: " + tag.getString("Variant"));
+        var copy = type.create(helper.getLevel());
+        copy.load(tag);
+        helper.assertTrue(copy.variant() == a.variant(), "look lost on load");
+        tag.remove("Variant");
+        var old1 = type.create(helper.getLevel());
+        old1.load(tag);
+        var old2 = type.create(helper.getLevel());
+        old2.load(tag);
+        helper.assertTrue(old1.variant() == old2.variant(), "old acolyte's look not stable");
+        helper.assertTrue(a.getName().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tc
+                && tc.getKey().endsWith(".prismweaver_acolyte.hollow"), "look name not shown: " + a.getName());
+        a.discard();
+        helper.succeed();
+    }
+
     /** Drinking one of a stack with a full inventory drops the empty bottle instead of losing it. */
     @GameTest(template = "empty", timeoutTicks = 20)
     public static void drinkDropsBottleWhenFull(GameTestHelper helper) {
@@ -485,6 +524,38 @@ public class PrismaticGameTests {
             helper.assertTrue(closest[0] < start - 0.8, "target was not pulled in: " + start + " -> " + closest[0]);
             helper.assertTrue(husk.hasEffect(MobEffects.BLINDNESS), "the cage light did not blind the target");
             ape.discard();
+            husk.discard();
+            helper.succeed();
+        });
+    }
+
+    /**
+     * A warden beast's melee hit lands on the strike frame of its attack clip, not when the strike starts: the Crest
+     * Raptor's bite starts, the target is untouched through the wind-up, and the damage lands on tick 6.
+     */
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void raptorBiteLandsOnStrikeFrame(GameTestHelper helper) {
+        if (skipWhenOff(helper, com.oculifelis.prismaticanomaly.config.Feature.BEASTS)) return;
+        var raptor = helper.spawnWithNoFreeWill(com.oculifelis.prismaticanomaly.registry.ModEntities.CREST_RAPTOR.get(),
+                new net.minecraft.world.phys.Vec3(1.5, 2.0, 1.5));
+        Husk husk = helper.spawnWithNoFreeWill(EntityType.HUSK, new net.minecraft.world.phys.Vec3(1.5, 2.0, 2.4));
+        int[] tick = {-1};
+        int[] hitAt = {-1};
+        helper.runAfterDelay(2, () -> {
+            helper.assertTrue(raptor.doHurtTarget(husk), "the bite did not start");
+            helper.assertTrue(!raptor.doHurtTarget(husk), "a second bite started over the first");
+            tick[0] = 0;
+        });
+        helper.onEachTick(() -> {
+            if (tick[0] < 0) return;
+            if (hitAt[0] < 0 && husk.getHealth() < husk.getMaxHealth()) hitAt[0] = tick[0];
+            tick[0]++;
+        });
+        helper.runAfterDelay(30, () -> {
+            int want = raptor.meleeHit();
+            helper.assertTrue(hitAt[0] >= want && hitAt[0] <= want + 1,
+                    "the bite should land on tick " + want + " of the strike, it landed on " + hitAt[0]);
+            raptor.discard();
             husk.discard();
             helper.succeed();
         });

@@ -81,7 +81,7 @@ repositories {
     mavenLocal()
     maven {
         name = 'Fundamentum (the shared core mod, local repo)'
-        url = 'repo'
+        url = uri(providers.gradleProperty('fundamentum_repo').getOrElse('repo'))
         content { includeGroup 'com.fundamentum' }
     }
     maven {

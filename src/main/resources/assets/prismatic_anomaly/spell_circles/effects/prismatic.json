@@ -20,6 +20,9 @@
     ],
     "prismatic_anomaly:gravity_carousel": [
       "prismatic_anomaly:sigil_choir"
+    ],
+    "prismatic_anomaly:crest_raptor_flare": [
+      "prismatic_anomaly:sigil_lattice"
     ]
   }
 }

@@ -40,7 +40,37 @@ public abstract class KitMobRenderer<T extends Mob> extends EntityRenderer<T> {
 
     @Override
     public ResourceLocation getTextureLocation(T entity) {
-        return texture;
+        return textureOf(modelName(entity));
+    }
+
+    /** The kit model this mob is drawn with; a mob with several looks overrides this. */
+    protected String modelName(T mob) {
+        return model;
+    }
+
+    private final java.util.Map<String, ResourceLocation[]> skins = new java.util.HashMap<>();
+
+    private ResourceLocation[] skin(String name) {
+        return skins.computeIfAbsent(name, n -> new ResourceLocation[] {
+                PrismaticAnomalyMod.id("textures/entity/" + n + ".png"), PrismaticAnomalyMod.id("textures/entity/" + n + "_glow.png")});
+    }
+
+    protected ResourceLocation textureOf(String name) {
+        return name.equals(model) ? texture : skin(name)[0];
+    }
+
+    protected ResourceLocation glowOf(String name) {
+        return name.equals(model) ? glow : skin(name)[1];
+    }
+
+    /** How far the head turns to where the mob looks, in degrees: a model with a hood, collar or halo close round the
+     *  head turns it less so nothing passes through. */
+    protected float headYawLimit() {
+        return 40.0F;
+    }
+
+    protected float headPitchLimit() {
+        return 25.0F;
     }
 
     /** Lay this mob's moves over idle and walk; return false to keep the head off the look direction. */
@@ -52,7 +82,8 @@ public abstract class KitMobRenderer<T extends Mob> extends EntityRenderer<T> {
 
     @Override
     public void render(T mob, float entityYaw, float pt, PoseStack pose, MultiBufferSource buffers, int light) {
-        KitModel m = KitModel.get(model);
+        String name = modelName(mob);
+        KitModel m = KitModel.get(name);
         if (m == null) return;
         float t = (mob.tickCount + pt) / 20.0F + mob.getId() * 0.41F;
         float body = Mth.rotLerp(pt, mob.yBodyRotO, mob.yBodyRot);
@@ -65,8 +96,9 @@ public abstract class KitMobRenderer<T extends Mob> extends EntityRenderer<T> {
         boolean look = pose(mob, m, pt);
         int h = m.part("head");
         if (h >= 0 && look) {
-            m.yRot[h] += Mth.clamp(Mth.wrapDegrees(head - body), -40, 40) * Mth.DEG_TO_RAD;
-            m.xRot[h] += Mth.clamp(mob.getViewXRot(pt), -25, 25) * Mth.DEG_TO_RAD;
+            float yl = headYawLimit(), pl = headPitchLimit();
+            m.yRot[h] += Mth.clamp(Mth.wrapDegrees(head - body), -yl, yl) * Mth.DEG_TO_RAD;
+            m.xRot[h] += Mth.clamp(mob.getViewXRot(pt), -pl, pl) * Mth.DEG_TO_RAD;
         }
 
         boolean visible = !mob.isInvisible();
@@ -80,8 +112,8 @@ public abstract class KitMobRenderer<T extends Mob> extends EntityRenderer<T> {
         pose.translate(0, -1.501F, 0);
         if (visible) {
             int overlay = LivingEntityRenderer.getOverlayCoords(mob, 0);
-            m.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(texture)), light, overlay, -1, KitModel.Layer.ALL);
-            m.render(pose, buffers.getBuffer(RenderType.eyes(glow)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1,
+            m.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(textureOf(name))), light, overlay, -1, KitModel.Layer.ALL);
+            m.render(pose, buffers.getBuffer(RenderType.eyes(glowOf(name))), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1,
                     KitModel.Layer.GLOWING);
         }
         pose.popPose();

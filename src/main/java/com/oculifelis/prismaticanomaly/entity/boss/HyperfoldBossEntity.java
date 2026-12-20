@@ -12,6 +12,9 @@ import com.oculifelis.prismaticanomaly.entity.spell.StarshardProjectile;
 import com.oculifelis.prismaticanomaly.registry.ModParticles;
 import com.oculifelis.prismaticanomaly.spell.PrismaticSynergyHandler;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -41,8 +44,21 @@ public class HyperfoldBossEntity extends PrismaticBossEntity {
             BossEvent.BossBarOverlay.NOTCHED_10
     );
 
+    private static final EntityDataAccessor<Byte> MOVE_KIND = SynchedEntityData.defineId(HyperfoldBossEntity.class, EntityDataSerializers.BYTE);
+    private static final EntityDataAccessor<Long> MOVE_AT = SynchedEntityData.defineId(HyperfoldBossEntity.class, EntityDataSerializers.LONG);
+
+    /** Moves: the shape folds in and gathers light for its wind-up, then unfolds as the attack leaves. */
+    public static final byte LASH = 1, VOLLEY = 2, PRISMS = 3, JAVELIN = 4, COLLAPSE = 5, BLINK = 6;
+    private static final int[] WINDUP = {0, 12, 10, 10, 14, 24, 10};
+    /** Ticks the unfolding after a release lasts. */
+    public static final int UNFOLD = 12;
+    /** Reach of the collapse pulse, shown on the ground while it gathers. */
+    public static final double COLLAPSE_RADIUS = 10.0;
+
     private int attackCooldown = 35;
     private int phaseShiftCooldown = 110;
+    private byte pending = 0;
+    private int pendingTicks = 0;
 
     public HyperfoldBossEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
@@ -59,6 +75,33 @@ public class HyperfoldBossEntity extends PrismaticBossEntity {
                 .add(Attributes.ARMOR, 10.0D)
                 .add(Attributes.FOLLOW_RANGE, 48.0D)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.9D);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(MOVE_KIND, (byte) 0);
+        builder.define(MOVE_AT, -1000L);
+    }
+
+    public static int windup(int kind) {
+        return kind > 0 && kind < WINDUP.length ? WINDUP[kind] : 0;
+    }
+
+    public int shownMove() {
+        return this.entityData.get(MOVE_KIND);
+    }
+
+    /** Ticks since the shown move began; past its wind-up plus the unfold it is over. */
+    public float shownAge(float partialTick) {
+        return level().getGameTime() - this.entityData.get(MOVE_AT) + partialTick;
+    }
+
+    private void startMove(byte kind) {
+        pending = kind;
+        pendingTicks = WINDUP[kind];
+        this.entityData.set(MOVE_KIND, kind);
+        this.entityData.set(MOVE_AT, level().getGameTime());
     }
 
     @Override
@@ -111,77 +154,102 @@ public class HyperfoldBossEntity extends PrismaticBossEntity {
             Vec3 move = desired.subtract(position()).scale(0.08);
             setDeltaMovement(move);
 
-            if (--phaseShiftCooldown <= 0) {
-                // Non-Euclidean 4D blink to opposite side of target + leave ground afterburn!
-                PrismaticAfterburnEntity.spawn(sl, getX(), target.getY(), getZ(), 5.5F, 120, 0xB026FF);
-                double blinkAng = ang + Math.PI;
-                double x = target.getX() + Math.cos(blinkAng) * 10.0;
-                double y = target.getY() + 1.6;
-                double z = target.getZ() + Math.sin(blinkAng) * 10.0;
-                y = Math.max(y, HyperfoldGeometry.hoverFloor(this, x, y, z, HyperfoldGeometry.BOSS_SCALE));
-                setPos(x, y, z);
-                sl.playSound(null, blockPosition(), ModSounds.HYPERFOLD_SHIFT.get(), SoundSource.HOSTILE, 2.8F, 0.55F);
-                sl.sendParticles(ModParticles.NEON_RUNE.get(), getX(), getY(), getZ(), 32, 1.5, 1.5, 1.5, 0.12);
-                phaseShiftCooldown = 110;
-            }
-
-            if (--attackCooldown <= 0) {
-                Vec3 center = HyperfoldGeometry.center(this, HyperfoldGeometry.BOSS_SCALE);
-                int roll = sl.random.nextInt(5);
-                if (roll == 0) {
-                    // 4D Planar Lightning Lash
-                    Vec3 from = center;
-                    Vec3 to = target.getBoundingBox().getCenter();
-                    sl.addFreshEntity(new RefractionArcEntity(sl, from.x, from.y, from.z, to.x, to.y, to.z));
-                    target.hurt(ModDamageTypes.refraction(sl, this), 12.0F);
-                    PrismaticSynergyHandler.applyRefraction(target, 160, 1);
-                    sl.playSound(null, blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 2.0F, 1.4F);
-                } else if (roll == 1) {
-                    // Radial Starshard Volley
-                    Vec3 dir = target.getEyePosition().subtract(center).normalize();
-                    for (int i = -2; i <= 2; i++) {
-                        StarshardProjectile shard = new StarshardProjectile(sl, this, 9.0F);
-                        shard.setPos(center);
-                        Vec3 spread = dir.yRot(i * 0.18F);
-                        shard.shoot(spread.x, spread.y, spread.z, 1.45F, 1.5F);
-                        sl.addFreshEntity(shard);
+            if (pending != 0) {
+                if (pending == COLLAPSE && pendingTicks % 4 == 0) {
+                    // the pulse's reach drawn on the ground as it gathers
+                    for (int i = 0; i < 20; i++) {
+                        double a = i * (Math.PI / 10.0) + pendingTicks * 0.05;
+                        sl.sendParticles(ModParticles.NEON_RUNE.get(), getX() + Math.cos(a) * COLLAPSE_RADIUS, target.getY() + 0.2,
+                                getZ() + Math.sin(a) * COLLAPSE_RADIUS, 1, 0.05, 0.05, 0.05, 0.0);
                     }
-                    sl.playSound(null, blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 2.2F, 0.6F);
-                } else if (roll == 2) {
-                    // Summon 2 orbiting Refraction Prism laser turrets!
-                    for (int side : new int[]{-1, 1}) {
-                        RefractionPrismEntity prism = new RefractionPrismEntity(sl, this, 9.0F, side > 0 ? 0.25F : 0.75F, side > 0 ? 4 : 0);
-                        prism.setPos(getX() + side * 2.8, getY() + 1.5, getZ());
-                        sl.addFreshEntity(prism);
-                    }
-                    sl.playSound(null, blockPosition(), SoundEvents.EVOKER_CAST_SPELL, SoundSource.HOSTILE, 2.5F, 0.8F);
-                } else if (roll == 3) {
-                    // Throw a dimensional Rift Javelin directly at the player!
-                    Vec3 dir = target.getEyePosition().subtract(center).normalize();
-                    RiftJavelinProjectile jav = new RiftJavelinProjectile(sl, this, 14.0F);
-                    jav.setPos(center);
-                    jav.setDeltaMovement(dir.scale(2.35));
-                    sl.addFreshEntity(jav);
-                    sl.playSound(null, blockPosition(), SoundEvents.TRIDENT_THROW.value(), SoundSource.HOSTILE, 2.2F, 0.85F);
-                } else {
-                    // Below 50% HP: Unleash a full Kaleidoscope Cataclysm mirror domain!
-                    if (getHealth() < getMaxHealth() * 0.55F && sl.random.nextFloat() < 0.45F) {
-                        KaleidoscopeDomainEntity domain = new KaleidoscopeDomainEntity(sl, this, 16.0F, 9.5F);
-                        domain.setPos(target.getX(), target.getY() + 0.05, target.getZ());
-                        sl.addFreshEntity(domain);
-                    }
-                    // Hyperfold Collapse Pulse: AoE shockwave + afterburn
-                    AABB aoe = getBoundingBox().inflate(10.0);
-                    List<LivingEntity> victims = sl.getEntitiesOfClass(LivingEntity.class, aoe, e -> e != this && e.isAlive());
-                    for (LivingEntity v : victims) {
-                        v.hurt(ModDamageTypes.refraction(sl, this), 15.0F);
-                        PrismaticSynergyHandler.detonateRefraction(sl, this, v, 10.0F, 8.0);
-                    }
-                    PrismaticAfterburnEntity.spawn(sl, target.getX(), target.getY(), target.getZ(), 7.0F, 150, 0x00F0FF);
-                    sl.playSound(null, blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 3.0F, 0.5F);
                 }
-                attackCooldown = getHealth() < getMaxHealth() * 0.5F ? 28 : 44;
+                if (--pendingTicks <= 0) {
+                    byte kind = pending;
+                    pending = 0;
+                    if (kind == BLINK) blink(sl, target, ang);
+                    else release(sl, target, kind);
+                }
+            } else if (--phaseShiftCooldown <= 0) {
+                startMove(BLINK);
+                phaseShiftCooldown = 110;
+            } else if (--attackCooldown <= 0) {
+                int roll = sl.random.nextInt(5);
+                startMove(new byte[]{LASH, VOLLEY, PRISMS, JAVELIN, COLLAPSE}[roll]);
+                if (roll == 4) sl.playSound(null, blockPosition(), ModSounds.SUPERNOVA_CHARGE.get(), SoundSource.HOSTILE, 2.0F, 1.3F);
+                // the wind-up is part of the old interval, so attacks come just as often as before
+                attackCooldown = (getHealth() < getMaxHealth() * 0.5F ? 28 : 44) - WINDUP[pending];
             }
+        } else {
+            pending = 0;
+        }
+    }
+
+    private void blink(ServerLevel sl, LivingEntity target, double ang) {
+        // Non-Euclidean 4D blink to opposite side of target + leave ground afterburn!
+        PrismaticAfterburnEntity.spawn(sl, getX(), target.getY(), getZ(), 5.5F, 120, 0xB026FF);
+        double blinkAng = ang + Math.PI;
+        double x = target.getX() + Math.cos(blinkAng) * 10.0;
+        double y = target.getY() + 1.6;
+        double z = target.getZ() + Math.sin(blinkAng) * 10.0;
+        y = Math.max(y, HyperfoldGeometry.hoverFloor(this, x, y, z, HyperfoldGeometry.BOSS_SCALE));
+        setPos(x, y, z);
+        sl.playSound(null, blockPosition(), ModSounds.HYPERFOLD_SHIFT.get(), SoundSource.HOSTILE, 2.8F, 0.55F);
+        sl.sendParticles(ModParticles.NEON_RUNE.get(), getX(), getY(), getZ(), 32, 1.5, 1.5, 1.5, 0.12);
+    }
+
+    private void release(ServerLevel sl, LivingEntity target, byte kind) {
+        Vec3 center = HyperfoldGeometry.center(this, HyperfoldGeometry.BOSS_SCALE);
+        if (kind == LASH) {
+            // 4D Planar Lightning Lash
+            Vec3 from = center;
+            Vec3 to = target.getBoundingBox().getCenter();
+            sl.addFreshEntity(new RefractionArcEntity(sl, from.x, from.y, from.z, to.x, to.y, to.z));
+            target.hurt(ModDamageTypes.refraction(sl, this), 12.0F);
+            PrismaticSynergyHandler.applyRefraction(target, 160, 1);
+            sl.playSound(null, blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 2.0F, 1.4F);
+        } else if (kind == VOLLEY) {
+            // Radial Starshard Volley
+            Vec3 dir = target.getEyePosition().subtract(center).normalize();
+            for (int i = -2; i <= 2; i++) {
+                StarshardProjectile shard = new StarshardProjectile(sl, this, 9.0F);
+                shard.setPos(center);
+                Vec3 spread = dir.yRot(i * 0.18F);
+                shard.shoot(spread.x, spread.y, spread.z, 1.45F, 1.5F);
+                sl.addFreshEntity(shard);
+            }
+            sl.playSound(null, blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 2.2F, 0.6F);
+        } else if (kind == PRISMS) {
+            // Summon 2 orbiting Refraction Prism laser turrets!
+            for (int side : new int[]{-1, 1}) {
+                RefractionPrismEntity prism = new RefractionPrismEntity(sl, this, 9.0F, side > 0 ? 0.25F : 0.75F, side > 0 ? 4 : 0);
+                prism.setPos(getX() + side * 2.8, getY() + 1.5, getZ());
+                sl.addFreshEntity(prism);
+            }
+            sl.playSound(null, blockPosition(), SoundEvents.EVOKER_CAST_SPELL, SoundSource.HOSTILE, 2.5F, 0.8F);
+        } else if (kind == JAVELIN) {
+            // Throw a dimensional Rift Javelin directly at the player!
+            Vec3 dir = target.getEyePosition().subtract(center).normalize();
+            RiftJavelinProjectile jav = new RiftJavelinProjectile(sl, this, 14.0F);
+            jav.setPos(center);
+            jav.setDeltaMovement(dir.scale(2.35));
+            sl.addFreshEntity(jav);
+            sl.playSound(null, blockPosition(), SoundEvents.TRIDENT_THROW.value(), SoundSource.HOSTILE, 2.2F, 0.85F);
+        } else {
+            // Below 50% HP: Unleash a full Kaleidoscope Cataclysm mirror domain!
+            if (getHealth() < getMaxHealth() * 0.55F && sl.random.nextFloat() < 0.45F) {
+                KaleidoscopeDomainEntity domain = new KaleidoscopeDomainEntity(sl, this, 16.0F, 9.5F);
+                domain.setPos(target.getX(), target.getY() + 0.05, target.getZ());
+                sl.addFreshEntity(domain);
+            }
+            // Hyperfold Collapse Pulse: AoE shockwave + afterburn
+            AABB aoe = getBoundingBox().inflate(10.0);
+            List<LivingEntity> victims = sl.getEntitiesOfClass(LivingEntity.class, aoe, e -> e != this && e.isAlive());
+            for (LivingEntity v : victims) {
+                v.hurt(ModDamageTypes.refraction(sl, this), 15.0F);
+                PrismaticSynergyHandler.detonateRefraction(sl, this, v, 10.0F, 8.0);
+            }
+            PrismaticAfterburnEntity.spawn(sl, target.getX(), target.getY(), target.getZ(), 7.0F, 150, 0x00F0FF);
+            sl.playSound(null, blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 3.0F, 0.5F);
         }
     }
 }

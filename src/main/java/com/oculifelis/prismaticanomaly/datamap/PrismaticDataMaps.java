@@ -25,5 +25,8 @@ public final class PrismaticDataMaps {
     public static final DataMapType<Item, HardlightBandData> HARDLIGHT_BAND = DataMapType.builder(
             PrismaticAnomalyMod.id("hardlight_band"), Registries.ITEM, HardlightBandData.CODEC).build();
 
+    public static final DataMapType<EntityType<?>, AcolyteVariantsData> ACOLYTE_VARIANTS = DataMapType.builder(
+            PrismaticAnomalyMod.id("acolyte_variants"), Registries.ENTITY_TYPE, AcolyteVariantsData.CODEC).build();
+
     private PrismaticDataMaps() {}
 }

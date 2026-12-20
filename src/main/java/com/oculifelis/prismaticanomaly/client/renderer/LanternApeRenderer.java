@@ -33,8 +33,8 @@ public class LanternApeRenderer extends KitMobRenderer<LanternApeEntity> {
             m.apply("flare", age / 20.0F, 1);
             return false;
         }
-        float swing = ape.getAttackAnim(pt);
-        if (swing > 0) m.apply("attack", swing * m.clipLength("attack"), 1);
+        float strike = ape.meleeAge(pt);
+        if (strike >= 0 && strike < ape.meleeLength()) m.apply("attack", strike / 20.0F, 1);
         return true;
     }
 

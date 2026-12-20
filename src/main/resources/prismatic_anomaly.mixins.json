@@ -7,7 +7,6 @@
     "MobAccessor"
   ],
   "client": [
-    "client.BossHealthOverlayMixin",
     "client.LocalPlayerSpearMixin",
     "client.LevelRendererCloudsMixin"
   ],

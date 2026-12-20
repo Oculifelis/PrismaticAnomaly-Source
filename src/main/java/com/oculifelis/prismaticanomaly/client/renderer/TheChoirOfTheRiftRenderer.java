@@ -103,13 +103,23 @@ public class TheChoirOfTheRiftRenderer extends GeoEntityRenderer<TheChoirOfTheRi
 
         // the eye: a bloom that breathes, brighter as the fight goes on
         float pulse = 0.75F + 0.25F * (float) Math.sin(t * (Math.PI * 2.0 / 40.0) * (phase == 3 ? 2.0 : 1.0));
+        // a cast gathers light in the eye while the wings draw back, then it flares as the spell leaves
+        float castAge = entity.castAge(partialTick);
+        float release = TheChoirOfTheRiftEntity.CAST_RELEASE;
+        float charge = castAge < 0 ? 0 : castAge < release ? (castAge / release) * (castAge / release) : 0;
+        float flash = castAge < release ? 0 : Math.max(0, 1 - (castAge - release) / 9F);
         bone("fx_core").ifPresent(b -> {
             Vector3d p = b.getLocalPosition();
             poseStack.pushPose();
             poseStack.translate(p.x, p.y, p.z);
             poseStack.mulPose(this.entityRenderDispatcher.cameraOrientation());
-            PrismaticFxHelper.renderGlowBillboard(poseStack, buffer, 0.75F, PrismaticPalette.FESTIVAL_MAGENTA, 0.55F * pulse * (0.8F + 0.2F * phase));
-            PrismaticFxHelper.renderGlowBillboard(poseStack, buffer, 0.30F, PrismaticPalette.ELECTRIC_CYAN, 0.60F * pulse);
+            float grow = 1 + 0.7F * charge + 1.6F * flash;
+            PrismaticFxHelper.renderGlowBillboard(poseStack, buffer, 0.75F * grow, PrismaticPalette.FESTIVAL_MAGENTA,
+                    Math.min(1, 0.55F * pulse * (0.8F + 0.2F * phase) + 0.35F * charge + 0.45F * flash));
+            PrismaticFxHelper.renderGlowBillboard(poseStack, buffer, 0.30F * grow, PrismaticPalette.ELECTRIC_CYAN, Math.min(1, 0.60F * pulse + 0.3F * charge));
+            if (charge > 0 || flash > 0) {
+                PrismaticFxHelper.renderGlowBillboard(poseStack, buffer, 0.22F + 0.5F * charge + 1.1F * flash, 0xFFFFFF, 0.5F * charge + 0.8F * flash);
+            }
             poseStack.popPose();
 
             if (phase == 3) {

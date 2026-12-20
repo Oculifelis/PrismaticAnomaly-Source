@@ -37,12 +37,17 @@ public abstract class WardenBeastEntity extends Monster {
     /** Which move the client should show ({@link #NONE}, {@link #SPECIAL} or {@link #CAST}) and the game tick it began. */
     private static final EntityDataAccessor<Byte> SHOWN = SynchedEntityData.defineId(WardenBeastEntity.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Long> SHOWN_AT = SynchedEntityData.defineId(WardenBeastEntity.class, EntityDataSerializers.LONG);
+    /** The game tick the last melee strike began, so the client plays its "attack" clip from the same start. */
+    private static final EntityDataAccessor<Long> MELEE_AT = SynchedEntityData.defineId(WardenBeastEntity.class, EntityDataSerializers.LONG);
 
     private int action = NONE;
     private int actionTicks = 0;
     private int actionLength = 0;
     /** quiet ticks after any move, so two moves never run back to back */
     private int restTicks = 40;
+    /** ticks into the running melee strike, or -1 */
+    private int meleeTicks = -1;
+    private LivingEntity meleeTarget;
 
     protected WardenBeastEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
@@ -53,6 +58,7 @@ public abstract class WardenBeastEntity extends Monster {
         super.defineSynchedData(builder);
         builder.define(SHOWN, (byte) NONE);
         builder.define(SHOWN_AT, 0L);
+        builder.define(MELEE_AT, -1000L);
     }
 
     /** The move the client shows: {@link #NONE}, {@link #SPECIAL} or {@link #CAST}. */
@@ -63,6 +69,29 @@ public abstract class WardenBeastEntity extends Monster {
     /** Ticks since the shown move began, with the partial tick. */
     public float shownAge(float partialTick) {
         return level().getGameTime() - entityData.get(SHOWN_AT) + partialTick;
+    }
+
+    /** Ticks since the last melee strike began, with the partial tick; past {@link #meleeLength()} once it is over. */
+    public float meleeAge(float partialTick) {
+        return level().getGameTime() - entityData.get(MELEE_AT) + partialTick;
+    }
+
+    /**
+     * Length of the melee strike in ticks: the wind-up, the hit and the recovery of the "attack" clip. The melee goal's
+     * hit starts the strike, and the damage lands on {@link #meleeHit()}, the frame the clip strikes.
+     */
+    public int meleeLength() {
+        return 14;
+    }
+
+    /** Centre distance the beast backs off to while it strikes, so its head meets the target's front; 0 for none. */
+    protected double meleeStandoff() {
+        return 0;
+    }
+
+    /** The tick of the melee strike the damage lands on. */
+    public int meleeHit() {
+        return 6;
     }
 
     /** the registry path, which is also the name of its kit model and skin */
@@ -129,6 +158,29 @@ public abstract class WardenBeastEntity extends Monster {
         super.tick();
         if (!(level() instanceof ServerLevel sl)) return;
         LivingEntity target = getTarget();
+        if (meleeTicks >= 0) {
+            int t = meleeTicks++;
+            LivingEntity m = meleeTarget;
+            if (m != null && m.isAlive()) {
+                getLookControl().setLookAt(m, 30.0F, 30.0F);
+                getNavigation().stop();
+                // a long head or crown reaches past the hit box: step back to where it bites the target, not into it
+                Vec3 away = position().subtract(m.position()).multiply(1, 0, 1);
+                double d = away.length();
+                if (meleeStandoff() > 0 && d > 1.0E-3 && d < meleeStandoff()) {
+                    Vec3 v = away.scale(Math.min(0.12, (meleeStandoff() - d) * 0.5) / d);
+                    setDeltaMovement(getDeltaMovement().add(v.x, 0, v.z));
+                }
+            }
+            if (t == meleeHit() && m != null && m.isAlive() && !isActing()
+                    && getAttackBoundingBox().inflate(0.5).intersects(m.getHitbox())) {
+                super.doHurtTarget(m);
+            }
+            if (meleeTicks >= meleeLength()) {
+                meleeTicks = -1;
+                meleeTarget = null;
+            }
+        }
         if (action != NONE) {
             moveTick(sl, action, actionTicks, target);
             if (action != NONE && ++actionTicks >= actionLength) endMove();
@@ -138,16 +190,19 @@ public abstract class WardenBeastEntity extends Monster {
             restTicks--;
             return;
         }
-        if (target == null || !target.isAlive()) return;
+        if (target == null || !target.isAlive() || meleeTicks >= 0) return;
         chooseMove(sl, target, distanceToSqr(target));
     }
 
+    /** The melee goal's hit starts the strike; its damage lands later, on {@link #meleeHit()}. */
     @Override
     public boolean doHurtTarget(Entity target) {
-        if (isActing()) return false;
-        boolean hit = super.doHurtTarget(target);
+        if (isActing() || meleeTicks >= 0 || !(target instanceof LivingEntity living)) return false;
+        meleeTicks = 0;
+        meleeTarget = living;
+        entityData.set(MELEE_AT, level().getGameTime());
         swing(InteractionHand.MAIN_HAND);
-        return hit;
+        return true;
     }
 
     /** a flat direction toward the target, or the way it faces */

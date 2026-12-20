@@ -137,5 +137,6 @@ public class PrismaticAnomalyMod {
         event.register(PrismaticDataMaps.ECHO_LOCKET);
         event.register(PrismaticDataMaps.FACETS_HEART);
         event.register(PrismaticDataMaps.HARDLIGHT_BAND);
+        event.register(PrismaticDataMaps.ACOLYTE_VARIANTS);
     }
 }

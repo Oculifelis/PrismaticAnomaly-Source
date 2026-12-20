@@ -25,6 +25,10 @@ public final class PrismaticClientConfig {
     public static final ModConfigSpec.IntValue CHOIR_RUNE_WAVE_GLYPHS;
     public static final ModConfigSpec.IntValue HYPERFOLD_SLICES;
     public static final ModConfigSpec.IntValue HYPERFOLD_RING_PIECES;
+    public static final ModConfigSpec.EnumValue<ApeCoat> LANTERN_CHEST_APE_COAT;
+
+    /** Fur colour of the Lantern-Chest Ape: VIOLET (the default) or SILVER (near-black with a silver back). */
+    public enum ApeCoat { SILVER, VIOLET }
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -58,6 +62,10 @@ public final class PrismaticClientConfig {
                 .defineInRange("hyperfoldSliceCount", 5, 1, 8);
         HYPERFOLD_RING_PIECES = b.comment("Pieces the Hyperfold's gold ring breaks into.")
                 .defineInRange("ringPieces", 12, 4, 24);
+        b.pop();
+        b.push("creatures");
+        LANTERN_CHEST_APE_COAT = b.comment("Fur colour of the Lantern-Chest Ape: VIOLET (default) or SILVER (near-black with a silver back).")
+                .defineEnum("lanternChestApeCoat", ApeCoat.VIOLET);
         b.pop();
         SPEC = b.build();
     }

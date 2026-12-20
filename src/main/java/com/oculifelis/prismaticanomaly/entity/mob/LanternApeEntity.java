@@ -44,6 +44,11 @@ public class LanternApeEntity extends WardenBeastEntity {
     }
 
     @Override
+    protected double meleeStandoff() {
+        return 1.3D;
+    }
+
+    @Override
     public String beastId() {
         return "lantern_ape";
     }

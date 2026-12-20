@@ -1,0 +1,11 @@
+{
+  "values": {
+    "prismatic_anomaly:prismweaver_acolyte": {
+      "weights": {
+        "spectrum": 40,
+        "gemhead": 35,
+        "hollow": 25
+      }
+    }
+  }
+}

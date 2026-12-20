@@ -278,6 +278,7 @@ public final class PrismaticClientEvents {
         event.registerSpriteSet(ModParticles.PRISMATIC_EYE.get(), PrismaticGlowParticle.Provider::new);
         event.registerSpriteSet(ModParticles.VOID_WISP.get(), PrismaticGlowParticle.Provider::new);
         event.registerSpriteSet(ModParticles.RAINBOW_SPARK.get(), RainbowSparkParticle.Provider::new);
+        event.registerSpriteSet(ModParticles.LASH_RUNE.get(), com.oculifelis.prismaticanomaly.client.particle.LashRuneParticle.Provider::new);
         event.registerSpriteSet(ModParticles.ARC_KILL_FLASH.get(), s -> new com.oculifelis.prismaticanomaly.client.particle.KillBurstParticle.Provider(s, com.oculifelis.prismaticanomaly.client.particle.KillBurstParticle.Kind.FLASH));
         event.registerSpriteSet(ModParticles.ARC_KILL_SPARK.get(), s -> new com.oculifelis.prismaticanomaly.client.particle.KillBurstParticle.Provider(s, com.oculifelis.prismaticanomaly.client.particle.KillBurstParticle.Kind.SPARK));
         event.registerSpriteSet(ModParticles.ARC_KILL_FACET.get(), s -> new com.oculifelis.prismaticanomaly.client.particle.KillBurstParticle.Provider(s, com.oculifelis.prismaticanomaly.client.particle.KillBurstParticle.Kind.FACET));

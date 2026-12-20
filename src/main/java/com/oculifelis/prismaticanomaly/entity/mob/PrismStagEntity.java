@@ -47,6 +47,11 @@ public class PrismStagEntity extends WardenBeastEntity {
     }
 
     @Override
+    protected double meleeStandoff() {
+        return 1.4D;
+    }
+
+    @Override
     public String beastId() {
         return "prism_stag";
     }
