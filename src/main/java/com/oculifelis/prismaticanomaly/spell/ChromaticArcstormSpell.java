@@ -110,7 +110,7 @@ public class ChromaticArcstormSpell extends AbstractPrismaticSpell {
         Vec3 coneMid = eye.add(look.scale(actualLen * 0.5));
         AABB box = new AABB(coneMid, coneMid).inflate(actualLen * 0.58);
         List<LivingEntity> targets = sl.getEntitiesOfClass(LivingEntity.class, box,
-                e -> e != entity && e.isAlive() && !e.isAlliedTo(entity)
+                e -> e != entity && e.isAlive() && !e.isAlliedTo(entity) && !CasterRules.spares(entity, e)
                         && e.getBoundingBox().getCenter().subtract(eye).normalize().dot(look) > 0.55);
 
         // Through a Gallery of Angles mirror: the storm stops at the glass and leaves the partner mirror.

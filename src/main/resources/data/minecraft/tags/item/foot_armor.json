@@ -2,7 +2,15 @@
   "replace": false,
   "values": [
     {
+      "id": "prismatic_anomaly:prismweaver_boots",
+      "required": false
+    },
+    {
       "id": "prismatic_anomaly:astral_celebrant_slippers",
+      "required": false
+    },
+    {
+      "id": "prismatic_anomaly:choir_regalia_boots",
       "required": false
     }
   ]

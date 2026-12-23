@@ -18,6 +18,14 @@ public final class ModTags {
         /** Projectiles the Refraction Aegis lets through, such as area clouds and breath cones. */
         public static final TagKey<EntityType<?>> AEGIS_IGNORED = TagKey.create(
                 Registries.ENTITY_TYPE, PrismaticAnomalyMod.id("aegis_ignored"));
+        /** Rift creatures and prism beasts that guard the same places: their area attacks and shots spare each other. */
+        public static final TagKey<EntityType<?>> RIFT_KIN = TagKey.create(
+                Registries.ENTITY_TYPE, PrismaticAnomalyMod.id("rift_kin"));
+
+        /** Whether both are rift kin, so one's attack should pass the other by. */
+        public static boolean areKin(net.minecraft.world.entity.Entity a, net.minecraft.world.entity.Entity b) {
+            return a != null && b != null && a.getType().is(RIFT_KIN) && b.getType().is(RIFT_KIN);
+        }
     }
 
     public static final class Spells {

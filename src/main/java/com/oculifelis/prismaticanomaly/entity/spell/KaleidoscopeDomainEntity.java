@@ -1,5 +1,6 @@
 package com.oculifelis.prismaticanomaly.entity.spell;
 
+import com.oculifelis.prismaticanomaly.spell.CasterRules;
 import com.oculifelis.prismaticanomaly.registry.ModDamageTypes;
 import com.oculifelis.prismaticanomaly.registry.ModEntities;
 import com.oculifelis.prismaticanomaly.registry.ModParticles;
@@ -70,7 +71,7 @@ public class KaleidoscopeDomainEntity extends Entity {
         LivingEntity owner = ownerUuid != null && sl.getEntity(ownerUuid) instanceof LivingEntity le ? le : null;
         AABB box = new AABB(getX() - r, getY() - 3.0, getZ() - r, getX() + r, getY() + 10.0, getZ() + r);
         List<LivingEntity> victims = sl.getEntitiesOfClass(LivingEntity.class, box,
-                e -> e != owner && e.isAlive() && (owner == null || !e.isAlliedTo(owner)));
+                e -> e != owner && e.isAlive() && (owner == null || !e.isAlliedTo(owner)) && !CasterRules.spares(sl, ownerUuid, e));
 
         // Sequential ascending crystalline chimes as each of the 6 mirrors rises!
         if (tickCount == 1 || tickCount == 7 || tickCount == 13 || tickCount == 19 || tickCount == 25 || tickCount == 31) {

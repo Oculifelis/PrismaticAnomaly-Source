@@ -42,6 +42,11 @@ public final class PrismaticCurioEvents {
     private static final ThreadLocal<Boolean> PENDANT_RETALIATION = new ThreadLocal<>();
     private static final Map<UUID, Long> TESSERACT_COOLDOWN = new ConcurrentHashMap<>();
 
+    /** Whether the hit being dealt right now is an Ocular Pendant's zap. */
+    static boolean pendantAnswering() {
+        return Boolean.TRUE.equals(PENDANT_RETALIATION.get());
+    }
+
     public static boolean isWearingCurio(LivingEntity entity, Item item) {
         return CuriosApi.getCuriosInventory(entity)
                 .map(inv -> !inv.findCurios(item).isEmpty())
@@ -82,7 +87,7 @@ public final class PrismaticCurioEvents {
         if (!(source.getEntity() instanceof LivingEntity attacker) || attacker == victim) return;
 
         // 1. Ocular Pendant Passive: Counter-zap attacker with Refraction lightning + apply Refraction!
-        if (!Boolean.TRUE.equals(PENDANT_RETALIATION.get()) && isWearingCurio(victim, ModItems.OCULAR_PENDANT.get())) {
+        if (!pendantAnswering() && isWearingCurio(victim, ModItems.OCULAR_PENDANT.get())) {
             sl.addFreshEntity(new RefractionArcEntity(sl,
                     victim.getX(), victim.getEyeY() - 0.2, victim.getZ(),
                     attacker.getX(), attacker.getY() + attacker.getBbHeight() * 0.6, attacker.getZ()));

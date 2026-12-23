@@ -1,5 +1,7 @@
 package com.oculifelis.prismaticanomaly.item;
 
+import net.minecraft.world.Difficulty;
+import com.oculifelis.prismaticanomaly.config.Feature;
 import com.oculifelis.prismaticanomaly.entity.boss.TheChoirOfTheRiftEntity;
 import com.oculifelis.prismaticanomaly.registry.ModEntities;
 import com.oculifelis.prismaticanomaly.registry.ModParticles;
@@ -32,6 +34,13 @@ public class RiftResonatorItem extends Item {
         Level level = context.getLevel();
         if (!(level instanceof ServerLevel serverLevel)) {
             return InteractionResult.SUCCESS;
+        }
+        if (serverLevel.getDifficulty() == Difficulty.PEACEFUL) {
+            if (context.getPlayer() != null) {
+                context.getPlayer().displayClientMessage(Component.translatable("message.prismatic_anomaly.boss_refused.peaceful")
+                        .withStyle(ChatFormatting.LIGHT_PURPLE), true);
+            }
+            return InteractionResult.FAIL;
         }
         BlockPos pos = context.getClickedPos().above(2);
         TheChoirOfTheRiftEntity boss = ModEntities.THE_CHOIR_OF_THE_RIFT.get().create(serverLevel);
@@ -79,5 +88,8 @@ public class RiftResonatorItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
         tooltipComponents.add(Component.translatable("tooltip.prismatic_anomaly.rift_resonator").withStyle(ChatFormatting.LIGHT_PURPLE));
+        if (Feature.RIFT_CREATURES.on()) {
+            tooltipComponents.add(Component.translatable("tooltip.prismatic_anomaly.rift_resonator.night").withStyle(ChatFormatting.LIGHT_PURPLE));
+        }
     }
 }

@@ -1,5 +1,6 @@
 package com.oculifelis.prismaticanomaly.entity.spell;
 
+import com.oculifelis.prismaticanomaly.spell.CasterRules;
 import com.oculifelis.prismaticanomaly.registry.ModDamageTypes;
 import com.oculifelis.prismaticanomaly.registry.ModSounds;
 import com.oculifelis.prismaticanomaly.registry.ModEntities;
@@ -62,7 +63,7 @@ public class BlinkAfterimageEntity extends Entity {
             LivingEntity owner = ownerUuid != null && sl.getEntity(ownerUuid) instanceof LivingEntity le ? le : null;
             sl.playSound(null, blockPosition(), ModSounds.REFRACTION_SHATTER.get(), SoundSource.PLAYERS, 1.5F, 1.4F);
             AABB box = getBoundingBox().inflate(4.2);
-            for (LivingEntity v : sl.getEntitiesOfClass(LivingEntity.class, box, e -> e != owner && e.isAlive() && (owner == null || !e.isAlliedTo(owner)))) {
+            for (LivingEntity v : sl.getEntitiesOfClass(LivingEntity.class, box, e -> e != owner && e.isAlive() && (owner == null || !e.isAlliedTo(owner)) && !CasterRules.spares(sl, ownerUuid, e))) {
                 if (owner != null) {
                     DamageSources.applyDamage(v, shatterDamage, ModSpells.PRISMATIC_BLINK.get().getDamageSource(this, owner));
                     PrismaticSynergyHandler.applyRefraction(v, 140, 2);

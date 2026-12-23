@@ -1,5 +1,6 @@
 package com.oculifelis.prismaticanomaly.item;
 
+import com.oculifelis.prismaticanomaly.registry.ModItems;
 import com.oculifelis.prismaticanomaly.registry.ModDamageTypes;
 import net.minecraft.world.entity.HumanoidArm;
 import com.oculifelis.prismaticanomaly.PrismaticAnomalyMod;
@@ -48,6 +49,11 @@ public class SpectrumLongbowItem extends BowItem {
     }
 
     @Override
+    public boolean isValidRepairItem(ItemStack stack, ItemStack repair) {
+        return repair.is(ModItems.PRISMATIC_RUNE.get());
+    }
+
+    @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         player.startUsingItem(hand);
         return InteractionResultHolder.consume(player.getItemInHand(hand));
@@ -70,7 +76,8 @@ public class SpectrumLongbowItem extends BowItem {
             AABB search = new AABB(eye, endPos).inflate(1.25);
             LivingEntity bestTarget = null;
             double bestDist = eye.distanceToSqr(endPos);
-            for (LivingEntity candidate : sl.getEntitiesOfClass(LivingEntity.class, search, e -> e != entity && e.isAlive() && !e.isAlliedTo(entity))) {
+            for (LivingEntity candidate : sl.getEntitiesOfClass(LivingEntity.class, search, e -> e != entity && e.isAlive() && !e.isAlliedTo(entity)
+                    && !com.oculifelis.prismaticanomaly.spell.CasterRules.spares(entity, e))) {
                 var hitOpt = candidate.getBoundingBox().inflate(0.45).clip(eye, endPos);
                 if (hitOpt.isPresent()) {
                     double d = eye.distanceToSqr(hitOpt.get());

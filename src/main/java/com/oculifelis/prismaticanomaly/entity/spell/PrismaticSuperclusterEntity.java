@@ -1,5 +1,6 @@
 package com.oculifelis.prismaticanomaly.entity.spell;
 
+import com.oculifelis.prismaticanomaly.spell.CasterRules;
 import com.oculifelis.prismaticanomaly.registry.ModDamageTypes;
 import com.oculifelis.prismaticanomaly.registry.ModEffects;
 import com.oculifelis.prismaticanomaly.registry.ModEntities;
@@ -108,7 +109,7 @@ public class PrismaticSuperclusterEntity extends Entity {
         LivingEntity owner = ownerUuid != null && sl.getEntity(ownerUuid) instanceof LivingEntity le ? le : null;
         AABB box = new AABB(getX() - r, getY() - 2.0, getZ() - r, getX() + r, getY() + 6.0, getZ() + r);
         List<LivingEntity> victims = sl.getEntitiesOfClass(LivingEntity.class, box,
-                e -> e != owner && e.isAlive() && (owner == null || !e.isAlliedTo(owner))
+                e -> e != owner && e.isAlive() && (owner == null || !e.isAlliedTo(owner)) && !CasterRules.spares(sl, ownerUuid, e)
                         && horizontalDistSqr(e) <= r * r);
 
         if (tickCount < close) {

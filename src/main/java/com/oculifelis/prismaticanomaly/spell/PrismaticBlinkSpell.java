@@ -89,7 +89,7 @@ public class PrismaticBlinkSpell extends AbstractPrismaticSpell {
         if (level instanceof ServerLevel sl) {
             sl.sendParticles(ModParticles.PRISMATIC_EYE.get(), start.x, start.y + 1.0, start.z, 12, 0.4, 0.6, 0.4, 0.05);
             float flashDmg = getScaledDamage(spellLevel, entity, 0.8F);
-            for (LivingEntity target : sl.getEntitiesOfClass(LivingEntity.class, new AABB(start, start).inflate(3.5), e -> e != entity && e.isAlive())) {
+            for (LivingEntity target : sl.getEntitiesOfClass(LivingEntity.class, new AABB(start, start).inflate(3.5), e -> e != entity && e.isAlive() && !e.isAlliedTo(entity) && !CasterRules.spares(entity, e))) {
                 DamageSources.applyDamage(target, flashDmg, getDamageSource(entity));
                 target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0));
             }

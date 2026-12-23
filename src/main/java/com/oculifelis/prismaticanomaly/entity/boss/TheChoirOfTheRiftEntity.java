@@ -1,5 +1,6 @@
 package com.oculifelis.prismaticanomaly.entity.boss;
 
+import com.oculifelis.prismaticanomaly.registry.ModTags;
 import com.oculifelis.prismaticanomaly.registry.ModDamageTypes;
 import com.oculifelis.prismaticanomaly.datamap.BossStatsData;
 import com.oculifelis.prismaticanomaly.datamap.PrismaticDataMaps;
@@ -73,7 +74,6 @@ public class TheChoirOfTheRiftEntity extends PrismaticBossEntity implements GeoE
     private int pendingSpell = -1;
     private int pendingTicks = 0;
     private Vec3 lashAt = Vec3.ZERO;
-    private boolean statsApplied = false;
     private boolean supernovaUsedInPhaseThree = false;
 
     public TheChoirOfTheRiftEntity(EntityType<? extends Monster> type, Level level) {
@@ -97,19 +97,6 @@ public class TheChoirOfTheRiftEntity extends PrismaticBossEntity implements GeoE
     private BossStatsData getBossStats() {
         BossStatsData data = BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(this.getType()).getData(PrismaticDataMaps.BOSS_STATS);
         return data != null ? data : BossStatsData.DEFAULT;
-    }
-
-    private void applyDataMapStatsIfNeeded() {
-        if (statsApplied || level().isClientSide) return;
-        statsApplied = true;
-        BossStatsData stats = getBossStats();
-        if (getAttribute(Attributes.MAX_HEALTH) != null) {
-            getAttribute(Attributes.MAX_HEALTH).setBaseValue(stats.maxHealth());
-            setHealth((float) stats.maxHealth());
-        }
-        if (getAttribute(Attributes.ARMOR) != null) getAttribute(Attributes.ARMOR).setBaseValue(stats.armor());
-        if (getAttribute(Attributes.ARMOR_TOUGHNESS) != null) getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(stats.armorToughness());
-        if (getAttribute(Attributes.ATTACK_DAMAGE) != null) getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(stats.attackDamage());
     }
 
     @Override
@@ -187,7 +174,7 @@ public class TheChoirOfTheRiftEntity extends PrismaticBossEntity implements GeoE
     public void tick() {
         super.tick();
         if (isDeadOrDying()) return;
-        applyDataMapStatsIfNeeded();
+        applyStatsOnce(getBossStats());
         this.setNoGravity(true);
 
         if (castAnimTicks > 0) castAnimTicks--;
@@ -295,6 +282,26 @@ public class TheChoirOfTheRiftEntity extends PrismaticBossEntity implements GeoE
         pendingTicks = CAST_RELEASE;
     }
 
+    /** The least ticks between two Superclusters, and between two Refraction Prisms. */
+    public static final int CLUSTER_GAP = 160, PRISM_GAP = 120;
+    /** The tick each last came with a volley. */
+    private int lastCluster, lastPrism;
+
+    /** What a volley brings along: a Supercluster on the target once its time is up, else a Refraction Prism overhead once that is. */
+    public void volleyExtra(ServerLevel sl, LivingEntity target) {
+        if (tickCount - lastCluster >= CLUSTER_GAP) {
+            lastCluster = tickCount;
+            PrismaticSuperclusterEntity cluster = new PrismaticSuperclusterEntity(sl, this, 14.0F, 5.2F);
+            cluster.setPos(target.getX(), target.getY() + 0.05, target.getZ());
+            sl.addFreshEntity(cluster);
+        } else if (tickCount - lastPrism >= PRISM_GAP) {
+            lastPrism = tickCount;
+            RefractionPrismEntity prism = new RefractionPrismEntity(sl, this, 8.0F, sl.random.nextFloat(), 0);
+            prism.setPos(getX(), getY() + 3.2, getZ());
+            sl.addFreshEntity(prism);
+        }
+    }
+
     private void releaseSpell(ServerLevel sl, LivingEntity target, int spell) {
         BossStatsData stats = getBossStats();
         float mult = (float) stats.spellPowerMultiplier();
@@ -315,16 +322,7 @@ public class TheChoirOfTheRiftEntity extends PrismaticBossEntity implements GeoE
                 shard.setDeltaMovement(dir.yRot(yaw).scale(1.35));
                 sl.addFreshEntity(shard);
             }
-            // once per volley, not once per shard
-            if (this.tickCount % 160 == 0) {
-                PrismaticSuperclusterEntity cluster = new PrismaticSuperclusterEntity(sl, this, 14.0F, 5.2F);
-                cluster.setPos(target.getX(), target.getY() + 0.05, target.getZ());
-                sl.addFreshEntity(cluster);
-            } else if (this.tickCount % 120 == 0) {
-                RefractionPrismEntity prism = new RefractionPrismEntity(sl, this, 8.0F, sl.random.nextFloat(), 0);
-                prism.setPos(getX(), getY() + 3.2, getZ());
-                sl.addFreshEntity(prism);
-            }
+            volleyExtra(sl, target);
         } else if (spell == SPELL_LASH) {
             // Lash of the Choir close-mid burst, on the marked ring
             sl.playSound(null, blockPosition(), ModSounds.LASH_WHIP.get(), SoundSource.HOSTILE, 1.8F, 0.95F);
@@ -341,7 +339,8 @@ public class TheChoirOfTheRiftEntity extends PrismaticBossEntity implements GeoE
                 }
             }
             sl.sendParticles(ModParticles.STAR_SPARK.get(), lashAt.x, lashAt.y + 1.0, lashAt.z, 10, 1.2, 0.6, 1.2, 0.02);
-            for (LivingEntity hit : sl.getEntitiesOfClass(LivingEntity.class, box, e -> e != this && e.isAlive())) {
+            for (LivingEntity hit : sl.getEntitiesOfClass(LivingEntity.class, box,
+                    e -> e != this && e.isAlive() && !ModTags.Entities.areKin(this, e))) {
                 hit.hurt(ModDamageTypes.refraction(level(), this), 10.0F * mult);
             }
         } else {

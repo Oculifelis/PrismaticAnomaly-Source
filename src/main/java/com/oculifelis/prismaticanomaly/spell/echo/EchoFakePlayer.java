@@ -29,6 +29,7 @@ public class EchoFakePlayer extends FakePlayer {
         this.ownerUuid = owner.getUUID();
         this.side = side;
         this.damageShare = damageShare;
+        com.oculifelis.prismaticanomaly.spell.CasterRules.standIn(getUUID(), ownerUuid);
     }
 
     public UUID getOwnerUuid() {

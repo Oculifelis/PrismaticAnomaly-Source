@@ -91,7 +91,7 @@ public class StarlightDelugeSpell extends AbstractPrismaticSpell {
         // Find all hostile targets inside a 18-block killzone around the target point
         List<LivingEntity> enemies = level.getEntitiesOfClass(LivingEntity.class,
                 new AABB(targetCenter, targetCenter).inflate(18.0),
-                e -> e != entity && e.isAlive() && !e.isSpectator() && !e.isAlliedTo(entity));
+                e -> e != entity && e.isAlive() && !e.isSpectator() && !e.isAlliedTo(entity) && !CasterRules.spares(entity, e));
 
         // Open / sustain the colossal 12-Gate Reality Marble Vault overhead
         if (!level.isClientSide) {

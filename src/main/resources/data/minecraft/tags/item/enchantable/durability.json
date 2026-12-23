@@ -11,6 +11,10 @@
     {
       "id": "prismatic_anomaly:choir_lash_whip",
       "required": false
+    },
+    {
+      "id": "prismatic_anomaly:spectrum_longbow",
+      "required": false
     }
   ]
 }

@@ -39,6 +39,7 @@ public final class KitModel {
     public enum Layer { ALL, GLOWING, LIT }
 
     private static final Map<String, KitModel> CACHE = new ConcurrentHashMap<>();
+    private static final java.util.Set<String> FAILED = ConcurrentHashMap.newKeySet();
 
     public final String name;
     public final int sheetW, sheetH;
@@ -78,13 +79,17 @@ public final class KitModel {
     public static KitModel get(String name) {
         KitModel m = CACHE.get(name);
         if (m != null) return m;
+        // a missing or broken file is tried once per reload, not once per frame
+        if (FAILED.contains(name)) return null;
         m = load(Minecraft.getInstance().getResourceManager(), name);
         if (m != null) CACHE.put(name, m);
+        else FAILED.add(name);
         return m;
     }
 
     public static void clear(ResourceManager manager) {
         CACHE.clear();
+        FAILED.clear();
     }
 
     private static KitModel load(ResourceManager manager, String name) {

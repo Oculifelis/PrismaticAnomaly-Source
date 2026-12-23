@@ -1,5 +1,6 @@
 package com.oculifelis.prismaticanomaly.entity.spell;
 
+import com.oculifelis.prismaticanomaly.spell.CasterRules;
 import com.oculifelis.prismaticanomaly.registry.ModDamageTypes;
 import com.oculifelis.prismaticanomaly.registry.ModEntities;
 import com.oculifelis.prismaticanomaly.registry.ModParticles;
@@ -96,7 +97,7 @@ public class RefractionPrismEntity extends Entity {
         if (activeAge >= 8 && (cycle == 0 || cycle == 5)) {
             AABB box = getBoundingBox().inflate(24.0);
             List<LivingEntity> targets = sl.getEntitiesOfClass(LivingEntity.class, box,
-                    e -> e != owner && e.isAlive() && !e.isSpectator() && (owner == null || !e.isAlliedTo(owner)));
+                    e -> e != owner && e.isAlive() && !e.isSpectator() && (owner == null || !e.isAlliedTo(owner)) && !CasterRules.spares(sl, ownerUuid, e));
             LivingEntity target = targets.stream().min(Comparator.comparingDouble(e -> e.distanceToSqr(this))).orElse(null);
 
             if (target != null) {

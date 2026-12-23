@@ -1,5 +1,7 @@
 package com.oculifelis.prismaticanomaly.entity.spell;
 
+import net.minecraft.world.entity.player.Player;
+import com.oculifelis.prismaticanomaly.spell.CasterRules;
 import com.oculifelis.prismaticanomaly.registry.ModDamageTypes;
 import net.minecraft.core.particles.ParticleTypes;
 import com.oculifelis.prismaticanomaly.registry.ModEffects;
@@ -75,7 +77,8 @@ public class SupernovaRiftEntity extends Entity {
         AABB box = new AABB(getX() - radius * 1.4, getY() - 8.0, getZ() - radius * 1.4,
                 getX() + radius * 1.4, getY() + 26.0, getZ() + radius * 1.4);
         List<LivingEntity> targets = sl.getEntitiesOfClass(LivingEntity.class, box,
-                e -> e != owner && e.isAlive() && !e.getType().is(ModTags.Entities.RIFT_IMMUNE));
+                e -> e != owner && e.isAlive() && !e.getType().is(ModTags.Entities.RIFT_IMMUNE) && (owner == null || !e.isAlliedTo(owner)) && !(e instanceof Player p && p.isCreative())
+                        && !CasterRules.spares(sl, ownerUuid, e));
 
         // Phase 1: 7 Ascending Sky Circles lock in with rising harmonic chimes
         if (age == 4 || age == 12 || age == 20 || age == 28 || age == 36 || age == 44 || age == 52) {
@@ -167,6 +170,7 @@ public class SupernovaRiftEntity extends Entity {
         damage = tag.getFloat("Damage");
         if (tag.contains("Radius")) entityData.set(RADIUS, tag.getFloat("Radius"));
         if (tag.hasUUID("Owner")) ownerUuid = tag.getUUID("Owner");
+        age = tag.getInt("Age");
     }
 
     @Override
@@ -174,5 +178,6 @@ public class SupernovaRiftEntity extends Entity {
         tag.putFloat("Damage", damage);
         tag.putFloat("Radius", getRadius());
         if (ownerUuid != null) tag.putUUID("Owner", ownerUuid);
+        tag.putInt("Age", age);
     }
 }

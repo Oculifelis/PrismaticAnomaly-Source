@@ -1,5 +1,7 @@
 package com.oculifelis.prismaticanomaly.entity.spell;
 
+import net.minecraft.world.entity.player.Player;
+import com.oculifelis.prismaticanomaly.spell.CasterRules;
 import com.oculifelis.prismaticanomaly.registry.ModDamageTypes;
 import com.oculifelis.prismaticanomaly.registry.ModEntities;
 import com.oculifelis.prismaticanomaly.registry.ModParticles;
@@ -133,7 +135,8 @@ public class GravityCarouselEntity extends Entity {
         // Catch new mobs inside the cylinder under and around the rings.
         AABB box = new AABB(getX() - radius, getY() - 2.0, getZ() - radius, getX() + radius, getY() + CORE_HEIGHT + 4.0, getZ() + radius);
         List<LivingEntity> found = sl.getEntitiesOfClass(LivingEntity.class, box,
-                e -> e != owner && e.isAlive() && !e.getType().is(ModTags.Entities.GRAVITY_CAROUSEL_IMMUNE));
+                e -> e != owner && e.isAlive() && !e.getType().is(ModTags.Entities.GRAVITY_CAROUSEL_IMMUNE) && (owner == null || !e.isAlliedTo(owner)) && !(e instanceof Player p && p.isCreative())
+                        && !CasterRules.spares(sl, ownerUuid, e));
         for (LivingEntity e : found) {
             if (!riders.containsKey(e.getUUID())) riders.put(e.getUUID(), riders.size());
         }
@@ -214,6 +217,7 @@ public class GravityCarouselEntity extends Entity {
         damage = tag.getFloat("Damage");
         if (tag.contains("Radius")) entityData.set(RADIUS, tag.getFloat("Radius"));
         if (tag.hasUUID("Owner")) ownerUuid = tag.getUUID("Owner");
+        age = tag.getInt("Age");
     }
 
     @Override
@@ -221,5 +225,6 @@ public class GravityCarouselEntity extends Entity {
         tag.putFloat("Damage", damage);
         tag.putFloat("Radius", getRadius());
         if (ownerUuid != null) tag.putUUID("Owner", ownerUuid);
+        tag.putInt("Age", age);
     }
 }

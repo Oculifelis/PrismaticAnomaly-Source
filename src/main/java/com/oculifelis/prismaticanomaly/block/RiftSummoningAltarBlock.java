@@ -1,5 +1,9 @@
 package com.oculifelis.prismaticanomaly.block;
 
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.TooltipFlag;
+import java.util.List;
 import com.oculifelis.prismaticanomaly.entity.boss.TheChoirOfTheRiftEntity;
 import com.oculifelis.prismaticanomaly.entity.boss.HyperfoldBossEntity;
 import com.oculifelis.prismaticanomaly.entity.boss.TheThousandFacetsEntity;
@@ -47,6 +51,11 @@ public class RiftSummoningAltarBlock extends Block {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (level instanceof ServerLevel sl) {
+            // On Peaceful the boss would vanish at once and take the offering with it.
+            if (sl.getDifficulty() == Difficulty.PEACEFUL) {
+                player.displayClientMessage(Component.translatable("message.prismatic_anomaly.boss_refused.peaceful").withStyle(ChatFormatting.LIGHT_PURPLE), true);
+                return ItemInteractionResult.FAIL;
+            }
             // The offering is spent only once the boss is really in the world (another mod may cancel the spawn).
             if (isIchor) {
                 TheChoirOfTheRiftEntity boss = ModEntities.THE_CHOIR_OF_THE_RIFT.get().create(sl);
@@ -86,6 +95,12 @@ public class RiftSummoningAltarBlock extends Block {
             }
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
+        tooltip.add(Component.translatable("tooltip.prismatic_anomaly.rift_summoning_altar").withStyle(ChatFormatting.AQUA));
     }
 
     private static void spend(ItemStack stack, Player player) {

@@ -12,7 +12,7 @@ public final class PrismaticServerConfig {
     public static final ModConfigSpec SPEC;
 
     public static final ModConfigSpec.EnumValue<UnlockMode> PRISMATIC_UNLOCK_MODE;
-    public static final ModConfigSpec.BooleanValue ALLOW_ADDON_SCROLL_LOOTING;
+    public static final ModConfigSpec.ConfigValue<Boolean> ALLOW_ADDON_SCROLL_LOOTING;
     public static final ModConfigSpec.DoubleValue GLOBAL_DAMAGE_MULTIPLIER;
     public static final ModConfigSpec.IntValue SHATTERED_SELF_DURATION;
     public static final ModConfigSpec.DoubleValue SHATTERED_SELF_FLY_SPEED;
@@ -21,7 +21,7 @@ public final class PrismaticServerConfig {
     public static final ModConfigSpec.IntValue HARDLIGHT_REGROW_DELAY;
     public static final ModConfigSpec.DoubleValue HARDLIGHT_POOL_PER_LEVEL;
 
-    public static final ModConfigSpec.BooleanValue CURIO_LANDED_HITS_ONLY;
+    public static final ModConfigSpec.ConfigValue<Boolean> CURIO_LANDED_HITS_ONLY;
 
     public static final ModConfigSpec.IntValue LAST_HUE_DURATION;
     public static final ModConfigSpec.DoubleValue LAST_HUE_RADIUS;
@@ -48,7 +48,7 @@ public final class PrismaticServerConfig {
                 .defineEnum("prismaticUnlockMode", UnlockMode.ALL);
         ALLOW_ADDON_SCROLL_LOOTING = builder
                 .comment("If true, Prismatic Anomaly scrolls may appear in spell loot tables.")
-                .define("allowAddonScrollLooting", false);
+                .define("allowAddonScrollLooting", false, PrismaticCommonConfig.ON_OFF);
         GLOBAL_DAMAGE_MULTIPLIER = builder
                 .comment("Global multiplier applied to all Prismatic Anomaly spell damage values.")
                 .defineInRange("globalDamageMultiplier", 1.0D, 0.1D, 10.0D);
@@ -72,11 +72,11 @@ public final class PrismaticServerConfig {
 
         builder.push("curios");
         CURIO_LANDED_HITS_ONLY = builder.comment("If true, the Hardlight Band, Ocular Pendant and Tesseract Catalyst trigger only on hits that land, not on hits a shield blocked or the hurt timer ignored.")
-                .define("triggerOnLandedHitsOnly", true);
+                .define("triggerOnLandedHitsOnly", true, PrismaticCommonConfig.ON_OFF);
         builder.pop();
 
         builder.push("last_hue");
-        LAST_HUE_DURATION = builder.comment("Last Hue duration in ticks.")
+        LAST_HUE_DURATION = builder.comment("Last Hue duration in ticks at level 1. Each level after adds 40.")
                 .defineInRange("duration", 600, 20, 3600);
         LAST_HUE_RADIUS = builder.comment("Radius in blocks when choosing allies to ward.")
                 .defineInRange("radius", 10.0, 0.0, 32.0);

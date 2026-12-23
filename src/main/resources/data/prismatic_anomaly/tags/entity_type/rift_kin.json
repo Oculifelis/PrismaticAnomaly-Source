@@ -1,0 +1,53 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "prismatic_anomaly:lumen_wisp",
+      "required": false
+    },
+    {
+      "id": "prismatic_anomaly:prismweaver_acolyte",
+      "required": false
+    },
+    {
+      "id": "prismatic_anomaly:lens_cantor",
+      "required": false
+    },
+    {
+      "id": "prismatic_anomaly:rift_touched_acolyte",
+      "required": false
+    },
+    {
+      "id": "prismatic_anomaly:refracted_sentinel",
+      "required": false
+    },
+    {
+      "id": "prismatic_anomaly:prism_stag",
+      "required": false
+    },
+    {
+      "id": "prismatic_anomaly:lantern_ape",
+      "required": false
+    },
+    {
+      "id": "prismatic_anomaly:lantern_chest_ape",
+      "required": false
+    },
+    {
+      "id": "prismatic_anomaly:crest_raptor",
+      "required": false
+    },
+    {
+      "id": "prismatic_anomaly:the_choir_of_the_rift",
+      "required": false
+    },
+    {
+      "id": "prismatic_anomaly:the_hyperfold",
+      "required": false
+    },
+    {
+      "id": "prismatic_anomaly:the_thousand_facets",
+      "required": false
+    }
+  ]
+}

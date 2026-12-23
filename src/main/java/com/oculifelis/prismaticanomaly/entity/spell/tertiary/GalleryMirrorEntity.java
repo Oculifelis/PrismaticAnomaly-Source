@@ -275,7 +275,7 @@ public class GalleryMirrorEntity extends TertiarySpellEntity {
     public static List<LivingEntity> cone(Level level, LivingEntity caster, Vec3 start, Vec3 dir, double length, double widthFactor, double minDot) {
         Vec3 mid = start.add(dir.scale(length * 0.5));
         return level.getEntitiesOfClass(LivingEntity.class, new AABB(mid, mid).inflate(length * widthFactor),
-                e -> e != caster && e.isAlive() && !e.isAlliedTo(caster)
+                e -> e != caster && e.isAlive() && !e.isAlliedTo(caster) && !com.oculifelis.prismaticanomaly.spell.CasterRules.spares(caster, e)
                         && e.getBoundingBox().getCenter().distanceTo(start) <= length + 1.0
                         && e.getBoundingBox().getCenter().subtract(start).normalize().dot(dir) > minDot);
     }

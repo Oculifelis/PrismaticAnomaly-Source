@@ -70,7 +70,7 @@ public class LashOfTheChoirSpell extends AbstractPrismaticSpell {
         slash.setPos(entity.getX(), entity.getY() + 1.1, entity.getZ());
         level.addFreshEntity(slash);
         AABB box = entity.getBoundingBox().inflate(range);
-        for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, box, e -> e != entity && e.isAlive())) {
+        for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, box, e -> e != entity && e.isAlive() && !e.isAlliedTo(entity) && !CasterRules.spares(entity, e))) {
             Vec3 toTarget = target.position().subtract(entity.position());
             if (toTarget.length() <= range && toTarget.normalize().dot(look) > 0.35) {
                 DamageSources.applyDamage(target, dmg, getDamageSource(entity));

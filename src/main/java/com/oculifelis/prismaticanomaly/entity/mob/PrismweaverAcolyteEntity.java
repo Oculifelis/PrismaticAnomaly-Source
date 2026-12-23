@@ -175,14 +175,18 @@ public class PrismweaverAcolyteEntity extends Monster {
 
         // Keep mid-range distance & blink away if rushed
         if (distSqr < 25.0 && --blinkCooldown <= 0) {
-            Vec3 away = position().subtract(target.position()).normalize().scale(7.0);
-            BlinkAfterimageEntity after = new BlinkAfterimageEntity(sl, this, 5.0F);
-            after.setPos(getX(), getY(), getZ());
-            sl.addFreshEntity(after);
-            setPos(getX() + away.x, getY() + 0.5, getZ() + away.z);
-            sl.playSound(null, blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.4F, 1.25F);
-            sl.sendParticles(ModParticles.STAR_SPARK.get(), getX(), getY() + 1.0, getZ(), 18, 0.5, 0.8, 0.5, 0.1);
-            blinkCooldown = 110;
+            Vec3 spot = blinkSpot(position().subtract(target.position()).normalize());
+            if (spot == null) {
+                blinkCooldown = 20;   // cornered: look again in a second
+            } else {
+                BlinkAfterimageEntity after = new BlinkAfterimageEntity(sl, this, 5.0F);
+                after.setPos(getX(), getY(), getZ());
+                sl.addFreshEntity(after);
+                setPos(spot.x, spot.y, spot.z);
+                sl.playSound(null, blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.4F, 1.25F);
+                sl.sendParticles(ModParticles.STAR_SPARK.get(), getX(), getY() + 1.0, getZ(), 18, 0.5, 0.8, 0.5, 0.1);
+                blinkCooldown = 110;
+            }
         }
 
         if (orbTimer >= 0) {
@@ -218,6 +222,29 @@ public class PrismweaverAcolyteEntity extends Monster {
         }
     }
 
+    /**
+     * Where a blink along {@code away} ends: up to seven blocks off, never through a wall and never where the ground is
+     * more than four blocks down. Steps of one block are climbed. Null when there is no such spot two blocks off or more.
+     */
+    @javax.annotation.Nullable
+    public Vec3 blinkSpot(Vec3 away) {
+        Vec3 best = null;
+        double up = 0.0;   // level with the floor, so a ceiling two blocks up is no obstacle
+        for (double d = 0.5; d <= 7.0; d += 0.5) {
+            net.minecraft.world.phys.AABB box = getBoundingBox().move(away.x * d, up, away.z * d);
+            if (!level().noCollision(this, box)) {
+                double step = level().noCollision(this, box.move(0, 0.5, 0)) ? 0.5 : 1.0;
+                box = box.move(0, step, 0);
+                if (!level().noCollision(this, box)) break;
+                up += step;
+            }
+            if (d >= 2.0 && !level().noCollision(this, box.expandTowards(0, -4, 0))) {
+                best = position().add(away.x * d, up, away.z * d);
+            }
+        }
+        return best;
+    }
+
     /** Chance that an acolyte spawned in the world brings a Lens Cantor along. */
     public static final float CANTOR_ESCORT_CHANCE = 0.12F;
 
@@ -234,7 +261,9 @@ public class PrismweaverAcolyteEntity extends Monster {
             if (cantor != null) {
                 double a = level.getRandom().nextDouble() * Math.PI * 2;
                 cantor.moveTo(getX() + Math.cos(a) * 2.5, getY(), getZ() + Math.sin(a) * 2.5, getYRot(), 0);
-                if (level.noCollision(cantor)) {
+                // only onto solid ground with room for it, never into the air off a ledge
+                if (level.noCollision(cantor) && net.minecraft.world.entity.SpawnPlacements.isSpawnPositionOk(
+                        cantor.getType(), level, cantor.blockPosition())) {
                     cantor.finalizeSpawn(level, difficulty, net.minecraft.world.entity.MobSpawnType.REINFORCEMENT, null);
                     level.addFreshEntityWithPassengers(cantor);
                 }

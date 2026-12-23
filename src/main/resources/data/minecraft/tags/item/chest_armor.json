@@ -2,7 +2,15 @@
   "replace": false,
   "values": [
     {
+      "id": "prismatic_anomaly:prismweaver_robes",
+      "required": false
+    },
+    {
       "id": "prismatic_anomaly:astral_celebrant_robes",
+      "required": false
+    },
+    {
+      "id": "prismatic_anomaly:choir_regalia_vestments",
       "required": false
     }
   ]

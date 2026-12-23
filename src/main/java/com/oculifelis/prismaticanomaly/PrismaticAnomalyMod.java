@@ -113,15 +113,33 @@ public class PrismaticAnomalyMod {
         }
     }
 
-    /** Natural overworld spawns for the two hostile mobs that have biome spawn entries. */
+    /**
+     * Where each creature may spawn. Biome and dark-structure spawns follow the monster rules; the spire and observatory
+     * guards (sentinel and beasts) spawn in any light, but always standing on solid ground, never in mid-air.
+     */
     private void onRegisterSpawnPlacements(RegisterSpawnPlacementsEvent event) {
-        if (!Feature.RIFT_CREATURES.on()) return;
-        event.register(ModEntities.LUMEN_WISP.get(), SpawnPlacementTypes.ON_GROUND,
-                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.PRISMWEAVER_ACOLYTE.get(), SpawnPlacementTypes.ON_GROUND,
-                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.LENS_CANTOR.get(), SpawnPlacementTypes.ON_GROUND,
-                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        if (Feature.RIFT_CREATURES.on()) {
+            event.register(ModEntities.LUMEN_WISP.get(), SpawnPlacementTypes.ON_GROUND,
+                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+            event.register(ModEntities.PRISMWEAVER_ACOLYTE.get(), SpawnPlacementTypes.ON_GROUND,
+                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+            event.register(ModEntities.LENS_CANTOR.get(), SpawnPlacementTypes.ON_GROUND,
+                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+            event.register(ModEntities.RIFT_TOUCHED_ACOLYTE.get(), SpawnPlacementTypes.ON_GROUND,
+                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+            event.register(ModEntities.REFRACTED_SENTINEL.get(), SpawnPlacementTypes.ON_GROUND,
+                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkAnyLightMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        }
+        if (Feature.BEASTS.on()) {
+            event.register(ModEntities.PRISM_STAG.get(), SpawnPlacementTypes.ON_GROUND,
+                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkAnyLightMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+            event.register(ModEntities.LANTERN_APE.get(), SpawnPlacementTypes.ON_GROUND,
+                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkAnyLightMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+            event.register(ModEntities.LANTERN_CHEST_APE.get(), SpawnPlacementTypes.ON_GROUND,
+                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkAnyLightMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+            event.register(ModEntities.CREST_RAPTOR.get(), SpawnPlacementTypes.ON_GROUND,
+                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkAnyLightMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        }
     }
 
     private void onEntityAttributeModification(EntityAttributeModificationEvent event) {

@@ -106,6 +106,23 @@
           }
         }
       }
+    },
+    "prismatic_anomaly:the_hyperfold": {
+      "neoforge:conditions": [
+        {
+          "type": "prismatic_anomaly:feature",
+          "feature": "bosses"
+        }
+      ],
+      "value": {
+        "max_health": 450.0,
+        "armor": 10.0,
+        "armor_toughness": 0.0,
+        "attack_damage": 14.0,
+        "spell_power_multiplier": 1.0,
+        "phase_two_threshold": 0.5,
+        "base_cast_interval_ticks": 44
+      }
     }
   }
 }

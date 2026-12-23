@@ -1,5 +1,6 @@
 package com.oculifelis.prismaticanomaly.entity.spell;
 
+import com.oculifelis.prismaticanomaly.registry.ModTags;
 import com.oculifelis.prismaticanomaly.registry.ModDamageTypes;
 import com.oculifelis.prismaticanomaly.registry.ModEntities;
 import com.oculifelis.prismaticanomaly.spell.PrismaticSynergyHandler;
@@ -67,7 +68,7 @@ public class FacetShockwaveEntity extends Entity {
             return;
         }
         for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(r + 1.5, 2.0, r + 1.5),
-                e -> e != owner && e.isAlive() && !e.isSpectator() && !(e instanceof Player p && p.isCreative()) && !hit.contains(e.getId()))) {
+                e -> e != owner && e.isAlive() && !e.isSpectator() && !(e instanceof Player p && p.isCreative()) && !hit.contains(e.getId()) && !ModTags.Entities.areKin(owner, e))) {
             double dx = e.getX() - getX(), dz = e.getZ() - getZ();
             double d = Math.sqrt(dx * dx + dz * dz);
             double up = e.getY() - getY();

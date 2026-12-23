@@ -158,7 +158,7 @@ public class RefractedSentinelEntity extends Monster {
         sl.addFreshEntity(slash);
         sl.playSound(null, blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 1.6F, 0.75F);
         AABB aoe = getBoundingBox().inflate(4.2);
-        for (LivingEntity victim : sl.getEntitiesOfClass(LivingEntity.class, aoe, e -> e != this && e.isAlive() && !e.isAlliedTo(this))) {
+        for (LivingEntity victim : sl.getEntitiesOfClass(LivingEntity.class, aoe, e -> e != this && e.isAlive() && !e.isAlliedTo(this) && !com.oculifelis.prismaticanomaly.registry.ModTags.Entities.areKin(this, e))) {
             victim.hurt(sl.damageSources().mobAttack(this), 8.5F);
             PrismaticSynergyHandler.applyRefraction(victim, 140, 1);
         }

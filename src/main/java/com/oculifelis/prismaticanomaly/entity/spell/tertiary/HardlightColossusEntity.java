@@ -43,6 +43,7 @@ public class HardlightColossusEntity extends TertiarySpellEntity {
     public static final int PUNCH_TICKS = 9;
 
     private boolean lastSwinging;
+    private int lastSwingTime;
     private int pendingPunch = -1;
 
     public HardlightColossusEntity(EntityType<? extends HardlightColossusEntity> type, Level level) {
@@ -77,7 +78,9 @@ public class HardlightColossusEntity extends TertiarySpellEntity {
     protected void serverTick(ServerLevel level, LivingEntity owner, int age) {
         setPos(owner.position());
         boolean swinging = owner.swinging;
-        if (swinging && !lastSwinging && age >= FORM && age < duration() - FADE && age - punchTick() >= 5) {
+        // a swing begun before the last one ended keeps the flag up and only sends the swing clock back
+        boolean began = swinging && (!lastSwinging || owner.swingTime < lastSwingTime);
+        if (began && age >= FORM && age < duration() - FADE && age - punchTick() >= 5) {
             int arm = 1 - punchArm();
             entityData.set(PUNCH_ARM, arm);
             entityData.set(PUNCH_TICK, age);
@@ -86,6 +89,7 @@ public class HardlightColossusEntity extends TertiarySpellEntity {
                     0.9F + random.nextFloat() * 0.2F);
         }
         lastSwinging = swinging;
+        lastSwingTime = owner.swingTime;
         if (age == pendingPunch) {
             pendingPunch = -1;
             land(level, owner);

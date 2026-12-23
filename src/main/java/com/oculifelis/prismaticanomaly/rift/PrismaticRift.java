@@ -1,11 +1,14 @@
 package com.oculifelis.prismaticanomaly.rift;
 
+import net.minecraft.world.Difficulty;
 import com.fundamentum.moon.Moons;
 import com.fundamentum.moon.NightEvent;
 import com.fundamentum.moon.NightEvents;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonPrimitive;
+import com.oculifelis.prismaticanomaly.PrismaticAnomalyMod;
 import com.oculifelis.prismaticanomaly.entity.boss.PrismaticBossEntity;
 import com.oculifelis.prismaticanomaly.entity.spell.PrismaticRiftEntity;
 import com.oculifelis.prismaticanomaly.mixin.MobAccessor;
@@ -30,8 +33,11 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -43,6 +49,10 @@ import java.util.List;
 public final class PrismaticRift implements NightEvents.Listener {
     public static final String EVENT = "prismatic_anomaly:prismatic_rift";
     public static final String TAG = "prismatic_rift";
+    /** The data file behind the event, as named in the log. */
+    public static final String FILE = "data/prismatic_anomaly/fundamentum/night_events/prismatic_rift.json";
+    /** The most mobs one spawn entry may ask for per player and wave. */
+    private static final int MAX_COUNT = 64;
 
     private record State(int waves, long next) {}
 
@@ -89,6 +99,10 @@ public final class PrismaticRift implements NightEvents.Listener {
     public static void init() {
         NightEvents.addListener(new PrismaticRift());
         NeoForge.EVENT_BUS.addListener(PrismaticRift::onJoin);
+        NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> report());
+        NeoForge.EVENT_BUS.addListener((OnDatapackSyncEvent e) -> {
+            if (e.getPlayer() == null) report();   // a /reload, not one player joining
+        });
     }
 
     private static WaveData data(ServerLevel level) {
@@ -111,22 +125,140 @@ public final class PrismaticRift implements NightEvents.Listener {
         return s == null ? 0 : s.waves();
     }
 
-    /** Starts the rift at {@code pos}; returns Fundamentum's refusal reason, or empty when it started. */
+    /**
+     * Starts the rift at {@code pos}; returns the reason it can't, or empty when it started. Peaceful is refused here, as
+     * its creatures would vanish at once; the other reasons are Fundamentum's.
+     */
     public static java.util.Optional<String> start(ServerLevel level, BlockPos pos) {
+        if (level.getDifficulty() == Difficulty.PEACEFUL) return java.util.Optional.of("peaceful");
         return NightEvents.start(level, EVENT, pos);
+    }
+
+    /** After a world load or a /reload: one line naming the file and everything in it that is wrong. */
+    private static void report() {
+        List<String> wrong = problems(NightEvents.EVENTS.raw(ResourceLocation.parse(EVENT)));
+        if (!wrong.isEmpty()) {
+            PrismaticAnomalyMod.LOGGER.error("{} has mistakes: {}. The Prismatic Rift uses safe values for these; fix the file and run /reload",
+                    FILE, String.join("; ", wrong));
+        }
+    }
+
+    /**
+     * What the event's own {@code "rift"} block gets wrong, empty when it is fine. A wrong number uses its default, and a
+     * wrong list entry is left out, so a mistake never stops the night. An id nothing has registered is no mistake: its
+     * mod or feature group may be off.
+     */
+    public static List<String> problems(JsonObject event) {
+        List<String> out = new ArrayList<>();
+        if (event == null) {
+            return out;
+        }
+        if (!(event.get("rift") instanceof JsonObject rift)) {
+            out.add("\"rift\" is missing or is not an object");
+            return out;
+        }
+        numbers(rift, "rift", out, "first_wave_delay", "wave_ticks", "spawn_radius");
+        if (!rift.has("waves")) {
+            out.add("rift.waves is missing");
+        }
+        JsonArray waves = checkedList(rift, "rift", "waves", out);
+        for (int w = 0; w < waves.size(); w++) {
+            if (!(waves.get(w) instanceof JsonObject wave)) continue;
+            String at = "rift.waves[" + w + "]";
+            if (!wave.has("spawns")) {
+                out.add(at + ".spawns is missing");
+            }
+            JsonArray spawns = checkedList(wave, at, "spawns", out);
+            for (int k = 0; k < spawns.size(); k++) {
+                if (!(spawns.get(k) instanceof JsonObject s)) continue;
+                String spawn = at + ".spawns[" + k + "]";
+                id(s, spawn, "entity", out);
+                numbers(s, spawn, out, "count", "height");
+            }
+        }
+        if (rift.has("boss")) {
+            if (rift.get("boss") instanceof JsonObject boss) {
+                id(boss, "rift.boss", "entity", out);
+                numbers(boss, "rift.boss", out, "chance", "height");
+            } else {
+                out.add("rift.boss is not an object");
+            }
+        }
+        JsonArray drops = checkedList(rift, "rift", "bonus_drops", out);
+        for (int k = 0; k < drops.size(); k++) {
+            if (!(drops.get(k) instanceof JsonObject d)) continue;
+            String drop = "rift.bonus_drops[" + k + "]";
+            id(d, drop, "item", out);
+            numbers(d, drop, out, "chance", "min", "max");
+        }
+        return out;
+    }
+
+    private static void numbers(JsonObject o, String at, List<String> out, String... keys) {
+        for (String k : keys) {
+            if (o.has(k) && !(o.get(k) instanceof JsonPrimitive p && p.isNumber())) {
+                out.add(at + "." + k + " is not a number");
+            }
+        }
+    }
+
+    private static void id(JsonObject o, String at, String k, List<String> out) {
+        if (!o.has(k)) {
+            out.add(at + "." + k + " is missing");
+        } else if (idOf(o, k) == null) {
+            out.add(at + "." + k + " is not an id");
+        }
+    }
+
+    private static JsonArray checkedList(JsonObject o, String at, String k, List<String> out) {
+        if (!o.has(k)) {
+            return new JsonArray();
+        }
+        if (!(o.get(k) instanceof JsonArray a)) {
+            out.add(at + "." + k + " is not a list");
+            return new JsonArray();
+        }
+        for (int i = 0; i < a.size(); i++) {
+            if (!a.get(i).isJsonObject()) {
+                out.add(at + "." + k + "[" + i + "] is not an object");
+            }
+        }
+        return a;
     }
 
     private static JsonObject rift(NightEvent event) {
         JsonObject j = event.json();
-        return j != null && j.has("rift") ? j.getAsJsonObject("rift") : new JsonObject();
+        return j != null && j.get("rift") instanceof JsonObject r ? r : new JsonObject();
     }
 
     private static int intOr(JsonObject o, String k, int d) {
-        return o.has(k) ? o.get(k).getAsInt() : d;
+        return (int) doubleOr(o, k, d);
     }
 
     private static double doubleOr(JsonObject o, String k, double d) {
-        return o.has(k) ? o.get(k).getAsDouble() : d;
+        return o.get(k) instanceof JsonPrimitive p && p.isNumber() ? p.getAsDouble() : d;
+    }
+
+    /** A list of the file, empty when it is missing or something else; entries that are no objects are left out. */
+    private static JsonArray list(JsonObject o, String k) {
+        JsonArray out = new JsonArray();
+        if (o.get(k) instanceof JsonArray a) {
+            for (JsonElement e : a) {
+                if (e.isJsonObject()) out.add(e);
+            }
+        }
+        return out;
+    }
+
+    /** The id in a field, or null when the field is missing or holds no id. */
+    private static ResourceLocation idOf(JsonObject o, String k) {
+        return o.get(k) instanceof JsonPrimitive p && p.isString() ? ResourceLocation.tryParse(p.getAsString()) : null;
+    }
+
+    /** The entity type an entry names, or null when it names none that exists. */
+    private static EntityType<?> typeOf(JsonObject o) {
+        ResourceLocation rl = idOf(o, "entity");
+        return rl == null ? null : BuiltInRegistries.ENTITY_TYPE.getOptional(rl).orElse(null);
     }
 
     @Override
@@ -170,7 +302,7 @@ public final class PrismaticRift implements NightEvents.Listener {
             ensureRift(level, p);
         }
         JsonObject rift = rift(event);
-        JsonArray waves = rift.has("waves") ? rift.getAsJsonArray("waves") : new JsonArray();
+        JsonArray waves = list(rift, "waves");
         WaveData data = data(level);
         String run = run(level);
         if (data.state == null || !run.equals(data.run)) {
@@ -182,7 +314,7 @@ public final class PrismaticRift implements NightEvents.Listener {
         }
         JsonObject wave = waves.get(state.waves()).getAsJsonObject();
         boolean last = state.waves() == waves.size() - 1;
-        int radius = intOr(rift, "spawn_radius", 20);
+        int radius = Mth.clamp(intOr(rift, "spawn_radius", 20), 0, 128);
         boolean eligiblePlayer = false;
         boolean attemptedSpawn = false;
         boolean spawned = false;
@@ -191,17 +323,16 @@ public final class PrismaticRift implements NightEvents.Listener {
                 continue;
             }
             eligiblePlayer = true;
-            for (JsonElement el : wave.getAsJsonArray("spawns")) {
+            for (JsonElement el : list(wave, "spawns")) {
                 JsonObject s = el.getAsJsonObject();
-                EntityType<?> type = type(s.get("entity").getAsString());
-                for (int i = 0, n = intOr(s, "count", 1); type != null && i < n; i++) {
+                EntityType<?> type = typeOf(s);
+                for (int i = 0, n = Math.min(MAX_COUNT, intOr(s, "count", 1)); type != null && i < n; i++) {
                     attemptedSpawn = true;
                     spawned |= spawn(level, player, type, radius, intOr(s, "height", 0));
                 }
             }
-            if (last && rift.has("boss")) {
-                JsonObject boss = rift.getAsJsonObject("boss");
-                EntityType<?> type = type(boss.get("entity").getAsString());
+            if (last && rift.get("boss") instanceof JsonObject boss) {
+                EntityType<?> type = typeOf(boss);
                 if (type != null && level.getRandom().nextDouble() < doubleOr(boss, "chance", 1.0)) {
                     attemptedSpawn = true;
                     spawned |= spawn(level, player, type, radius + 8, intOr(boss, "height", 6));
@@ -211,11 +342,6 @@ public final class PrismaticRift implements NightEvents.Listener {
         if (eligiblePlayer && (spawned || !attemptedSpawn)) {
             data.set(run, new State(state.waves() + 1, level.getGameTime() + intOr(rift, "wave_ticks", 600)));
         }
-    }
-
-    private static EntityType<?> type(String id) {
-        ResourceLocation rl = ResourceLocation.tryParse(id);
-        return rl == null ? null : BuiltInRegistries.ENTITY_TYPE.getOptional(rl).orElse(null);
     }
 
     private static boolean spawn(ServerLevel level, ServerPlayer player, EntityType<?> type, int radius, int height) {
@@ -251,21 +377,18 @@ public final class PrismaticRift implements NightEvents.Listener {
             return;
         }
         JsonObject rift = rift(event);
-        if (!rift.has("bonus_drops")) {
-            return;
-        }
         RandomSource random = level.getRandom();
-        for (JsonElement el : rift.getAsJsonArray("bonus_drops")) {
+        for (JsonElement el : list(rift, "bonus_drops")) {
             JsonObject d = el.getAsJsonObject();
             if (random.nextDouble() >= doubleOr(d, "chance", 1.0)) {
                 continue;
             }
-            ResourceLocation rl = ResourceLocation.tryParse(d.get("item").getAsString());
+            ResourceLocation rl = idOf(d, "item");
             Item item = rl == null ? null : BuiltInRegistries.ITEM.getOptional(rl).orElse(null);
             if (item == null) {
                 continue;
             }
-            int min = intOr(d, "min", 1), max = Math.max(min, intOr(d, "max", min));
+            int min = Mth.clamp(intOr(d, "min", 1), 1, 64), max = Mth.clamp(intOr(d, "max", min), min, 64);
             dead.spawnAtLocation(new ItemStack(item, min + random.nextInt(max - min + 1)));
         }
     }

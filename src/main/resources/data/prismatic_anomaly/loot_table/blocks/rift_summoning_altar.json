@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "prismatic_anomaly:feature",
+      "feature": "bosses"
+    }
+  ],
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "prismatic_anomaly:rift_summoning_altar"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

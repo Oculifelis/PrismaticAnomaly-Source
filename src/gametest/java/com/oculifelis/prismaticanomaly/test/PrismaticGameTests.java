@@ -39,7 +39,7 @@ public class PrismaticGameTests {
     public PrismaticGameTests() { GameTestStopGuard.init(); }
 
     /** Passes a test at once when the feature group it covers is switched off in the config. */
-    private static boolean skipWhenOff(GameTestHelper helper, com.oculifelis.prismaticanomaly.config.Feature feature) {
+    static boolean skipWhenOff(GameTestHelper helper, com.oculifelis.prismaticanomaly.config.Feature feature) {
         if (feature.on()) return false;
         helper.succeed();
         return true;
@@ -50,7 +50,7 @@ public class PrismaticGameTests {
      * Iron's config sync tries to send to a connection with no channels and throws, so this one is added straight to the
      * level with a connection that drops every packet.
      */
-    private static ServerPlayer testPlayer(GameTestHelper helper) {
+    static ServerPlayer testPlayer(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         MinecraftServer server = level.getServer();
         GameProfile profile = new GameProfile(UUID.randomUUID(), "test-mage");
@@ -169,7 +169,7 @@ public class PrismaticGameTests {
         });
     }
 
-    private static void placeFacingEast(GameTestHelper helper, ServerPlayer player, double x, double y, double z) {
+    static void placeFacingEast(GameTestHelper helper, ServerPlayer player, double x, double y, double z) {
         net.minecraft.world.phys.Vec3 at = helper.absoluteVec(new net.minecraft.world.phys.Vec3(x, y, z));
         player.moveTo(at.x, at.y, at.z, -90.0F, 0.0F);
         player.setYHeadRot(-90.0F);
@@ -181,7 +181,7 @@ public class PrismaticGameTests {
     }
 
     /** A fresh ServerPlayer ignores every hit for its first 60 ticks; tests need it hittable at once. */
-    private static void clearSpawnShield(ServerPlayer player) {
+    static void clearSpawnShield(ServerPlayer player) {
         net.neoforged.fml.util.ObfuscationReflectionHelper.setPrivateValue(ServerPlayer.class, player, 0, "spawnInvulnerableTime");
     }
 
@@ -619,6 +619,79 @@ public class PrismaticGameTests {
         });
     }
 
+    /**
+     * Rift kin spare each other: the lantern-chest ape's cage light blinds the husk it grabbed but not the acolyte
+     * standing in the same cone, and the Rift-Touched Acolyte's burst passes a lantern ape by.
+     */
+    @GameTest(template = "empty", timeoutTicks = 120)
+    public static void riftKinSpareEachOther(GameTestHelper helper) {
+        if (skipWhenOff(helper, com.oculifelis.prismaticanomaly.config.Feature.BEASTS)) return;
+        if (skipWhenOff(helper, com.oculifelis.prismaticanomaly.config.Feature.RIFT_CREATURES)) return;
+        var ape = helper.spawnWithNoFreeWill(com.oculifelis.prismaticanomaly.registry.ModEntities.LANTERN_CHEST_APE.get(),
+                new net.minecraft.world.phys.Vec3(2.5, 2.0, 1.5));
+        Husk husk = helper.spawnWithNoFreeWill(EntityType.HUSK, new net.minecraft.world.phys.Vec3(2.5, 2.0, 4.6));
+        var acolyte = helper.spawnWithNoFreeWill(com.oculifelis.prismaticanomaly.registry.ModEntities.PRISMWEAVER_ACOLYTE.get(),
+                new net.minecraft.world.phys.Vec3(3.3, 2.0, 6.0));
+        helper.assertTrue(com.oculifelis.prismaticanomaly.registry.ModTags.Entities.areKin(ape, acolyte), "ape and acolyte are not rift kin");
+        helper.assertTrue(!com.oculifelis.prismaticanomaly.registry.ModTags.Entities.areKin(ape, husk), "a husk counts as rift kin");
+        ape.setTarget(husk);
+        float acolyteFull = acolyte.getHealth();
+        helper.runAfterDelay(100, () -> {
+            helper.assertTrue(husk.hasEffect(MobEffects.BLINDNESS), "the cage light did not blind the husk");
+            helper.assertTrue(!acolyte.hasEffect(MobEffects.BLINDNESS) && acolyte.getHealth() >= acolyteFull,
+                    "the cage light hit the acolyte beside the husk");
+            ape.discard();
+            husk.discard();
+            acolyte.discard();
+            var touched = helper.spawnWithNoFreeWill(com.oculifelis.prismaticanomaly.registry.ModEntities.RIFT_TOUCHED_ACOLYTE.get(),
+                    new net.minecraft.world.phys.Vec3(6.0, 2.0, 5.5));
+            var lamp = helper.spawnWithNoFreeWill(com.oculifelis.prismaticanomaly.registry.ModEntities.LANTERN_APE.get(),
+                    new net.minecraft.world.phys.Vec3(6.0, 2.0, 7.5));
+            Husk near = helper.spawnWithNoFreeWill(EntityType.HUSK, new net.minecraft.world.phys.Vec3(6.0, 2.0, 3.5));
+            float lampFull = lamp.getHealth();
+            float nearFull = near.getHealth();
+            touched.hurt(helper.getLevel().damageSources().generic(), touched.getMaxHealth() * 0.55F);
+            helper.runAfterDelay(14, () -> {
+                helper.assertTrue(touched.hasBurst(), "no burst at half health");
+                helper.assertTrue(near.getHealth() < nearFull, "the burst missed the husk");
+                helper.assertTrue(lamp.getHealth() >= lampFull, "the burst hit the lantern ape");
+                touched.discard();
+                lamp.discard();
+                near.discard();
+                helper.succeed();
+            });
+        });
+    }
+
+    /**
+     * Every mob in the Refracted Spire and Observatory spawn lists has a ground spawn rule: a spawn on a stone floor is
+     * fine, one in midair is refused.
+     */
+    @GameTest(template = "empty", timeoutTicks = 20)
+    public static void structureMobsSpawnOnTheGround(GameTestHelper helper) {
+        helper.setBlock(3, 1, 3, net.minecraft.world.level.block.Blocks.STONE);
+        net.minecraft.core.BlockPos floor = helper.absolutePos(new net.minecraft.core.BlockPos(3, 2, 3));
+        net.minecraft.core.BlockPos air = helper.absolutePos(new net.minecraft.core.BlockPos(6, 6, 6));
+        java.util.List<net.neoforged.neoforge.registries.DeferredHolder<EntityType<?>, ? extends EntityType<?>>> mobs = java.util.List.of(
+                com.oculifelis.prismaticanomaly.registry.ModEntities.PRISMWEAVER_ACOLYTE,
+                com.oculifelis.prismaticanomaly.registry.ModEntities.LENS_CANTOR,
+                com.oculifelis.prismaticanomaly.registry.ModEntities.LUMEN_WISP,
+                com.oculifelis.prismaticanomaly.registry.ModEntities.REFRACTED_SENTINEL,
+                com.oculifelis.prismaticanomaly.registry.ModEntities.PRISM_STAG,
+                com.oculifelis.prismaticanomaly.registry.ModEntities.LANTERN_APE,
+                com.oculifelis.prismaticanomaly.registry.ModEntities.LANTERN_CHEST_APE,
+                com.oculifelis.prismaticanomaly.registry.ModEntities.CREST_RAPTOR);
+        for (var holder : mobs) {
+            if (!holder.isBound()) continue;
+            EntityType<?> type = holder.get();
+            helper.assertTrue(net.minecraft.world.entity.SpawnPlacements.isSpawnPositionOk(type, helper.getLevel(), floor),
+                    holder.getId() + " may not spawn on a stone floor");
+            helper.assertTrue(!net.minecraft.world.entity.SpawnPlacements.isSpawnPositionOk(type, helper.getLevel(), air),
+                    holder.getId() + " may spawn in midair");
+        }
+        helper.succeed();
+    }
+
     /** The Rift-Touched Acolyte's staff sweep hits what is in front; at half health it bursts and hits all round it. */
     @GameTest(template = "empty", timeoutTicks = 80)
     public static void riftTouchedSweepsThenBursts(GameTestHelper helper) {
@@ -647,5 +720,345 @@ public class PrismaticGameTests {
             behind.discard();
             helper.succeed();
         });
+    }
+
+    /** The bosses never smother in a ceiling, and the spire guards spawn only standing on solid ground. */
+    @GameTest(template = "empty", timeoutTicks = 20)
+    public static void bossesIgnoreCeilingsAndGuardsSpawnOnGround(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        if (com.oculifelis.prismaticanomaly.config.Feature.BOSSES.on()) {
+            var boss = helper.spawn(com.oculifelis.prismaticanomaly.registry.ModEntities.THE_THOUSAND_FACETS.get(),
+                    new net.minecraft.world.phys.Vec3(2.5, 2.0, 2.5));
+            boss.setNoAi(true);
+            helper.assertTrue(boss.isInvulnerableTo(level.damageSources().inWall()), "boss can suffocate in a ceiling");
+            helper.assertFalse(boss.isInvulnerableTo(level.damageSources().generic()), "boss ignores ordinary damage");
+            boss.discard();
+        }
+        java.util.List<EntityType<?>> guards = new java.util.ArrayList<>();
+        if (com.oculifelis.prismaticanomaly.config.Feature.RIFT_CREATURES.on()) {
+            guards.add(com.oculifelis.prismaticanomaly.registry.ModEntities.REFRACTED_SENTINEL.get());
+            guards.add(com.oculifelis.prismaticanomaly.registry.ModEntities.RIFT_TOUCHED_ACOLYTE.get());
+        }
+        if (com.oculifelis.prismaticanomaly.config.Feature.BEASTS.on()) {
+            guards.add(com.oculifelis.prismaticanomaly.registry.ModEntities.PRISM_STAG.get());
+            guards.add(com.oculifelis.prismaticanomaly.registry.ModEntities.LANTERN_APE.get());
+            guards.add(com.oculifelis.prismaticanomaly.registry.ModEntities.LANTERN_CHEST_APE.get());
+            guards.add(com.oculifelis.prismaticanomaly.registry.ModEntities.CREST_RAPTOR.get());
+        }
+        for (EntityType<?> type : guards) {
+            helper.assertTrue(net.minecraft.world.entity.SpawnPlacements.getPlacementType(type)
+                    == net.minecraft.world.entity.SpawnPlacementTypes.ON_GROUND, type + " may spawn in mid-air");
+        }
+        helper.succeed();
+    }
+
+    /** A quoted on/off value in any config file is wrong: it is corrected to the default, never kept to crash on read. */
+    @GameTest(template = "empty", timeoutTicks = 20)
+    public static void quotedSwitchesFallBackToTheDefault(GameTestHelper helper) {
+        int seen = quotedSwitches(helper, com.oculifelis.prismaticanomaly.config.PrismaticCommonConfig.SPEC)
+                + quotedSwitches(helper, com.oculifelis.prismaticanomaly.config.PrismaticServerConfig.SPEC)
+                + quotedSwitches(helper, com.oculifelis.prismaticanomaly.config.PrismaticClientConfig.SPEC);
+        helper.assertTrue(seen == com.oculifelis.prismaticanomaly.config.Feature.values().length + 4, "switches checked: " + seen);
+        helper.succeed();
+    }
+
+    private static int quotedSwitches(GameTestHelper helper, net.neoforged.neoforge.common.ModConfigSpec spec) {
+        java.util.List<net.neoforged.neoforge.common.ModConfigSpec.ConfigValue<?>> switches = new java.util.ArrayList<>();
+        collectSwitches(spec.getValues(), switches);
+        for (var value : switches) {
+            for (String quoted : new String[]{"true", "false"}) {
+                var file = com.electronwill.nightconfig.core.CommentedConfig.inMemory();
+                spec.correct(file);
+                helper.assertTrue(spec.isCorrect(file), "a fresh config is not correct");
+                file.set(value.getPath(), !(Boolean) value.getDefault());
+                helper.assertTrue(spec.isCorrect(file), value.getPath() + " refuses a plain on/off value");
+                file.set(value.getPath(), quoted);
+                helper.assertTrue(!spec.isCorrect(file), value.getPath() + " accepts a quoted " + quoted);
+                spec.correct(file);
+                Object now = file.get(value.getPath());
+                helper.assertTrue(value.getDefault().equals(now), value.getPath() + " became " + now);
+            }
+        }
+        return switches.size();
+    }
+
+    private static void collectSwitches(com.electronwill.nightconfig.core.UnmodifiableConfig values,
+            java.util.List<net.neoforged.neoforge.common.ModConfigSpec.ConfigValue<?>> out) {
+        for (Object o : values.valueMap().values()) {
+            if (o instanceof com.electronwill.nightconfig.core.UnmodifiableConfig group) collectSwitches(group, out);
+            else if (o instanceof net.neoforged.neoforge.common.ModConfigSpec.ConfigValue<?> v && v.getDefault() instanceof Boolean) out.add(v);
+        }
+    }
+
+    /**
+     * With PvP off a spell left on the ground does nothing to another player, whether its caster is there or gone, and
+     * neither does an echo's. A monster in it still burns, and so does the player once PvP is on.
+     */
+    @GameTest(template = "empty", timeoutTicks = 20)
+    public static void groundSpellsKeepToThePvpRule(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer caster = testPlayer(helper), other = testPlayer(helper);
+        for (ServerPlayer p : new ServerPlayer[]{caster, other}) {
+            p.setGameMode(GameType.SURVIVAL);
+            placeFacingEast(helper, p, 3.5, 2.0, 3.5);
+            clearSpawnShield(p);
+        }
+        Husk husk = helper.spawnWithNoFreeWill(EntityType.HUSK, new net.minecraft.world.phys.Vec3(4.5, 2.0, 3.5));
+        boolean before = level.getServer().isPvpAllowed();
+        try {
+            level.getServer().setPvpAllowed(false);
+            burnFor(level, caster, other, 60);
+            helper.assertTrue(husk.hasEffect(com.oculifelis.prismaticanomaly.registry.ModEffects.VOID_BURN), "the pool did nothing to a husk");
+            helper.assertFalse(other.hasEffect(com.oculifelis.prismaticanomaly.registry.ModEffects.VOID_BURN), "PvP is off and the pool burned a player");
+            var echo = new com.oculifelis.prismaticanomaly.spell.echo.EchoFakePlayer(level, caster, 0, 0.5F);
+            burnFor(level, echo, other, 60);
+            helper.assertFalse(other.hasEffect(com.oculifelis.prismaticanomaly.registry.ModEffects.VOID_BURN), "PvP is off and an echo's pool burned a player");
+            helper.assertFalse(caster.hasEffect(com.oculifelis.prismaticanomaly.registry.ModEffects.VOID_BURN), "an echo's pool burned its own player");
+            caster.discard();
+            burnFor(level, caster, other, 60);
+            helper.assertFalse(other.hasEffect(com.oculifelis.prismaticanomaly.registry.ModEffects.VOID_BURN), "PvP is off and the pool of a caster who left burned a player");
+            helper.assertTrue(other.getHealth() >= other.getMaxHealth(), "PvP is off and the player lost health");
+            level.getServer().setPvpAllowed(true);
+            burnFor(level, caster, other, 60);
+            helper.assertTrue(other.hasEffect(com.oculifelis.prismaticanomaly.registry.ModEffects.VOID_BURN), "PvP is on and the pool did nothing to a player");
+        } finally {
+            level.getServer().setPvpAllowed(before);
+        }
+        husk.discard();
+        other.discard();
+        helper.succeed();
+    }
+
+    /** Runs a Chromatic Crucible of {@code owner} under {@code at} for {@code ticks} of its own ticks, all at once. */
+    private static void burnFor(ServerLevel level, net.minecraft.world.entity.LivingEntity owner, net.minecraft.world.entity.Entity at, int ticks) {
+        var pool = new com.oculifelis.prismaticanomaly.entity.spell.ChromaticCrucibleEntity(level, owner, 1.0F, 6.0F, 1);
+        pool.setPos(at.position());
+        level.addFreshEntity(pool);
+        for (int i = 0; i < ticks; i++) pool.tick();
+        pool.discard();
+    }
+
+    /**
+     * Spells that strike straight from the caster keep to the PvP rule too: with it off another player gets no hit, fire,
+     * push, pull or effect, while a monster in the same spot does. With PvP on the player is struck like anyone else.
+     */
+    @GameTest(template = "empty", timeoutTicks = 20)
+    public static void directSpellsKeepToThePvpRule(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        // the beam ends here and stays out of the next test's plot
+        for (int y = 2; y <= 4; y++) helper.setBlock(6, y, 3, net.minecraft.world.level.block.Blocks.STONE);
+        ServerPlayer caster = testPlayer(helper), other = testPlayer(helper);
+        caster.setGameMode(GameType.SURVIVAL);
+        other.setGameMode(GameType.SURVIVAL);
+        clearSpawnShield(caster);
+        clearSpawnShield(other);
+        boolean before = level.getServer().isPvpAllowed();
+        try {
+            for (var holder : java.util.List.of(ModSpells.SOLARIS_PRISM_BEAM, ModSpells.IRIDESCENT_TENDRILS, ModSpells.CHROMATIC_ARCSTORM,
+                    ModSpells.LASH_OF_THE_CHOIR, ModSpells.PRISMATIC_BLINK)) {
+                for (boolean pvp : new boolean[]{false, true}) {
+                    level.getServer().setPvpAllowed(pvp);
+                    placeFacingEast(helper, caster, 1.5, 2.0, 3.5);
+                    placeFacingEast(helper, other, 4.0, 2.0, 3.5);
+                    other.removeAllEffects();
+                    other.clearFire();
+                    other.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+                    other.setHealth(other.getMaxHealth());
+                    other.invulnerableTime = 0;
+                    Husk husk = helper.spawnWithNoFreeWill(EntityType.HUSK, new net.minecraft.world.phys.Vec3(4.0, 2.0, 3.5));
+                    holder.get().onCast(level, 1, caster, CastSource.SCROLL, MagicData.getPlayerMagicData(caster));
+                    String name = holder.getId() + " with PvP " + (pvp ? "on" : "off");
+                    helper.assertTrue(struck(husk), name + " did nothing to a husk");
+                    helper.assertTrue(struck(other) == pvp, name + (pvp ? " did nothing to" : " reached") + " another player");
+                    husk.discard();
+                }
+            }
+        } finally {
+            level.getServer().setPvpAllowed(before);
+        }
+        caster.discard();
+        other.discard();
+        helper.succeed();
+    }
+
+    private static boolean struck(net.minecraft.world.entity.LivingEntity e) {
+        return e.getHealth() < e.getMaxHealth() || e.getRemainingFireTicks() > 0 || !e.getActiveEffects().isEmpty()
+                || e.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6;
+    }
+
+    /**
+     * A Rift night with mistakes all over its data file runs on what is left of it, and a good file read afterwards works
+     * without a restart. Fundamentum drops a listener after three failures, so the bad night runs long enough for four.
+     * Alone in its batch: a night event covers the whole level.
+     */
+    @GameTest(template = "empty", batch = "rift_data", timeoutTicks = 500)
+    public static void riftSurvivesABrokenDataFile(GameTestHelper helper) {
+        if (skipWhenOff(helper, com.oculifelis.prismaticanomaly.config.Feature.RIFT_CREATURES)) return;
+        ServerLevel level = helper.getLevel();
+        var id = net.minecraft.resources.ResourceLocation.parse(com.oculifelis.prismaticanomaly.rift.PrismaticRift.EVENT);
+        var shipped = com.fundamentum.moon.NightEvents.EVENTS.raw(id);
+        helper.assertTrue(shipped != null && com.oculifelis.prismaticanomaly.rift.PrismaticRift.problems(shipped).isEmpty(),
+                "the shipped file has mistakes: " + com.oculifelis.prismaticanomaly.rift.PrismaticRift.problems(shipped));
+        var bad = riftFile("""
+                {"duration": 4000, "rift": {"first_wave_delay": "soon", "wave_ticks": 1, "spawn_radius": [], "boss": 5,
+                 "bonus_drops": [{"chance": 1.0}, {"item": 3}, 7],
+                 "waves": [5, {}, {"spawns": "wisps"}, {"spawns": [{}, 4, {"entity": 7}, {"entity": "minecraft:husk", "count": "many"}]}]}}""");
+        var good = riftFile("""
+                {"duration": 4000, "rift": {"first_wave_delay": 1, "wave_ticks": 1, "spawn_radius": 1,
+                 "waves": [{"spawns": [{"entity": "minecraft:husk", "count": 2}]}]}}""");
+        var wrong = com.oculifelis.prismaticanomaly.rift.PrismaticRift.problems(bad);
+        helper.assertTrue(wrong.size() == 13, wrong.size() + " mistakes named: " + wrong);
+        helper.assertTrue(com.oculifelis.prismaticanomaly.rift.PrismaticRift.problems(good).isEmpty(), "a good file is called wrong");
+        ServerPlayer player = testPlayer(helper);
+        player.setGameMode(GameType.SURVIVAL);
+        placeFacingEast(helper, player, 3.5, 2.0, 3.5);
+        com.fundamentum.moon.NightEvents.clear(level);
+        loadRift(bad);
+        var no = com.fundamentum.moon.NightEvents.start(level, id.toString(), player.blockPosition());
+        helper.assertTrue(no.isEmpty(), "the bad night did not start: " + no);
+        // the first delay falls back to 200 ticks, then the waves that are objects run 40 ticks apart (the last needs
+        // loaded ground 20 blocks out, which a test plot may not have)
+        helper.runAfterDelay(370, () -> {
+            try {
+                helper.assertTrue(com.oculifelis.prismaticanomaly.rift.PrismaticRift.wave(level) >= 2,
+                        "waves run on the bad file: " + com.oculifelis.prismaticanomaly.rift.PrismaticRift.wave(level));
+                clearRift(level);
+                loadRift(good);
+                var again = com.fundamentum.moon.NightEvents.start(level, id.toString(), player.blockPosition());
+                helper.assertTrue(again.isEmpty(), "the good night did not start: " + again);
+            } catch (RuntimeException e) {
+                endRift(level, id, shipped, player);
+                throw e;
+            }
+        });
+        helper.runAfterDelay(460, () -> {
+            try {
+                helper.assertTrue(com.oculifelis.prismaticanomaly.rift.PrismaticRift.wave(level) == 1, "no wave after the file was mended");
+                helper.assertTrue(clearRift(level) == 2, "the mended wave did not bring its two husks");
+            } finally {
+                endRift(level, id, shipped, player);
+            }
+            helper.succeed();
+        });
+    }
+
+    private static com.google.gson.JsonObject riftFile(String json) {
+        return com.google.gson.JsonParser.parseString(json).getAsJsonObject();
+    }
+
+    /** Puts one night event in place of all the others, the way a /reload does. */
+    private static void loadRift(com.google.gson.JsonObject json) {
+        try {
+            var load = com.fundamentum.moon.NightEvents.class.getDeclaredMethod("load", java.util.Map.class);
+            load.setAccessible(true);
+            load.invoke(null, java.util.Map.of(net.minecraft.resources.ResourceLocation.parse(
+                    com.oculifelis.prismaticanomaly.rift.PrismaticRift.EVENT), json));
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /** Ends the night and removes what it brought; returns how many mobs that was. */
+    private static int clearRift(ServerLevel level) {
+        var mobs = level.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(net.minecraft.world.entity.Mob.class),
+                m -> m.getTags().contains(com.oculifelis.prismaticanomaly.rift.PrismaticRift.TAG));
+        mobs.forEach(net.minecraft.world.entity.Entity::discard);
+        com.fundamentum.moon.NightEvents.clear(level);
+        level.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(
+                com.oculifelis.prismaticanomaly.entity.spell.PrismaticRiftEntity.class), e -> true).forEach(net.minecraft.world.entity.Entity::discard);
+        return mobs.size();
+    }
+
+    private static void endRift(ServerLevel level, net.minecraft.resources.ResourceLocation id, com.google.gson.JsonObject shipped, ServerPlayer player) {
+        clearRift(level);
+        loadRift(shipped);
+        player.discard();
+    }
+
+    /**
+     * A data pack a player adds sits above every built-in pack of this mod: in a new world made with the pack in it, and
+     * in a world saved by an older version that had them the other way round.
+     */
+    @GameTest(template = "empty")
+    public static void addedDataPacksOverrideBuiltInOnes(GameTestHelper helper) throws java.io.IOException {
+        java.nio.file.Path dir = java.nio.file.Files.createTempDirectory("prismatic_packs");
+        java.nio.file.Path meta = dir.resolve("added/pack.mcmeta");
+        try {
+            java.nio.file.Files.createDirectories(meta.getParent());
+            java.nio.file.Files.writeString(meta, "{\"pack\":{\"pack_format\":48,\"description\":\"added\"}}");
+            var fresh = packOrder(dir, net.minecraft.world.level.WorldDataConfiguration.DEFAULT.dataPacks());
+            checkPackOrder(helper, "new world", fresh);
+            var saved = new java.util.ArrayList<>(java.util.List.of("vanilla", "mod_data", "file/added"));
+            for (String old : new String[] {"bosses", "weapons", "accessories", "rift_creatures"}) {
+                saved.add("mod/prismatic_anomaly:packs/data_" + old);
+            }
+            checkPackOrder(helper, "world from an older version",
+                    packOrder(dir, new net.minecraft.world.level.DataPackConfig(saved, java.util.List.of())));
+        } finally {
+            java.nio.file.Files.deleteIfExists(meta);
+            java.nio.file.Files.deleteIfExists(meta.getParent());
+            java.nio.file.Files.deleteIfExists(dir);
+        }
+        helper.succeed();
+    }
+
+    /** The order, lowest first, the server puts the packs in for a world with this saved pack list and folder. */
+    private static java.util.List<String> packOrder(java.nio.file.Path dir, net.minecraft.world.level.DataPackConfig saved) {
+        var packs = net.minecraft.server.packs.repository.ServerPacksSource.createVanillaTrustedRepository();
+        packs.addPackFinder(new net.minecraft.server.packs.repository.FolderRepositorySource(dir,
+                net.minecraft.server.packs.PackType.SERVER_DATA, net.minecraft.server.packs.repository.PackSource.WORLD,
+                new net.minecraft.world.level.validation.DirectoryValidator(p -> true)));
+        MinecraftServer.configurePackRepository(packs, new net.minecraft.world.level.WorldDataConfiguration(saved,
+                net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS), false, false);
+        return packs.getSelectedPacks().stream().map(net.minecraft.server.packs.repository.Pack::getId).toList();
+    }
+
+    private static void checkPackOrder(GameTestHelper helper, String world, java.util.List<String> order) {
+        int added = order.indexOf("file/added");
+        helper.assertTrue(added >= 0, world + ": the added pack is not in use: " + order);
+        var ours = order.stream().filter(id -> id.startsWith("mod/prismatic_anomaly:packs/")).toList();
+        // one spawn list pack is always there, whatever the config says
+        helper.assertTrue(ours.stream().filter(id -> id.contains("_spawns_")).count() == 1, world + ": not one spawn list pack: " + ours);
+        for (String id : ours) {
+            helper.assertTrue(order.indexOf(id) < added, world + ": " + id + " sits above an added data pack: " + order);
+        }
+    }
+
+    /** Resource packs override the built-in guide pages, and no file in a built-in pack has a copy above it. */
+    @GameTest(template = "empty")
+    public static void builtInPacksStayAtTheBottom(GameTestHelper helper) throws Exception {
+        var add = com.oculifelis.prismaticanomaly.config.FeatureCondition.class.getDeclaredMethod("addPacks",
+                net.neoforged.neoforge.event.AddPackFindersEvent.class);
+        add.setAccessible(true);
+        var file = net.neoforged.fml.ModList.get().getModFileById("prismatic_anomaly").getFile();
+        for (var type : net.minecraft.server.packs.PackType.values()) {
+            var packs = new java.util.ArrayList<net.minecraft.server.packs.repository.Pack>();
+            add.invoke(null, new net.neoforged.neoforge.event.AddPackFindersEvent(type, s -> s.loadPacks(packs::add), false));
+            for (var pack : packs) {
+                helper.assertTrue(pack.getDefaultPosition() == net.minecraft.server.packs.repository.Pack.Position.BOTTOM,
+                        pack.getId() + " goes on top of added packs");
+                java.nio.file.Path root = file.findResource(pack.getId().substring("mod/prismatic_anomaly:".length()));
+                try (var files = java.nio.file.Files.walk(root.resolve(type.getDirectory()))) {
+                    for (var f : files.filter(java.nio.file.Files::isRegularFile).toList()) {
+                        String path = root.relativize(f).toString().replace('\\', '/');
+                        helper.assertFalse(java.nio.file.Files.exists(file.findResource(path)), pack.getId() + " is hidden by the mod's own " + path);
+                    }
+                }
+            }
+        }
+        // the structures come from the spawn list packs
+        var structures = helper.getLevel().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+        for (String name : new String[] {"refracted_spire", "refracted_observatory"}) {
+            var structure = structures.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("prismatic_anomaly", name));
+            helper.assertTrue(structure != null, name + " is missing");
+            var listed = structure.spawnOverrides().values().stream().flatMap(o -> o.spawns().unwrap().stream())
+                    .map(s -> net.minecraft.world.entity.EntityType.getKey(s.type).getPath()).toList();
+            boolean rift = com.oculifelis.prismaticanomaly.config.Feature.RIFT_CREATURES.on();
+            helper.assertTrue(listed.contains("prismweaver_acolyte") == rift, name + " spawn list: " + listed);
+            if (name.equals("refracted_spire")) {
+                helper.assertTrue(listed.contains("prism_stag") == com.oculifelis.prismaticanomaly.config.Feature.BEASTS.on(), name + " spawn list: " + listed);
+            }
+        }
+        helper.succeed();
     }
 }

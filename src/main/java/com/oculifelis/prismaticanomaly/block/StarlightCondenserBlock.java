@@ -53,6 +53,16 @@ public class StarlightCondenserBlock extends BaseEntityBlock {
         return createTickerHelper(type, ModBlockEntities.STARLIGHT_CONDENSER.get(), StarlightCondenserBlockEntity::tick);
     }
 
+    /** Broken or replaced, it leaves the Ichor it had distilled. */
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+        if (!state.is(newState.getBlock()) && !level.isClientSide && level.getBlockEntity(pos) instanceof StarlightCondenserBlockEntity be) {
+            int count = be.takeAllIchor();
+            if (count > 0) popResource(level, pos, new ItemStack(ModItems.PRISMATIC_ICHOR.get(), count));
+        }
+        super.onRemove(state, level, pos, newState, moved);
+    }
+
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof StarlightCondenserBlockEntity be) {

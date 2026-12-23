@@ -52,7 +52,7 @@ public final class ArcstormKillBurst {
         if (range <= 0.0) return;
         LivingEntity next = level.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(range),
                         e -> e != caster && e != killed && e.isAlive() && !killedThisPulse.contains(e)
-                                && !(e instanceof ArmorStand) && !e.isAlliedTo(caster) && ArcstormTargets.mayHit(e)
+                                && !(e instanceof ArmorStand) && !e.isAlliedTo(caster) && !CasterRules.spares(caster, e) && ArcstormTargets.mayHit(e)
                                 && e.getBoundingBox().getCenter().distanceToSqr(at) <= range * range)
                 .stream()
                 .min(Comparator.comparingDouble(e -> e.getBoundingBox().getCenter().distanceToSqr(at)))

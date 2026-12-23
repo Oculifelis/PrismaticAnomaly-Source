@@ -1,5 +1,6 @@
 package com.oculifelis.prismaticanomaly.entity.spell;
 
+import com.oculifelis.prismaticanomaly.registry.ModTags;
 import com.oculifelis.prismaticanomaly.registry.ModDamageTypes;
 import com.oculifelis.prismaticanomaly.registry.ModEntities;
 import com.oculifelis.prismaticanomaly.spell.PrismaticSynergyHandler;
@@ -80,7 +81,7 @@ public class FacetShardWaveEntity extends Entity {
         double half = waveWidth() * 0.5;
         AABB box = getBoundingBox().inflate(half + 1, 2, half + 1);
         for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, box, e -> e != owner && e.isAlive() && !e.isSpectator()
-                && !(e instanceof Player p && p.isCreative()) && !hit.contains(e.getId()))) {
+                && !(e instanceof Player p && p.isCreative()) && !hit.contains(e.getId()) && !ModTags.Entities.areKin(owner, e))) {
             Vec3 rel = e.position().subtract(position());
             double along = rel.dot(dir);
             double side = Math.abs(rel.dot(across));

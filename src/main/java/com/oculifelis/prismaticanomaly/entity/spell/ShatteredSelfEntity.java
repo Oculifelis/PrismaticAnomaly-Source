@@ -266,7 +266,8 @@ public final class ShatteredSelfEntity extends Entity {
 
     private static boolean isEnemy(ServerPlayer player, LivingEntity target) {
         if (target == player || !target.isAlive() || !target.isPickable() || target.isSpectator()
-                || target.isAlliedTo(player) || player.isAlliedTo(target)) return false;
+                || target.isAlliedTo(player) || player.isAlliedTo(target)
+                || com.oculifelis.prismaticanomaly.spell.CasterRules.spares(player, target)) return false;
         return !(target instanceof OwnableEntity ownable) || !player.getUUID().equals(ownable.getOwnerUUID());
     }
 

@@ -13,6 +13,7 @@ import com.oculifelis.prismaticanomaly.item.PrismaticUpgradeOrbItem;
 import com.oculifelis.prismaticanomaly.item.PrismweaverArmorItem;
 import com.oculifelis.prismaticanomaly.item.BottledStarlightItem;
 import com.oculifelis.prismaticanomaly.item.ElixirOfRefractionItem;
+import com.oculifelis.prismaticanomaly.item.FacetGauntletsItem;
 import com.oculifelis.prismaticanomaly.item.FacetShardsItem;
 import com.oculifelis.prismaticanomaly.item.PrismaticTooltipItem;
 import com.oculifelis.prismaticanomaly.item.RefractedGreatswordItem;
@@ -47,8 +48,13 @@ public final class ModItems {
         return feature.on() ? ITEMS : OFF;
     }
 
+    /** An item the Rift Summoning Altar takes; it says so while there is an altar. */
+    private static Item offering(String tooltip, Item.Properties properties) {
+        return Feature.BOSSES.on() ? new PrismaticTooltipItem(tooltip, properties) : new Item(properties);
+    }
+
     public static final DeferredItem<Item> PRISMATIC_ICHOR = ITEMS.register("prismatic_ichor",
-            () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+            () -> offering("tooltip.prismatic_anomaly.prismatic_ichor", new Item.Properties().rarity(Rarity.RARE)));
 
     public static final DeferredItem<Item> PRISMATIC_FRAGMENT = ITEMS.register("prismatic_fragment",
             () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
@@ -76,7 +82,8 @@ public final class ModItems {
 
     public static final DeferredItem<Item> REFRACTED_GREATSWORD = items(Feature.WEAPONS).register("refracted_greatsword",
             () -> new RefractedGreatswordItem(new Item.Properties().rarity(Rarity.EPIC).attributes(
-                    net.minecraft.world.item.SwordItem.createAttributes(net.minecraft.world.item.Tiers.DIAMOND, 4, -2.6F))));
+                    net.minecraft.world.item.SwordItem.createAttributes(net.minecraft.world.item.Tiers.DIAMOND, 4, -2.6F)
+                            .withModifierAdded(ModAttributes.PRISMATIC_SPELL_POWER, new AttributeModifier(PrismaticAnomalyMod.id("refracted_greatsword_power"), 0.12, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.MAINHAND))));
 
     public static final DeferredItem<Item> STARTHREAD_WHIP = items(Feature.WEAPONS).register("starthread_whip",
             () -> new PrismaticWhipItem(PrismaticWhipItem.Whip.STARTHREAD, new Item.Properties().rarity(Rarity.RARE).durability(285)));
@@ -104,7 +111,7 @@ public final class ModItems {
             () -> new DeferredSpawnEggItem(ModEntities.PRISMWEAVER_ACOLYTE, PrismaticPalette.ABYSSAL_VOID, PrismaticPalette.ASTRAL_GOLD, new Item.Properties()));
 
     public static final DeferredItem<Item> FOLDED_CORE = ITEMS.register("folded_core",
-            () -> new Item(new Item.Properties().rarity(Rarity.EPIC)));
+            () -> offering("tooltip.prismatic_anomaly.folded_core", new Item.Properties().rarity(Rarity.EPIC)));
 
     /** The Hyperfold's drop; the core of the Fractured Heart. */
     public static final DeferredItem<Item> UNFOLDED_FACET = items(Feature.BOSSES).register("unfolded_facet",
@@ -127,7 +134,7 @@ public final class ModItems {
     // --- The Thousand Facets drops (Fundamentum gauntlets, thrown weapons and a necklace curio) ---
     /** Fundamentum gauntlets: combo and finisher from data/prismatic_anomaly/fundamentum/gauntlets/facet_gauntlets.json, the shard fist from FacetGear. */
     public static final DeferredItem<Item> FACET_GAUNTLETS = items(Feature.WEAPONS).register("facet_gauntlets",
-            () -> new PrismaticTooltipItem("tooltip.prismatic_anomaly.facet_gauntlets", new Item.Properties().rarity(Rarity.EPIC).durability(1800).fireResistant().attributes(
+            () -> new FacetGauntletsItem("tooltip.prismatic_anomaly.facet_gauntlets", new Item.Properties().rarity(Rarity.EPIC).durability(1800).fireResistant().attributes(
                     ItemAttributeModifiers.builder()
                             .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 7.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                             .add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, -1.8, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)

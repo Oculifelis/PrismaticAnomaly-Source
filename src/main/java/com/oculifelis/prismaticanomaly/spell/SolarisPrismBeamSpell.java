@@ -118,7 +118,7 @@ public class SolarisPrismBeamSpell extends AbstractPrismaticSpell {
                 sl.sendParticles(ModParticles.STAR_SPARK.get(), p.x, p.y, p.z, 1, 0.08, 0.08, 0.08, 0);
             }
             AABB hitBox = new AABB(p, p).inflate(1.1);
-            for (LivingEntity target : sl.getEntitiesOfClass(LivingEntity.class, hitBox, e -> e != entity && e.isAlive() && !e.isAlliedTo(entity))) {
+            for (LivingEntity target : sl.getEntitiesOfClass(LivingEntity.class, hitBox, e -> e != entity && e.isAlive() && !e.isAlliedTo(entity) && !CasterRules.spares(entity, e))) {
                 if (struck.add(target)) {
                     DamageSources.applyDamage(target, dmg, getDamageSource(entity));
                     target.setRemainingFireTicks(Math.max(target.getRemainingFireTicks(), 60));

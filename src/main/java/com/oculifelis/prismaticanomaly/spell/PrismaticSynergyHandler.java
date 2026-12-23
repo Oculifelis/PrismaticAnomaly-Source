@@ -37,7 +37,7 @@ public final class PrismaticSynergyHandler {
 
         AABB box = primaryTarget.getBoundingBox().inflate(chainRadius);
         List<LivingEntity> nearby = level.getEntitiesOfClass(LivingEntity.class, box,
-                e -> e != primaryTarget && e != caster && e.isAlive() && !e.isAlliedTo(caster));
+                e -> e != primaryTarget && e != caster && e.isAlive() && !e.isAlliedTo(caster) && !CasterRules.spares(caster, e));
         int maxChains = Math.min(hasRing ? 6 : 4, stacks + (hasRing ? 3 : 1));
         for (int i = 0; i < Math.min(maxChains, nearby.size()); i++) {
             LivingEntity chained = nearby.get(i);

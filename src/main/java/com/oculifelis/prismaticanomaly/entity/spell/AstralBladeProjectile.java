@@ -1,5 +1,6 @@
 package com.oculifelis.prismaticanomaly.entity.spell;
 
+import com.oculifelis.prismaticanomaly.spell.CasterRules;
 import com.oculifelis.prismaticanomaly.registry.ModDamageTypes;
 import com.oculifelis.prismaticanomaly.registry.ModEntities;
 import com.oculifelis.prismaticanomaly.registry.ModParticles;
@@ -73,6 +74,15 @@ public class AstralBladeProjectile extends Projectile {
     public boolean isEmbedded() { return entityData.get(EMBEDDED); }
     public Vec3 getAimDir() { return new Vec3(entityData.get(AIM_DX), entityData.get(AIM_DY), entityData.get(AIM_DZ)).normalize(); }
 
+    /** Its shooter, kept for when they are no longer in the world. */
+    @javax.annotation.Nullable private java.util.UUID shooter;
+
+    @Override
+    public void setOwner(@javax.annotation.Nullable Entity owner) {
+        super.setOwner(owner);
+        this.shooter = owner == null ? null : owner.getUUID();
+    }
+
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(VARIANT, 0);
@@ -139,7 +149,7 @@ public class AstralBladeProjectile extends Projectile {
 
         AABB box = new AABB(impactPos, impactPos).inflate(splashR);
         List<LivingEntity> victims = sl.getEntitiesOfClass(LivingEntity.class, box,
-                e -> e != owner && e.isAlive() && (livingOwner == null || !e.isAlliedTo(livingOwner)));
+                e -> e != owner && e.isAlive() && (livingOwner == null || !e.isAlliedTo(livingOwner)) && !CasterRules.spares(sl, shooter, e));
 
         for (LivingEntity victim : victims) {
             if (livingOwner != null) {
@@ -165,6 +175,11 @@ public class AstralBladeProjectile extends Projectile {
         } else {
             sl.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.1F, 0.95F + random.nextFloat() * 0.2F);
         }
+    }
+
+    @Override
+    protected boolean canHitEntity(Entity target) {
+        return super.canHitEntity(target) && !CasterRules.spares(level(), shooter, target);
     }
 
     @Override

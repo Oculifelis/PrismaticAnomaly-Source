@@ -1,5 +1,6 @@
 package com.oculifelis.prismaticanomaly.spell.echo;
 
+import com.fundamentum.thrown.ThrownWeapon;
 import com.oculifelis.prismaticanomaly.PrismaticAnomalyMod;
 import com.oculifelis.prismaticanomaly.entity.spell.ChromaticEchoEntity;
 import io.redspace.ironsspellbooks.api.events.SpellOnCastEvent;
@@ -173,7 +174,7 @@ public final class ChromaticEchoManager {
             }
         }
         for (Entity copy : session.copies.keySet()) {
-            if (copy instanceof AbstractArrow && !copy.isRemoved()) {
+            if ((copy instanceof AbstractArrow || copy instanceof ThrownWeapon) && !copy.isRemoved()) {
                 copy.discard();
             }
         }
@@ -480,6 +481,8 @@ public final class ChromaticEchoManager {
                 projectile.addTag(COPY_TAG);
                 if (projectile instanceof AbstractArrow arrow) {
                     arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
+                } else if (projectile instanceof ThrownWeapon thrown) {
+                    thrown.pickup = false;
                 }
                 Session session = sessionOfFake(owner);
                 if (session != null) {
@@ -598,7 +601,7 @@ public final class ChromaticEchoManager {
                 Entity copy = entry.getKey();
                 if (copy.isRemoved()) {
                     it.remove();
-                } else if (copy instanceof AbstractArrow && now - entry.getValue() > COPY_ARROW_LIFETIME) {
+                } else if ((copy instanceof AbstractArrow || copy instanceof ThrownWeapon) && now - entry.getValue() > COPY_ARROW_LIFETIME) {
                     copy.discard();
                     it.remove();
                 }

@@ -1,7 +1,30 @@
 {
   "variants": {
-    "": {
+    "facing=down": {
+      "model": "prismatic_anomaly:block/prismatic_cluster",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "prismatic_anomaly:block/prismatic_cluster",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "prismatic_anomaly:block/prismatic_cluster",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "prismatic_anomaly:block/prismatic_cluster",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
       "model": "prismatic_anomaly:block/prismatic_cluster"
+    },
+    "facing=west": {
+      "model": "prismatic_anomaly:block/prismatic_cluster",
+      "x": 90,
+      "y": 270
     }
   }
 }

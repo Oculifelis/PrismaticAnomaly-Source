@@ -154,9 +154,10 @@ public class RiftTouchedAcolyteEntity extends Monster {
         return new Vec3(-Math.sin(yaw), 0, Math.cos(yaw));
     }
 
-    private static boolean ally(Entity e) {
-        return e instanceof PrismweaverAcolyteEntity || e instanceof LensCantorEntity || e instanceof RiftTouchedAcolyteEntity
-                || e instanceof LumenWispEntity || e instanceof RefractedSentinelEntity;
+    private boolean ally(Entity e) {
+        // the tag holds every rift creature and prism beast; the class checks keep the order's own kind safe without it
+        return com.oculifelis.prismaticanomaly.registry.ModTags.Entities.areKin(this, e) || e instanceof PrismweaverAcolyteEntity || e instanceof LensCantorEntity
+                || e instanceof RiftTouchedAcolyteEntity || e instanceof LumenWispEntity || e instanceof RefractedSentinelEntity;
     }
 
     /** The staff sweeps an arc in front: full damage to the target, a little less to the rest. */

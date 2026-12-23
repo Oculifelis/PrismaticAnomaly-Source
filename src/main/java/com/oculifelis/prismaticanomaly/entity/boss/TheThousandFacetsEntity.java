@@ -1,5 +1,6 @@
 package com.oculifelis.prismaticanomaly.entity.boss;
 
+import com.oculifelis.prismaticanomaly.registry.ModTags;
 import com.oculifelis.prismaticanomaly.datamap.BossStatsData;
 import com.oculifelis.prismaticanomaly.datamap.FacetsFightData;
 import com.oculifelis.prismaticanomaly.datamap.PrismaticDataMaps;
@@ -90,7 +91,6 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity {
     private final FacetsHeartPart heart;
     private final FacetsHeartPart[] parts;
 
-    private boolean statsApplied;
     private int cooldown = 40;
     private int lastAttack = NONE;
     private int attacksSinceWindow;
@@ -133,19 +133,6 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity {
     /** The fight numbers from the boss stats data map (synced, so the renderer reads the same values). */
     public FacetsFightData fight() {
         return stats().facetsOrDefault();
-    }
-
-    private void applyDataMapStatsIfNeeded() {
-        if (statsApplied || level().isClientSide) return;
-        statsApplied = true;
-        BossStatsData stats = stats();
-        if (getAttribute(Attributes.MAX_HEALTH) != null) {
-            getAttribute(Attributes.MAX_HEALTH).setBaseValue(stats.maxHealth());
-            setHealth((float) stats.maxHealth());
-        }
-        if (getAttribute(Attributes.ARMOR) != null) getAttribute(Attributes.ARMOR).setBaseValue(stats.armor());
-        if (getAttribute(Attributes.ARMOR_TOUGHNESS) != null) getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(stats.armorToughness());
-        if (getAttribute(Attributes.ATTACK_DAMAGE) != null) getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(stats.attackDamage());
     }
 
     @Override
@@ -428,7 +415,7 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity {
         super.tick();
         moveParts();
         if (isDeadOrDying()) return;
-        applyDataMapStatsIfNeeded();
+        applyStatsOnce(stats());
         setNoGravity(true);
 
         if (level().isClientSide) clientFx();
@@ -845,7 +832,7 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity {
     private List<LivingEntity> victims(AABB box) {
         return level().getEntitiesOfClass(LivingEntity.class, box,
                 e -> e != this && e.isAlive() && !e.isSpectator() && !(e instanceof Player p && p.isCreative())
-                        && !struck.contains(e) && !e.isAlliedTo(this));
+                        && !struck.contains(e) && !e.isAlliedTo(this) && !ModTags.Entities.areKin(this, e));
     }
 
     private void strike(LivingEntity e, float damage) {
@@ -901,7 +888,6 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putBoolean("StatsApplied", statsApplied);
         tag.putInt("Phase", getPhase());
         tag.putInt("Summon", entityData.get(SUMMON));
         tag.putInt("HeartHits", heartHits());
@@ -913,7 +899,6 @@ public class TheThousandFacetsEntity extends PrismaticBossEntity {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        statsApplied = tag.getBoolean("StatsApplied");
         int phase = Mth.clamp(tag.getInt("Phase"), 1, 3);
         entityData.set(PHASE, phase);
         bossEvent.setColor(barColor(phase));

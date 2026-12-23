@@ -13,4 +13,4 @@ The Starthread Whip, Prism Chain Whip and Choir Lash are physical cord weapons. 
 
 {{entity prismatic_anomaly:the_choir_of_the_rift scale=22}}
 
-The Choir of the Rift and the Hyperfold each award a Prismatic Boss Bag. Its tooltip identifies which boss it came from. Right-click the bag to collect its rewards. Pack makers can change the rewards and the Rift's spawn rules.
+The Choir of the Rift, the Hyperfold and the Thousand Facets each award a Prismatic Boss Bag. Its tooltip identifies which boss it came from. Right-click the bag to collect its rewards. Pack makers can change the rewards and the Rift's spawn rules.

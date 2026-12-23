@@ -1,5 +1,6 @@
 package com.oculifelis.prismaticanomaly.entity.spell;
 
+import com.oculifelis.prismaticanomaly.registry.ModTags;
 import com.oculifelis.prismaticanomaly.registry.ModDamageTypes;
 import com.oculifelis.prismaticanomaly.registry.ModEntities;
 import com.oculifelis.prismaticanomaly.registry.ModParticles;
@@ -86,7 +87,7 @@ public class FacetShardProjectile extends Projectile {
         if (target instanceof PartEntity<?> part && part.getParent() == owner) return false;
         // the boss's own glass walls let its shards through
         if (target instanceof FacetGlassWallEntity) return false;
-        if (owner != null && target.isAlliedTo(owner)) return false;
+        if (owner != null && (target.isAlliedTo(owner) || ModTags.Entities.areKin(owner, target))) return false;
         return target.isAlive() && target.isPickable() && !target.isSpectator();
     }
 

@@ -36,7 +36,7 @@ public enum Feature {
 
     final String key;
     final String[] comment;
-    ModConfigSpec.BooleanValue value;
+    ModConfigSpec.ConfigValue<Boolean> value;
     private Boolean cached;
 
     Feature(String key, String... comment) {

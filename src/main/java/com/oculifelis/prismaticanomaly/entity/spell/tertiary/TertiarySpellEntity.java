@@ -1,5 +1,6 @@
 package com.oculifelis.prismaticanomaly.entity.spell.tertiary;
 
+import com.oculifelis.prismaticanomaly.spell.CasterRules;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.damage.DamageSources;
 import net.minecraft.nbt.CompoundTag;
@@ -94,6 +95,7 @@ public abstract class TertiarySpellEntity extends Entity {
      * players instead of hitting everything.
      */
     public boolean canHit(LivingEntity e, @Nullable LivingEntity caster) {
+        if (CasterRules.spares(level(), ownerUuid, e)) return false;
         if (caster != null || ownerUuid == null) return isEnemy(e, caster);
         if (!e.isAlive() || e.isSpectator() || e instanceof ArmorStand) return false;
         if (ownerUuid.equals(e.getUUID())) return false;

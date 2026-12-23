@@ -40,8 +40,18 @@ public final class CompassSpells {
 
     private CompassSpells() {}
 
-    public static void lastHue(ServerLevel level, LivingEntity caster, float power) {
-        int duration = PrismaticServerConfig.LAST_HUE_DURATION.get();
+    /** Ticks a Last Hue ward holds: the configured time at level 1 and two seconds more for each level after. */
+    public static int hueDuration(int spellLevel) {
+        return PrismaticServerConfig.LAST_HUE_DURATION.get() + 40 * (Math.max(1, spellLevel) - 1);
+    }
+
+    /** Blocks the Reeling Hook reaches: 16 at level 1 and one more for each level after. */
+    public static int reelRange(int spellLevel) {
+        return 16 + Math.max(1, spellLevel) - 1;
+    }
+
+    public static void lastHue(ServerLevel level, LivingEntity caster, int spellLevel) {
+        int duration = hueDuration(spellLevel);
         double radius = PrismaticServerConfig.LAST_HUE_RADIUS.get();
         PrismaticSpellEffectEntity.place(level, PrismaticSpellEffectEntity.Kind.ROSE, caster, null, caster.position(), HUE_ROSE_TICKS, 0);
         for (LivingEntity carrier : level.getEntitiesOfClass(LivingEntity.class, caster.getBoundingBox().inflate(radius),
@@ -90,15 +100,15 @@ public final class CompassSpells {
         }
     }
 
-    public static void reelingHook(ServerLevel level, LivingEntity caster) {
+    public static void reelingHook(ServerLevel level, LivingEntity caster, int spellLevel) {
         Vec3 start = caster.getEyePosition().add(0, -0.10, 0);
-        Vec3 end = start.add(caster.getLookAngle().normalize().scale(16));
+        Vec3 end = start.add(caster.getLookAngle().normalize().scale(reelRange(spellLevel)));
         HitResult block = level.clip(new ClipContext(start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, caster));
         Vec3 stop = block.getLocation();
         EntityHitResult hit = ProjectileUtil.getEntityHitResult(caster, start, stop,
                 caster.getBoundingBox().expandTowards(stop.subtract(start)).inflate(1),
                 other -> other instanceof LivingEntity living && living.isAlive() && !living.isSpectator()
-                        && !living.isAlliedTo(caster) && other.isPickable(), start.distanceToSqr(stop));
+                        && !living.isAlliedTo(caster) && !CasterRules.spares(caster, living) && other.isPickable(), start.distanceToSqr(stop));
         LivingEntity target = hit != null && hit.getEntity() instanceof LivingEntity living ? living : null;
         PrismaticSpellEffectEntity.Kind kind = target != null ? PrismaticSpellEffectEntity.Kind.REEL_MOB
                 : block.getType() == HitResult.Type.BLOCK ? PrismaticSpellEffectEntity.Kind.REEL_BLOCK : PrismaticSpellEffectEntity.Kind.REEL_MISS;

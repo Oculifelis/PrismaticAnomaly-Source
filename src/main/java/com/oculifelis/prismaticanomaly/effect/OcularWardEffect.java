@@ -1,5 +1,10 @@
 package com.oculifelis.prismaticanomaly.effect;
 
+import com.fundamentum.thrown.ThrownWeapon;
+import com.oculifelis.prismaticanomaly.spell.CasterRules;
+import com.oculifelis.prismaticanomaly.spell.echo.ChromaticEchoManager;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.projectile.AbstractArrow;
 import com.oculifelis.prismaticanomaly.registry.ModParticles;
 import com.oculifelis.prismaticanomaly.util.PrismaticPalette;
 import net.minecraft.server.level.ServerLevel;
@@ -26,13 +31,28 @@ public class OcularWardEffect extends MobEffect {
         return (float) (entity.getBbWidth() * 0.5 + catchRadius(amplifier));
     }
 
+    /** Whether the ward should stop {@code shot}: not one that has landed, nor one of the wearer's own side. */
+    public static boolean threatens(Projectile shot, LivingEntity wearer) {
+        Entity shooter = shot.getOwner();
+        if (shooter == wearer || landed(shot)) return false;
+        return shooter == null || !(shooter.isAlliedTo(wearer) || wearer.isAlliedTo(shooter)
+                || CasterRules.spares(shooter, wearer) || ChromaticEchoManager.isFriendlyToEcho(shooter, wearer));
+    }
+
+    /** Stuck in a block, waiting to be picked up. */
+    private static boolean landed(Projectile shot) {
+        if (shot instanceof ThrownWeapon thrown) return thrown.isStuck();
+        return shot instanceof AbstractArrow && shot.tickCount > 1
+                && shot.getX() == shot.xo && shot.getY() == shot.yo && shot.getZ() == shot.zo;
+    }
+
     @Override
     public boolean applyEffectTick(LivingEntity entity, int amplifier) {
         if (entity.level() instanceof ServerLevel serverLevel) {
             double radius = catchRadius(amplifier);
             AABB box = entity.getBoundingBox().inflate(radius);
             List<Projectile> incoming = serverLevel.getEntitiesOfClass(Projectile.class, box,
-                    p -> p.getOwner() != entity && !p.isRemoved());
+                    p -> !p.isRemoved() && threatens(p, entity));
             if (!incoming.isEmpty()) {
                 Projectile intercepted = incoming.get(0);
                 serverLevel.sendParticles(ModParticles.STAR_SPARK.get(),

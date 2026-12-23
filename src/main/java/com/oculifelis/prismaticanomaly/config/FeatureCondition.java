@@ -83,24 +83,29 @@ public record FeatureCondition(Feature feature) implements ICondition {
     }
 
     /**
-     * Built-in packs that only exist while their groups are on: packs/data_<name>/ for server data and
-     * packs/assets_<name>/ for client resources (guide pages) in the jar.
+     * Built-in packs that only exist while their groups are on: packs/server_<name>/ for server data and
+     * packs/client_<name>/ for client resources (guide pages) in the jar. They sit at the bottom of the pack order, so
+     * any pack a player or a world adds overrides them. That also puts them under this mod's own data/ and assets/
+     * folders: a file in a pack must not have a copy there, or the copy wins.
+     * A world saves its pack order by id. Packs that once went on top must change id when they move, or old worlds
+     * keep them on top.
      */
     private static void addPacks(AddPackFindersEvent event) {
         if (event.getPackType() == PackType.SERVER_DATA) {
-            pack(event, "data_bosses", Feature.BOSSES.on());
-            pack(event, "data_weapons", Feature.WEAPONS.on());
-            pack(event, "data_accessories", Feature.ACCESSORIES.on());
-            pack(event, "data_rift_creatures", Feature.RIFT_CREATURES.on());
-            // structure spawn lists name the mobs directly and take no conditions: these copies leave out the mobs of
-            // groups that are off
+            pack(event, "server_bosses", Feature.BOSSES.on());
+            pack(event, "server_weapons", Feature.WEAPONS.on());
+            pack(event, "server_accessories", Feature.ACCESSORIES.on());
+            pack(event, "server_rift_creatures", Feature.RIFT_CREATURES.on());
+            // structure spawn lists name the mobs directly and take no conditions: exactly one of these four copies is
+            // in use, without the mobs of groups that are off
             boolean rift = Feature.RIFT_CREATURES.on(), beasts = Feature.BEASTS.on();
-            pack(event, "data_spawns_no_rift_creatures", !rift && beasts);
-            pack(event, "data_spawns_no_beasts", rift && !beasts);
-            pack(event, "data_spawns_none", !rift && !beasts);
+            pack(event, "server_spawns_all", rift && beasts);
+            pack(event, "server_spawns_no_rift_creatures", !rift && beasts);
+            pack(event, "server_spawns_no_beasts", rift && !beasts);
+            pack(event, "server_spawns_none", !rift && !beasts);
         } else {
-            pack(event, "assets_rift_creatures", Feature.RIFT_CREATURES.on());
-            pack(event, "assets_weapons_and_bosses", Feature.WEAPONS.on() && Feature.BOSSES.on());
+            pack(event, "client_rift_creatures", Feature.RIFT_CREATURES.on());
+            pack(event, "client_weapons_and_bosses", Feature.WEAPONS.on() && Feature.BOSSES.on());
         }
     }
 
@@ -108,6 +113,6 @@ public record FeatureCondition(Feature feature) implements ICondition {
         if (!on) return;
         event.addPackFinders(PrismaticAnomalyMod.id("packs/" + dir), event.getPackType(),
                 Component.literal("Prismatic Anomaly " + dir.substring(dir.indexOf('_') + 1).replace('_', ' ')),
-                PackSource.BUILT_IN, true, Pack.Position.TOP);
+                PackSource.BUILT_IN, true, Pack.Position.BOTTOM);
     }
 }

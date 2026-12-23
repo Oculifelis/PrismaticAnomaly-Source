@@ -1,5 +1,6 @@
 package com.oculifelis.prismaticanomaly.entity.spell;
 
+import com.oculifelis.prismaticanomaly.spell.CasterRules;
 import com.oculifelis.prismaticanomaly.registry.ModDamageTypes;
 import com.oculifelis.prismaticanomaly.registry.ModEffects;
 import com.oculifelis.prismaticanomaly.registry.ModEntities;
@@ -74,7 +75,7 @@ public class ChromaticCrucibleEntity extends Entity {
         LivingEntity owner = ownerUuid != null && sl.getEntity(ownerUuid) instanceof LivingEntity le ? le : null;
         AABB box = new AABB(getX() - r, getY() - 2.5, getZ() - r, getX() + r, getY() + 6.5, getZ() + r);
         List<LivingEntity> victims = sl.getEntitiesOfClass(LivingEntity.class, box,
-                e -> e != owner && e.isAlive() && (owner == null || !e.isAlliedTo(owner)));
+                e -> e != owner && e.isAlive() && (owner == null || !e.isAlliedTo(owner)) && !CasterRules.spares(sl, ownerUuid, e));
 
         // Every 12 ticks: Erupt caustic geysers under enemies, strip resistance/armor, stack Void Burn & Refraction!
         if (age >= BUILDUP_END && age % 12 == 0 && age < MAX_DURATION) {
@@ -159,6 +160,7 @@ public class ChromaticCrucibleEntity extends Entity {
         if (tag.contains("Damage")) damage = tag.getFloat("Damage");
         if (tag.contains("Radius")) entityData.set(RADIUS, tag.getFloat("Radius"));
         if (tag.hasUUID("Owner")) ownerUuid = tag.getUUID("Owner");
+        age = tag.getInt("Age");
     }
 
     @Override
@@ -166,5 +168,6 @@ public class ChromaticCrucibleEntity extends Entity {
         tag.putFloat("Damage", damage);
         tag.putFloat("Radius", getRadius());
         if (ownerUuid != null) tag.putUUID("Owner", ownerUuid);
+        tag.putInt("Age", age);
     }
 }

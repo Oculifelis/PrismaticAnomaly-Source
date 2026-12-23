@@ -9,13 +9,13 @@ public final class PrismaticClientConfig {
     public static final ModConfigSpec.DoubleValue CAMERA_SHAKE_MULTIPLIER;
     public static final ModConfigSpec.DoubleValue FOV_KICK_MULTIPLIER;
     public static final ModConfigSpec.IntValue LIGHTNING_SEGMENTS;
-    public static final ModConfigSpec.BooleanValue SKY_TINT_ENABLED;
+    public static final ModConfigSpec.ConfigValue<Boolean> SKY_TINT_ENABLED;
     public static final ModConfigSpec.EnumValue<WingStyle> PRISM_WINGS_STYLE;
 
     /** How worn Prism Wings are drawn. */
     public enum WingStyle { SHARDS, RIBBONS, LATTICE }
 
-    public static final ModConfigSpec.BooleanValue BOSS_DEATH_SHAKE;
+    public static final ModConfigSpec.ConfigValue<Boolean> BOSS_DEATH_SHAKE;
     public static final ModConfigSpec.DoubleValue BOSS_DEATH_FX_MULTIPLIER;
     public static final ModConfigSpec.IntValue BOSS_DEATH_BEAMS;
     public static final ModConfigSpec.IntValue BOSS_DEATH_VORTEX;
@@ -41,13 +41,13 @@ public final class PrismaticClientConfig {
                 .defineInRange("fovKickMultiplier", 1.0D, 0.0D, 1.5D);
         LIGHTNING_SEGMENTS = b.comment("Segment detail for 3D fractal lightning arcs.")
                 .defineInRange("lightningSegments", 7, 3, 14);
-        SKY_TINT_ENABLED = b.comment("Allow major spells and bosses to dynamically tint the sky and horizon fog.").define("skyTintEnabled", true);
+        SKY_TINT_ENABLED = b.comment("Allow major spells and bosses to dynamically tint the sky and horizon fog.").define("skyTintEnabled", true, PrismaticCommonConfig.ON_OFF);
         PRISM_WINGS_STYLE = b.comment("Look of worn Prism Wings: SHARDS (crystal feathers), RIBBONS (streaming light) or LATTICE (prismatic energy on a lattice of light).")
                 .defineEnum("prismWingsStyle", WingStyle.LATTICE);
         b.pop();
         b.push("boss_death");
         BOSS_DEATH_SHAKE = b.comment("Gentle camera shake during nearby boss deaths.")
-                .define("cameraShake", true);
+                .define("cameraShake", true, PrismaticCommonConfig.ON_OFF);
         BOSS_DEATH_FX_MULTIPLIER = b.comment("Multiplier for boss-death beams, vortex shards, blast shards and sparks.")
                 .defineInRange("particleMultiplier", 1.0, 0.0, 2.0);
         BOSS_DEATH_BEAMS = b.defineInRange("beamCount", 18, 0, 44);

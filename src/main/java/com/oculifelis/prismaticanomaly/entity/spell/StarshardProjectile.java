@@ -1,5 +1,6 @@
 package com.oculifelis.prismaticanomaly.entity.spell;
 
+import com.oculifelis.prismaticanomaly.spell.CasterRules;
 import com.oculifelis.prismaticanomaly.registry.ModDamageTypes;
 import com.oculifelis.prismaticanomaly.registry.ModEntities;
 import com.oculifelis.prismaticanomaly.registry.ModParticles;
@@ -54,6 +55,15 @@ public class StarshardProjectile extends Projectile {
     }
 
     public int getLaunchDelay() { return entityData.get(LAUNCH_DELAY); }
+
+    /** Its shooter, kept for when they are no longer in the world. */
+    @javax.annotation.Nullable private java.util.UUID shooter;
+
+    @Override
+    public void setOwner(@javax.annotation.Nullable Entity owner) {
+        super.setOwner(owner);
+        this.shooter = owner == null ? null : owner.getUUID();
+    }
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
@@ -118,7 +128,7 @@ public class StarshardProjectile extends Projectile {
 
     @Override
     protected boolean canHitEntity(Entity target) {
-        return super.canHitEntity(target) && !ChromaticEchoManager.isFriendlyToEcho(getOwner(), target);
+        return super.canHitEntity(target) && !CasterRules.spares(level(), shooter, target) && !ChromaticEchoManager.isFriendlyToEcho(getOwner(), target);
     }
 
     @Override

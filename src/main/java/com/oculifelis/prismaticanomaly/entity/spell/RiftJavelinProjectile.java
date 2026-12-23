@@ -1,5 +1,6 @@
 package com.oculifelis.prismaticanomaly.entity.spell;
 
+import com.oculifelis.prismaticanomaly.spell.CasterRules;
 import com.oculifelis.prismaticanomaly.registry.ModDamageTypes;
 import com.oculifelis.prismaticanomaly.registry.ModEntities;
 import com.oculifelis.prismaticanomaly.registry.ModParticles;
@@ -55,6 +56,15 @@ public class RiftJavelinProjectile extends Projectile {
 
     public boolean isRiftOpen() { return entityData.get(RIFT_OPEN); }
 
+    /** Its shooter, kept for when they are no longer in the world. */
+    @javax.annotation.Nullable private java.util.UUID shooter;
+
+    @Override
+    public void setOwner(@javax.annotation.Nullable Entity owner) {
+        super.setOwner(owner);
+        this.shooter = owner == null ? null : owner.getUUID();
+    }
+
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(RIFT_OPEN, false);
@@ -75,7 +85,7 @@ public class RiftJavelinProjectile extends Projectile {
                 Entity owner = getOwner();
                 AABB pullBox = getBoundingBox().inflate(7.0);
                 List<LivingEntity> victims = sl.getEntitiesOfClass(LivingEntity.class, pullBox,
-                        e -> e != owner && e.isAlive() && (owner == null || !e.isAlliedTo(owner)));
+                        e -> e != owner && e.isAlive() && (owner == null || !e.isAlliedTo(owner)) && !CasterRules.spares(sl, shooter, e));
 
                 for (LivingEntity v : victims) {
                     Vec3 pull = position().subtract(v.position()).normalize().scale(0.24);
@@ -132,6 +142,11 @@ public class RiftJavelinProjectile extends Projectile {
             sl.playSound(null, blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 2.2F, 0.65F);
             sl.sendParticles(ModParticles.PRISMATIC_EYE.get(), loc.x, loc.y + 0.8, loc.z, 10, 0.6, 0.6, 0.6, 0.08);
         }
+    }
+
+    @Override
+    protected boolean canHitEntity(Entity target) {
+        return super.canHitEntity(target) && !CasterRules.spares(level(), shooter, target);
     }
 
     @Override

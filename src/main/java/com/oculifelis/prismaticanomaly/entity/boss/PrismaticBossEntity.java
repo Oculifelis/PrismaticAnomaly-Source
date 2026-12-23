@@ -1,5 +1,9 @@
 package com.oculifelis.prismaticanomaly.entity.boss;
 
+import com.oculifelis.prismaticanomaly.datamap.BossStatsData;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import com.oculifelis.prismaticanomaly.config.PrismaticServerConfig;
 import com.oculifelis.prismaticanomaly.registry.ModSounds;
 import net.minecraft.core.Holder;
@@ -33,6 +37,9 @@ public abstract class PrismaticBossEntity extends Monster {
     private CompoundTag savedSource;
     private UUID lootPlayer;
     private boolean releasingRewards;
+    private boolean statsApplied;
+    /** Loaded from a save made before the flag above was kept, so the health it has is real. */
+    private boolean healthLoaded;
 
     protected PrismaticBossEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
@@ -47,7 +54,8 @@ public abstract class PrismaticBossEntity extends Monster {
 
     @Override
     public boolean isInvulnerableTo(DamageSource source) {
-        return isDeadOrDying() || super.isInvulnerableTo(source);
+        // the bosses are far taller than a room and fly through tight spaces: a ceiling must never smother them
+        return isDeadOrDying() || source.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL) || super.isInvulnerableTo(source);
     }
 
     @Override
@@ -63,6 +71,27 @@ public abstract class PrismaticBossEntity extends Monster {
     @Override
     public void checkDespawn() {
         if (!isDeadOrDying()) super.checkDespawn();
+    }
+
+    /** A summoned boss waits for its player however far they go; only one a pack lets spawn by itself leaves like any mob. */
+    @Override
+    public boolean removeWhenFarAway(double distanceSqr) {
+        return getSpawnType() == MobSpawnType.NATURAL && super.removeWhenFarAway(distanceSqr);
+    }
+
+    /** Sets the numbers of the boss stats data map once in a boss's life, so a reload never heals it. */
+    protected void applyStatsOnce(BossStatsData stats) {
+        if (statsApplied || level().isClientSide) return;
+        statsApplied = true;
+        setBase(Attributes.MAX_HEALTH, stats.maxHealth());
+        setBase(Attributes.ARMOR, stats.armor());
+        setBase(Attributes.ARMOR_TOUGHNESS, stats.armorToughness());
+        setBase(Attributes.ATTACK_DAMAGE, stats.attackDamage());
+        if (!healthLoaded) setHealth(getMaxHealth());
+    }
+
+    private void setBase(Holder<Attribute> attribute, double value) {
+        if (getAttribute(attribute) != null) getAttribute(attribute).setBaseValue(value);
     }
 
     @Override
@@ -185,6 +214,7 @@ public abstract class PrismaticBossEntity extends Monster {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        tag.putBoolean("StatsApplied", statsApplied);
         if (finalSource != null) tag.put("PrismaticDeathSource", saveSource(finalSource));
         else if (savedSource != null) tag.put("PrismaticDeathSource", savedSource);
         if (lootPlayer != null) tag.putUUID("PrismaticLootPlayer", lootPlayer);
@@ -193,6 +223,8 @@ public abstract class PrismaticBossEntity extends Monster {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        statsApplied = tag.getBoolean("StatsApplied");
+        healthLoaded = tag.contains("Health") && !tag.contains("StatsApplied");
         if (tag.contains("PrismaticDeathSource")) savedSource = tag.getCompound("PrismaticDeathSource");
         if (tag.hasUUID("PrismaticLootPlayer")) lootPlayer = tag.getUUID("PrismaticLootPlayer");
     }

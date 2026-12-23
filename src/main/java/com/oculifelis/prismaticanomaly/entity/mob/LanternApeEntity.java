@@ -84,7 +84,7 @@ public class LanternApeEntity extends WardenBeastEntity {
             level.sendParticles(ParticleTypes.EXPLOSION, getX(), getY() + 0.2, getZ(), 2, 1.0, 0.1, 1.0, 0.0);
             level.sendParticles(ModParticles.STAR_SPARK.get(), getX(), getY() + 0.2, getZ(), 30, 2.0, 0.2, 2.0, 0.08);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(3.5, 1.0, 3.5),
-                    e -> e != this && e.isAlive() && !(e instanceof WardenBeastEntity))) {
+                    e -> e != this && e.isAlive() && !(e instanceof WardenBeastEntity) && !com.oculifelis.prismaticanomaly.registry.ModTags.Entities.areKin(this, e))) {
                 if (e.distanceToSqr(this) > 3.5 * 3.5) continue;
                 e.hurt(damageSources().mobAttack(this), 7.0F);
                 Vec3 out = e.position().subtract(position()).multiply(1, 0, 1);

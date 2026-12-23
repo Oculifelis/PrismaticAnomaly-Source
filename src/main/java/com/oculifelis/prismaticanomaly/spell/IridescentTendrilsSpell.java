@@ -98,7 +98,7 @@ public class IridescentTendrilsSpell extends AbstractPrismaticSpell {
         Vec3 coneCenter = eye.add(look.scale(reach * 0.5));
         AABB box = new AABB(coneCenter, coneCenter).inflate(reach * 0.6);
         List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, box,
-                e -> e != entity && e.isAlive() && !e.isAlliedTo(entity)
+                e -> e != entity && e.isAlive() && !e.isAlliedTo(entity) && !CasterRules.spares(entity, e)
                         && e.getBoundingBox().getCenter().subtract(eye).normalize().dot(look) > 0.62);
 
         // Through a Gallery of Angles mirror: the lash stops at the glass and whips out of the partner mirror.
@@ -121,7 +121,7 @@ public class IridescentTendrilsSpell extends AbstractPrismaticSpell {
         List<LivingEntity> all = new java.util.ArrayList<>(targets);
         for (LivingEntity b : bent) if (!all.contains(b)) all.add(b);
         for (LivingEntity target : all) {
-            DamageSources.applyDamage(target, dmg, getDamageSource(entity));
+            boolean hurt = DamageSources.applyDamage(target, dmg, getDamageSource(entity));
             target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 1));
             PrismaticSynergyHandler.applyRefraction(target, 140, 1);
             // Whip-pull targets slightly inward
@@ -129,7 +129,7 @@ public class IridescentTendrilsSpell extends AbstractPrismaticSpell {
             Vec3 pull = from.subtract(target.position()).normalize().scale(0.16);
             target.setDeltaMovement(target.getDeltaMovement().add(pull));
             target.hurtMarked = true;
-            entity.heal(dmg * 0.22F);
+            if (hurt) entity.heal(dmg * 0.22F);
 
             if (level instanceof ServerLevel sl) {
                 sl.sendParticles(ModParticles.STAR_SPARK.get(), target.getX(), target.getY() + 1.0, target.getZ(), 6, 0.3, 0.4, 0.3, 0.08);

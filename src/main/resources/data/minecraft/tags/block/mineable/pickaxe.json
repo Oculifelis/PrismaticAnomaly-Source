@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "prismatic_anomaly:rift_summoning_altar",
+      "required": false
+    },
+    {
+      "id": "prismatic_anomaly:refraction_pylon",
+      "required": false
+    },
+    {
+      "id": "prismatic_anomaly:starlight_condenser",
+      "required": false
+    },
+    {
+      "id": "prismatic_anomaly:aurora_brazier",
+      "required": false
+    },
+    "prismatic_anomaly:astral_obsidian",
+    "prismatic_anomaly:chiseled_astral_obsidian",
+    "prismatic_anomaly:astral_obsidian_pillar",
+    "prismatic_anomaly:astral_obsidian_stairs",
+    "prismatic_anomaly:astral_obsidian_slab",
+    "prismatic_anomaly:astral_obsidian_wall",
+    "prismatic_anomaly:prismatic_crystal_block",
+    "prismatic_anomaly:prismatic_cluster"
+  ]
+}

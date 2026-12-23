@@ -151,7 +151,7 @@ public class LanternChestApeEntity extends WardenBeastEntity {
         }
         double cos = Math.cos(Math.toRadians(FLASH_HALF_ANGLE));
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(FLASH_RANGE),
-                e -> e != this && e.isAlive() && !e.isSpectator() && !(e instanceof WardenBeastEntity)
+                e -> e != this && e.isAlive() && !e.isSpectator() && !(e instanceof WardenBeastEntity) && !com.oculifelis.prismaticanomaly.registry.ModTags.Entities.areKin(this, e)
                         && !(e instanceof Player p && p.isCreative()))) {
             Vec3 to = e.getBoundingBox().getCenter().subtract(chest);
             double dist = to.length();

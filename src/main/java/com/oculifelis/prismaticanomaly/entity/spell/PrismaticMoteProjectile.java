@@ -104,6 +104,8 @@ public class PrismaticMoteProjectile extends Projectile {
         if (owner != null && (target == owner || target.isAlliedTo(owner))) return false;
         // enemy shots pass through other Prismatic shots and the casters' own kind
         if (owner != null && target.getType() == owner.getType()) return false;
+        // and the creatures that guard the same places
+        if (com.oculifelis.prismaticanomaly.registry.ModTags.Entities.areKin(owner, target)) return false;
         return super.canHitEntity(target);
     }
 

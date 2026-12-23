@@ -1,5 +1,6 @@
 package com.oculifelis.prismaticanomaly.entity.spell;
 
+import com.oculifelis.prismaticanomaly.spell.CasterRules;
 import com.oculifelis.prismaticanomaly.entity.HyperfoldGeometry;
 import com.oculifelis.prismaticanomaly.registry.ModDamageTypes;
 import com.oculifelis.prismaticanomaly.registry.ModEntities;
@@ -66,7 +67,7 @@ public class HyperfoldManifestationEntity extends Entity {
         // Seek nearest hostile within 24 blocks and drift menacingly toward it
         AABB search = getBoundingBox().inflate(24.0);
         List<LivingEntity> hostiles = sl.getEntitiesOfClass(LivingEntity.class, search,
-                e -> e != owner && e.isAlive() && !e.isSpectator() && (owner == null || !e.isAlliedTo(owner)));
+                e -> e != owner && e.isAlive() && !e.isSpectator() && (owner == null || !e.isAlliedTo(owner)) && !CasterRules.spares(sl, ownerUuid, e));
         LivingEntity nearest = hostiles.stream().min(Comparator.comparingDouble(e -> e.distanceToSqr(this))).orElse(null);
 
         if (nearest != null) {
