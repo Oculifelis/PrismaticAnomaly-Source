@@ -145,6 +145,10 @@ tasks.withType(ProcessResources).configureEach {
     }
 }
 
+tasks.named('jar', Jar) {
+    from([file('LICENSE'), file('CREDITS.md')]) { into 'META-INF' }
+}
+
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
